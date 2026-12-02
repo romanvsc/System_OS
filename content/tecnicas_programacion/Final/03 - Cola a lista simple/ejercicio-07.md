@@ -65,8 +65,43 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 - Círculo 2: regresa justo antes de `↑A <> NIL Y b = 0`.
 - Círculo 3: regresa justo antes de `↑A.PS <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Lista 1 → 2 y cola 2 → 3 → 3 producen lista 1 → 2 → 3; la cola no cambia.
+Partimos de esta lista y esta cola:
+
+```text
+↑g → [1] → [2] → NIL       (lista)
+↑o → [2] → [3] → [3] → NIL (cola)
+```
+
+**Vuelta 1 — ↑T en el 2.** `DATO ← 2`. ↑A busca el 2 en la lista (círculo 2) y lo encuentra: `b = 1`. No se agrega. ↑T avanza.
+
+```text
+↑g → [1] → [2] → NIL
+            ▲
+            ↑A     b = 1  (ya está)
+↑o → [2] → [3] → [3] → NIL
+            ▲
+            ↑T
+```
+
+**Vuelta 2 — ↑T en el 3.** ↑A recorre toda la lista y llega a NIL: `b = 0`. Se crea ↑P con 3. La lista no está vacía: ↑A busca el último (círculo 3) y `↑A.PS ← ↑P`.
+
+```text
+↑g → [1] → [2] → [3] → NIL
+            ▲     ▲
+            ↑A    ↑P
+```
+
+**Vuelta 3 — ↑T en el segundo 3.** Ahora el 3 sí está en la lista (se agregó recién): `b = 1`, no se agrega otra vez.
+
+**Salida.** ↑T llega a NIL: fin.
+
+```text
+↑g → [1] → [2] → [3] → NIL
+↑o → [2] → [3] → [3] → NIL   (la cola no cambia)
+```
+
+La cola se recorre con ↑T sin sacar nodos, por eso queda igual.
 
 [Ver diagrama SVG](ejercicio-07.svg) · [Ver diagrama PNG](ejercicio-07.png)

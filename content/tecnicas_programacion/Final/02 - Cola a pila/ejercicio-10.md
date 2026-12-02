@@ -53,8 +53,50 @@ Conectá la salida del último bloque a un único óvalo `Fin`. Los números de 
 - Círculo 2: regresa justo antes de `↑A <> NIL Y seguir = 1`.
 - Círculo 3: regresa justo antes de `↑i <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-La cola 1 → 2 → 3 genera la pila 3 → 2 → 1; luego la cola queda vacía.
+Partimos de esta cola. La pila ↑l empieza vacía.
+
+```text
+↑i → [1] → [2] → [3] → NIL     (cola)
+↑l → NIL                       (pila)
+```
+
+**Paso 1 — Ubicar el último (círculo 1).** ↑U queda en el 3.
+
+**Paso 2 — Copiar el 1 (círculo 2).** Se crea ↑P con 1, `↑P.PS ← ↑l`, `↑l ← ↑P`. ↑A avanza.
+
+```text
+↑i → [1] → [2] → [3] → NIL
+            ▲
+            ↑A
+↑l → [1] → NIL
+```
+
+**Paso 3 — Copiar el 2.** Se apila **arriba** del 1.
+
+```text
+↑l → [2] → [1] → NIL
+```
+
+**Paso 4 — Copiar el 3.** Se apila arriba. ↑A llega a NIL.
+
+```text
+↑l → [3] → [2] → [1] → NIL
+```
+
+El orden quedó invertido: en la pila se inserta siempre por el tope.
+
+**Paso 5 — Borrar la cola (círculo 3).** Recién ahora, porque la copia salió bien (`seguir = 1`). En cada vuelta: `↑Q ← ↑i`, `↑i ← ↑i.PS`, `↑Q.PS ← NIL`.
+
+```text
+vuelta 1:  ↑i → [2] → [3] → NIL      ↑Q → [1] → NIL  (suelto)
+vuelta 2:  ↑i → [3] → NIL            ↑Q → [2] → NIL
+vuelta 3:  ↑i → NIL                  ↑Q → [3] → NIL
+```
+
+Al final `↑U ← NIL`: la cola quedó vacía y la pila tiene `3 → 2 → 1`.
+
+**Si faltara memoria** en el paso 2, 3 o 4, `seguir ← 0` y la cola **no** se borra, para no perder datos que no se copiaron.
 
 [Ver diagrama SVG](ejercicio-10.svg) · [Ver diagrama PNG](ejercicio-10.png)

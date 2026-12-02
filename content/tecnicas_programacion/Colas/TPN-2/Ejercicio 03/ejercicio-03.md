@@ -99,8 +99,51 @@ Conectá la salida del último bloque a un único óvalo `Fin`. Los números de 
 - Círculo 4: regresa justo antes de `↑B <> ↑A`.
 - Círculo 5: regresa justo antes de `↑B <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Con 6, 8, 6, 8, el promedio es 7 y las modas son 6 y 8.
+Partimos de esta cola de notas:
+
+```text
+↑i → [6] → [8] → [6] → [7] → NIL
+```
+
+**Paso 1 — Primer ciclo (círculo 1): mejor, peor, suma y frecuencia máxima.** ↑A visita cada nota. Por cada una, ↑B recorre **toda** la cola desde ↑i (círculo 2) para contar cuántas veces aparece.
+
+Ejemplo, cuando ↑A está en el primer 6:
+
+```text
+↑i → [6] → [8] → [6] → [7] → NIL
+      ▲
+      ↑A
+↑B recorre:  [6]✔  [8]  [6]✔  [7]   → frecuencia 2
+```
+
+Después de las cuatro vueltas:
+
+| ↑A en | cantidad | suma | mejor | peor | frecuencia | maxFrecuencia |
+|---|---|---|---|---|---|---|
+| 6 | 1 | 6 | 6 | 6 | 2 | 2 |
+| 8 | 2 | 14 | 8 | 6 | 1 | 2 |
+| 6 | 3 | 20 | 8 | 6 | 2 | 2 |
+| 7 | 4 | 27 | 8 | 6 | 1 | 2 |
+
+**Paso 2 — Resultados.** `promedio ← 27 / 4 = 6,75`. Se muestran **mejor 8, peor 6, promedio 6,75**.
+
+**Paso 3 — Segundo ciclo (círculo 3): mostrar las modas.** ↑A vuelve a ↑i. Para cada nota, ↑B recorre solo **los nodos anteriores** a ↑A (círculo 4, mientras `↑B <> ↑A`) para ver si ya apareció.
+
+Cuando ↑A llega al segundo 6:
+
+```text
+↑i → [6] → [8] → [6] → [7] → NIL
+      ▲           ▲
+      ↑B ...      ↑A        el 6 ya estaba antes → repetido = 1
+```
+
+- Primer 6: no está repetido, su frecuencia es 2 = maxFrecuencia → **se muestra 6**.
+- 8: frecuencia 1, no se muestra.
+- Segundo 6: repetido, se saltea (así no se muestra dos veces).
+- 7: frecuencia 1, no se muestra.
+
+Moda: **6**. La cola no cambia: solo se mueven ↑A y ↑B.
 
 [Ver diagrama SVG](ejercicio-03.svg) · [Ver diagrama PNG](ejercicio-03.png)

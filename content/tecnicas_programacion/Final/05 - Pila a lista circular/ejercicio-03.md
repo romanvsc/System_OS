@@ -69,8 +69,43 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 - Círculo 1: regresa justo antes de `↑S <> NIL Y seguir = 1`.
 - Círculo 2: regresa justo antes de `detener = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Pila 3 → 2 → 3 → NIL genera LEC 3 → 2 → 3; el último 3 representa el regreso al primer nodo, no una segunda copia.
+Partimos de esta pila. La circular (↑C cabeza, ↑U último) empieza vacía.
+
+```text
+↑u → [3] → [2] → [3] → NIL     (pila)
+↑C → NIL                       (circular)
+```
+
+**Paso 1 — ↑S en el 3.** La circular está vacía: no hay nada que buscar, `b = 0`. Se crea ↑P con 3, `↑P.PS ← ↑P`, `↑C ← ↑P`, `↑U ← ↑P`.
+
+```text
+↑C → [3]
+      ▲│
+      └┘
+```
+
+**Paso 2 — ↑S en el 2.** Se busca el 2 en la circular (círculo 2): ↑A arranca en ↑C, no coincide, avanza y vuelve a ↑C → `detener ← 1` con `b = 0`. Se agrega: `↑P.PS ← ↑C`, `↑U.PS ← ↑P`, `↑U ← ↑P`.
+
+```text
+↑C → [3] → [2]
+      ▲     │
+      └─────┘          ↑U en el 2
+```
+
+**Paso 3 — ↑S en el segundo 3.** ↑A arranca en ↑C y el primer nodo ya es 3: `b ← 1`, `detener ← 1`. **No se agrega.**
+
+```text
+      ↑A
+      ▼
+↑C → [3] → [2]
+      ▲     │
+      └─────┘          b = 1 (ya está)
+```
+
+**Paso 4 — Salida.** ↑S llega a NIL: fin. La circular tiene **3 y 2**, sin repetidos. La pila no cambia.
+
+En la búsqueda no se puede esperar NIL: se corta cuando ↑A vuelve a ↑C.
 
 [Ver diagrama SVG](ejercicio-03.svg) · [Ver diagrama PNG](ejercicio-03.png)

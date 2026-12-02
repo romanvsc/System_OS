@@ -45,8 +45,42 @@ Conectá la salida del último bloque a un único óvalo `Fin`. Los números de 
 
 - Círculo 1: regresa justo antes de `↑A <> NIL Y indice < POSICION`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Para Ana, Bruno, Carla, la posición 3 muestra Carla.
+Partimos de esta cola (resumida a 4 alumnos) y se ingresa `POSICION = 3`.
+
+```text
+↑h → [Ana] → [Bruno] → [Carla] → [Diego] → NIL
+```
+
+**Paso 1 — Validar.** 3 está entre 1 y 10: Sí. ↑A en el primero, `indice = 1`.
+
+```text
+↑h → [Ana] → [Bruno] → [Carla] → [Diego] → NIL
+      ▲
+      ↑A                         indice 1
+```
+
+**Paso 2 — Primera vuelta.** `indice < 3`: ↑A avanza e indice pasa a 2.
+
+```text
+↑h → [Ana] → [Bruno] → [Carla] → [Diego] → NIL
+              ▲
+              ↑A                 indice 2
+```
+
+**Paso 3 — Segunda vuelta.** ↑A avanza e indice pasa a 3.
+
+```text
+↑h → [Ana] → [Bruno] → [Carla] → [Diego] → NIL
+                        ▲
+                        ↑A       indice 3
+```
+
+**Paso 4 — Salida.** `indice < POSICION` es falso. `↑A <> NIL` es Sí: se muestra **Carla** (nombre y apellido).
+
+**Si la cola es más corta** (por ejemplo, posición 7 con 4 alumnos), ↑A llega a NIL antes y se muestra "No existe esa posición".
+
+La cola no cambia: solo se mueve ↑A.
 
 [Ver diagrama SVG](ejercicio-05.svg) · [Ver diagrama PNG](ejercicio-05.png)

@@ -38,8 +38,48 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `detener = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Para 10 → 20 → 10, se muestran 10 y 20 una vez cada uno.
+Partimos de esta circular: el último apunta de nuevo al primero, **no hay NIL**.
+
+```text
+↑C → [10] → [20]
+       ▲      │
+       └──────┘
+```
+
+**Paso 1 — Rectángulo inicial.** La lista no está vacía: `↑A ← ↑C`, `detener ← 0`.
+
+```text
+       ↑A
+       ▼
+↑C → [10] → [20]
+       ▲      │
+       └──────┘
+```
+
+**Paso 2 — Primera vuelta.** Se muestra **10**. ↑A avanza al 20. `↑A = ↑C`? No.
+
+```text
+              ↑A
+              ▼
+↑C → [10] → [20]
+       ▲      │
+       └──────┘
+```
+
+**Paso 3 — Segunda vuelta.** Se muestra **20**. ↑A avanza por el enlace del último y **vuelve al 10**. `↑A = ↑C`: Sí, `detener ← 1`.
+
+```text
+       ↑A
+       ▼
+↑C → [10] → [20]
+       ▲      │
+       └──────┘            detener = 1
+```
+
+**Paso 4 — Salida.** `detener = 0` es No: fin. Cada dato se mostró una sola vez.
+
+Con `↑A <> NIL` como condición, el ciclo daría vueltas para siempre, porque en una circular nunca se llega a NIL.
 
 [Ver diagrama SVG](recorrido.svg) · [Ver diagrama PNG](recorrido.png)

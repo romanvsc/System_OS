@@ -61,8 +61,58 @@ Conectá la salida del último bloque a un único óvalo `Fin`. Los números de 
 - Círculo 1: regresa justo antes de `↑B <> NIL`.
 - Círculo 2: regresa justo antes de `↑F <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Para 3 → 5 → 7, borrar 5 deja 3 → 7. Si no existe, se conserva la cola.
+Partimos de esta cola y se ingresa `DATO = 5`.
+
+```text
+↑F → [3] → [5] → [7] → NIL
+```
+
+**Paso 1 — Ubicar el último (círculo 1).** ↑B recorre y ↑U va quedando un paso atrás. Cuando ↑B llega a NIL, ↑U quedó en el último.
+
+```text
+↑F → [3] → [5] → [7] → NIL
+                  ▲     ▲
+                  ↑U    ↑B
+```
+
+**Idea del ciclo 2.** En una cola solo se saca por adelante. Entonces se sacan todos los nodos uno por uno: el que no es el buscado se pone al final de una cola auxiliar (↑H primero, ↑V último); el buscado se aparta en ↑Q. Al final la auxiliar pasa a ser la cola.
+
+**Paso 2 — Sacar el 3.** `↑P ← ↑F`, `↑F ← ↑P.PS`, `↑P.PS ← NIL`: el 3 queda suelto. No es el 5, y la auxiliar está vacía (`↑H = NIL`), entonces `↑H ← ↑P` y `↑V ← ↑P`.
+
+```text
+↑F → [5] → [7] → NIL
+↑H → [3] → NIL
+      ▲
+      ↑V
+```
+
+**Paso 3 — Sacar el 5.** Es el buscado y `b = 0`: `↑Q ← ↑P`, `b ← 1`. No va a la auxiliar.
+
+```text
+↑F → [7] → NIL
+↑H → [3] → NIL
+↑Q → [5] → NIL     (retirado)        b = 1
+```
+
+**Paso 4 — Sacar el 7.** Ahora `↑F = NIL`, así que también `↑U ← NIL` (la cola original quedó vacía). El 7 no se borra (b ya es 1); la auxiliar no está vacía, entonces `↑V.PS ← ↑P` lo engancha detrás del 3 y `↑V ← ↑P`.
+
+```text
+↑F → NIL
+↑H → [3] → [7] → NIL
+            ▲
+            ↑V
+```
+
+**Paso 5 — Devolver la cola.** `↑F ← ↑H`, `↑U ← ↑V` y se limpian ↑H y ↑V. Como `b = 1`, no se muestra mensaje.
+
+```text
+↑F → [3] → [7] → NIL
+            ▲
+            ↑U
+```
+
+El orden se conserva (3 antes que 7) porque siempre se agrega al final de la auxiliar. **Si el número no existe**, todos los nodos pasan a la auxiliar, la cola queda igual y se muestra "Elemento no encontrado; no se puede borrar".
 
 [Ver diagrama SVG](ejercicio-02.svg) · [Ver diagrama PNG](ejercicio-02.png)

@@ -43,8 +43,42 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Insertar 30 en 10 ⇄ 20 produce 10 ⇄ 20 ⇄ 30; la cabeza no cambia.
+Partimos de esta lista y se ingresa `DATO = 30`.
+
+```text
+NIL ← [10] ⇄ [20] → NIL
+        ▲
+        ↑C
+```
+
+**Paso 1 — Buscar el último (círculo 1).** ↑A recorre hasta NIL y ↑F queda en el último.
+
+```text
+NIL ← [10] ⇄ [20] → NIL
+               ▲     ▲
+               ↑F    ↑A
+```
+
+**Paso 2 — Crear.** `↑P.dato ← 30`, `↑P.PA ← ↑F` (apunta atrás al 20), `↑P.PS ← NIL`.
+
+```text
+NIL ← [10] ⇄ [20] → NIL
+               ▲
+               └──── [30] → NIL     (↑P)
+```
+
+**Paso 3 — Enlace hacia adelante.** `↑C = NIL` es No: `↑F.PS ← ↑P`.
+
+```text
+NIL ← [10] ⇄ [20] ⇄ [30] → NIL
+               ▲      ▲
+               ↑F     ↑P
+```
+
+**Paso 4.** `↑F ← ↑P`. La cabeza no cambia.
+
+**Lista vacía:** ↑F queda en NIL (así `↑P.PA ← NIL` es correcto) y por **Sí** se hace `↑C ← ↑P`.
 
 [Ver diagrama SVG](insercion_final.svg) · [Ver diagrama PNG](insercion_final.png)

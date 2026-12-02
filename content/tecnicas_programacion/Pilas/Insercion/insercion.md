@@ -17,8 +17,41 @@ Los números siguientes solo identifican pasos de esta explicación; **no son co
 
 No hay ciclos ni conectores numerados.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Si la pila es `↑C → [20] → [10] → NIL` e ingresamos 30, luego de crear y enlazar el nodo queda `↑C → [30] → [20] → [10] → NIL`. Si estaba vacía, `↑P.PS` queda en `NIL` y el nuevo nodo es el único. Si falla la creación, se informa y la pila original no cambia.
+Partimos de esta pila y se ingresa `DATO = 30`.
+
+```text
+↑C → [20] → [10] → NIL
+```
+
+**Paso 1 — Crear el nodo.** `↑P ← New(PILA)`. `↑P <> NIL` es Sí. `↑P.dato ← 30`. El nodo todavía está suelto.
+
+```text
+↑P → [30]               (suelto)
+↑C → [20] → [10] → NIL
+```
+
+**Paso 2 — Enlazar.** `↑P.PS ← ↑C`: el nuevo apunta al tope actual. La pila todavía no cambió.
+
+```text
+↑P → [30] ─┐
+           ▼
+     ↑C → [20] → [10] → NIL
+```
+
+**Paso 3 — Mover el tope.** `↑C ← ↑P`: el nuevo pasa a ser el tope.
+
+```text
+↑C → [30] → [20] → [10] → NIL
+       ▲
+       ↑P
+```
+
+> El orden importa: si se hiciera `↑C ← ↑P` primero, `↑P.PS ← ↑C` haría que el nodo se apunte a sí mismo y se perderían el 20 y el 10.
+
+**Pila vacía:** ↑C es NIL, así que `↑P.PS ← NIL` y queda `↑C → [30] → NIL`.
+
+**Sin memoria:** `↑P = NIL`: se muestra "No hay lugar" y la pila queda igual.
 
 [Diagrama SVG](insercion.svg) · [Diagrama PNG](insercion.png)

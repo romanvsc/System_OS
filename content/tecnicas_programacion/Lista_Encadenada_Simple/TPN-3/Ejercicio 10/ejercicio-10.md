@@ -56,8 +56,33 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En 1 → 4 → 7 → 9, entre 9 y 1 hay 2 nodos; si ambos ingresos son 4 hay 0.
+Partimos de esta lista y se ingresan `N1 = 9`, `N2 = 1`.
+
+```text
+↑v → [1] → [4] → [7] → [9] → NIL
+```
+
+**Paso 1 — Recorrer contando (círculo 1).** ↑A avanza y `posicion` aumenta en cada nodo. Cuando el dato coincide con N1 o N2, se anota la posición.
+
+```text
+posición:  1     2     3     4
+↑v →      [1] → [4] → [7] → [9] → NIL
+          pos2              pos1
+```
+
+| ↑A en | posicion | pos1 | pos2 |
+|---|---|---|---|
+| 1 | 1 | 0 | 1 |
+| 4 | 2 | 0 | 1 |
+| 7 | 3 | 0 | 1 |
+| 9 | 4 | 4 | 1 |
+
+**Paso 2 — Calcular.** Los dos existen. `pos1 = pos2` No; `pos1 < pos2` No: `cantidad ← 4 - 1 - 1 = 2`. Se muestra **2** (el 4 y el 7).
+
+**Si los dos números son el mismo** (por ejemplo 4 y 4), `pos1 = pos2` y `cantidad ← 0`.
+
+La lista no cambia: solo se mueve ↑A.
 
 [Ver diagrama SVG](ejercicio-10.svg) · [Ver diagrama PNG](ejercicio-10.png)

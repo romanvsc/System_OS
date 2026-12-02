@@ -65,8 +65,58 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `(↑A <> NIL O ↑H <> NIL) Y seguir = 1`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En raíz 8, izquierda 3 y derecha 5, IRD visita 3, 8, 5 y la mayor edad es 8.
+Partimos de este árbol de edades:
+
+```text
+       8
+      / \
+     3   10
+      \
+       6
+```
+
+IRD significa: primero todo el subárbol **I**zquierdo, después la **R**aíz, después el **D**erecho. Como no hay recursión, se usa una pila auxiliar ↑H para recordar los nodos que quedan "pendientes de visitar" mientras se baja por la izquierda.
+
+**Paso 1 — Bajar por la izquierda.** ↑A en 8: se apila y `↑A ← ↑A.IZQ` (3). ↑A en 3: se apila y `↑A ← ↑A.IZQ` (NIL).
+
+```text
+      (8)            (n) = apilado, pendiente de visitar
+      / \
+    (3)  10
+      \
+       6
+
+↑H → [3] → [8] → NIL        ↑A = NIL
+```
+
+**Paso 2 — Visitar el 3.** ↑A es NIL: se desapila el 3 (`↑P ← ↑H`, `↑H ← ↑P.PS`, `↑A ← ↑P.ref`). Es el primer dato: `mayor ← 3`. Después `↑A ← ↑A.DER` (el 6).
+
+```text
+↑H → [8] → NIL              ↑A en 6     mayor 3
+```
+
+**Paso 3 — El 6.** Se apila y se baja a su izquierda (NIL). Se desapila y se visita: 6 > 3, `mayor ← 6`. Su derecha es NIL.
+
+```text
+↑H → [8] → NIL              ↑A = NIL    mayor 6
+```
+
+**Paso 4 — Visitar el 8.** Se desapila: 8 > 6, `mayor ← 8`. `↑A ← ↑A.DER` (el 10).
+
+```text
+↑H → NIL                    ↑A en 10    mayor 8
+```
+
+**Paso 5 — El 10.** Se apila, se baja a la izquierda (NIL), se desapila y se visita: `mayor ← 10`. Su derecha es NIL.
+
+**Paso 6 — Salida.** ↑A es NIL y ↑H está vacía: termina. Se muestra **10**.
+
+| Orden de visita (IRD) | 3 | 6 | 8 | 10 |
+|---|---|---|---|---|
+| mayor | 3 | 6 | 8 | 10 |
+
+El árbol no cambia: ↑R se conserva y solo se mueven ↑A y la pila auxiliar.
 
 [Ver diagrama SVG](ejercicio-01.svg) · [Ver diagrama PNG](ejercicio-01.png)

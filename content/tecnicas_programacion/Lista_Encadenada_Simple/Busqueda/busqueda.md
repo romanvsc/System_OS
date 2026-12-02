@@ -40,8 +40,37 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A <> NIL Y b = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Buscar 20 en 10 → 20 → NIL lo encuentra sin cambiar la lista.
+Partimos de esta lista y se ingresa `DATO = 20`.
+
+```text
+↑C → [10] → [20] → [30] → NIL
+```
+
+**Paso 1 — Preparar.** `↑A ← ↑C`, `↑N ← NIL`, `b ← 0`. ↑N va a quedar siempre un nodo atrás de ↑A (sirve si después se quiere borrar).
+
+```text
+↑N → NIL
+↑C → [10] → [20] → [30] → NIL
+       ▲
+       ↑A                       b = 0
+```
+
+**Paso 2 — Primera vuelta.** 10 no es 20: `↑N ← ↑A`, `↑A ← ↑A.PS`.
+
+```text
+↑C → [10] → [20] → [30] → NIL
+       ▲      ▲
+       ↑N     ↑A                b = 0
+```
+
+**Paso 3 — Segunda vuelta.** 20 es el buscado: `b ← 1`.
+
+**Paso 4 — Salida.** `b = 1`: se informa que se encontró.
+
+**Si no existe**, ↑A termina en NIL con `b = 0` (y ↑N en el último nodo).
+
+La lista no cambia.
 
 [Ver diagrama SVG](busqueda.svg) · [Ver diagrama PNG](busqueda.png)

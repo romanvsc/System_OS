@@ -21,8 +21,42 @@ Los números siguientes solo identifican pasos de esta explicación; **no son co
 
 - **Círculo 1:** retorna justo antes del rombo `↑A <> NIL Y b = 0`. Es el único conector numerado del diagrama.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En `↑C → [30] → [20] → [10] → NIL`, buscamos 20. Primero `↑A` señala 30 y avanza; luego compara 20, asigna `b ← 1` y sale del ciclo para informar que lo encontró. `↑C` y todos los enlaces permanecen iguales. Con una pila vacía, el ciclo no entra; con un único nodo, lo compara una vez y termina tanto si coincide como si no.
+Partimos de esta pila y se ingresa `DATO = 20`.
+
+```text
+↑C → [30] → [20] → [10] → NIL
+```
+
+**Paso 1 — Rectángulo inicial.** ↑A arranca en el tope y `b ← 0`.
+
+```text
+↑C → [30] → [20] → [10] → NIL
+       ▲
+       ↑A                       b = 0
+```
+
+**Paso 2 — Primera vuelta.** 30 no es 20: por **No**, `↑A ← ↑A.PS`.
+
+```text
+↑C → [30] → [20] → [10] → NIL
+              ▲
+              ↑A                b = 0
+```
+
+**Paso 3 — Segunda vuelta.** 20 es el buscado: por **Sí**, `b ← 1`. ↑A no se mueve.
+
+**Paso 4 — Salida.** `b = 0` es falso: se sale del ciclo. `b = 1` es Sí: "Dato encontrado".
+
+**Si no existe** (por ejemplo 99), ↑A recorre todo y llega a NIL con `b = 0`: "Dato no encontrado".
+
+```text
+↑C → [30] → [20] → [10] → NIL
+                           ▲
+                           ↑A   b = 0
+```
+
+La pila no cambia: solo se mueve ↑A; ↑C y los enlaces quedan igual.
 
 [Diagrama SVG](busqueda.svg) · [Diagrama PNG](busqueda.png)

@@ -40,8 +40,38 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A <> NIL Y b = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En 1 ⇄ 2, buscar 2 lo encuentra; si la lista está vacía informa que no existe.
+Partimos de esta lista y se ingresa `DATO = 2`.
+
+```text
+NIL ← [1] ⇄ [2] ⇄ [5] → NIL
+       ▲
+       ↑f
+```
+
+**Paso 1 — Preparar.** `↑A ← ↑f`, `b ← 0`.
+
+```text
+NIL ← [1] ⇄ [2] ⇄ [5] → NIL
+       ▲
+       ↑A                      b = 0
+```
+
+**Paso 2 — Primera vuelta.** 1 no es 2: `↑A ← ↑A.PS`. Para buscar alcanza con ir hacia adelante por PS; PA no se usa.
+
+```text
+NIL ← [1] ⇄ [2] ⇄ [5] → NIL
+             ▲
+             ↑A                b = 0
+```
+
+**Paso 3 — Segunda vuelta.** 2 es el buscado: `b ← 1`.
+
+**Paso 4 — Salida.** `b = 1` Sí: se informa que **existe**.
+
+**Si no existe** (por ejemplo 9), ↑A llega a NIL con `b = 0` y se informa que no existe. Con lista vacía, ↑A ya empieza en NIL y no se entra al ciclo.
+
+La lista no cambia: solo se mueve ↑A.
 
 [Ver diagrama SVG](ejercicio-02.svg) · [Ver diagrama PNG](ejercicio-02.png)

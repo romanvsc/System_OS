@@ -47,8 +47,46 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A <> NIL Y b = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Eliminar 20 de 10 → 20 → 30 deja 10 → 30; eliminar 10 cambia la cabeza.
+Partimos de esta lista y se ingresa `DATO = 20`.
+
+```text
+↑C → [10] → [20] → [30] → NIL
+```
+
+**Paso 1 — Buscar (círculo 1).** ↑A avanza con ↑N un paso atrás, hasta encontrar el 20.
+
+```text
+↑C → [10] → [20] → [30] → NIL
+       ▲      ▲
+       ↑N     ↑A                b = 1
+```
+
+**Paso 2 — Saltear.** `↑N = NIL` es No: `↑N.PS ← ↑A.PS`. El 10 pasa a apuntar al 30.
+
+```text
+↑C → [10] ──────────→ [30] → NIL
+             [20] ───┘
+              ▲
+              ↑A
+```
+
+**Paso 3 — Desconectar.** `↑A.PS ← NIL`.
+
+```text
+↑C → [10] → [30] → NIL
+↑A → [20] → NIL     (retirado)
+```
+
+**Borrar el primero** (`DATO = 10`): ↑A lo encuentra sin moverse y ↑N sigue en NIL. Por **Sí**, `↑C ← ↑A.PS`: la cabeza pasa al 20.
+
+```text
+↑N → NIL
+↑C ─────────→ [20] → [30] → NIL
+↑A → [10] ──┘
+```
+
+Después `↑A.PS ← NIL`. **Si no existe**, `b = 0` y la lista no se toca.
 
 [Ver diagrama SVG](eliminacion.svg) · [Ver diagrama PNG](eliminacion.png)

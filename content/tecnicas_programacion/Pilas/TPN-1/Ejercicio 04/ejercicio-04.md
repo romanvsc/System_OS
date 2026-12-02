@@ -29,9 +29,43 @@ Desde la salida del último bloque, conectá un único óvalo `Fin`. Los número
 
 - Círculo 1: vuelve justo antes del rombo `↑A <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Para `[7] → [4] → NIL` se muestran 7, 4 y cantidad 2.
+Partimos de esta pila:
+
+```text
+↑O → [7] → [4] → NIL
+```
+
+**Paso 1 — Rectángulo inicial.** ↑A arranca en el tope y `cantidad ← 0`.
+
+```text
+↑O → [7] → [4] → NIL
+      ▲
+      ↑A              cantidad = 0
+```
+
+**Paso 2 — Primera vuelta.** `↑A <> NIL` es Sí. Se muestra **7**, `cantidad` pasa a 1 y ↑A baja.
+
+```text
+↑O → [7] → [4] → NIL
+            ▲
+            ↑A        cantidad = 1
+```
+
+**Paso 3 — Segunda vuelta.** Se muestra **4**, `cantidad` pasa a 2 y ↑A baja a NIL.
+
+```text
+↑O → [7] → [4] → NIL
+                  ▲
+                  ↑A  cantidad = 2
+```
+
+**Paso 4 — Salida del ciclo.** `↑A <> NIL` es No. Se muestra `cantidad`: **2**.
+
+**Pila vacía:** si `↑O = NIL`, ↑A también es NIL, no se entra al ciclo y se muestra cantidad 0.
+
+La pila no cambia: ↑O sigue en el 7 y no se tocó ningún enlace.
 
 Desconectar un nodo no libera su memoria; si se debe liberar, hay que usar la operación enseñada en clase.
 

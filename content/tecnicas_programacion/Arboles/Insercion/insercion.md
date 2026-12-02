@@ -64,8 +64,58 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A <> NIL Y b = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Insertar 6 en raíz 8 con hijo izquierdo 3 lo enlaza como hijo derecho de 3. Si ya existe, no se inserta.
+Partimos de este árbol de búsqueda (menores a la izquierda, mayores a la derecha) y se ingresa `DATO = 5`.
+
+```text
+       8
+      / \
+     3   10
+      \
+       6
+```
+
+**Paso 1 — ↑A en 8.** 5 no es 8. `↑N ← ↑A` (el padre candidato). 5 < 8: `↑A ← ↑A.IZQ`.
+
+```text
+      [8]  ← ↑N
+      / \
+    (3)  10        ↑A en 3
+      \
+       6
+```
+
+**Paso 2 — ↑A en 3.** `↑N ← 3`. 5 > 3: `↑A ← ↑A.DER` (el 6).
+
+**Paso 3 — ↑A en 6.** `↑N ← 6`. 5 < 6: `↑A ← ↑A.IZQ`, que es NIL.
+
+```text
+       8
+      / \
+     3   10
+      \
+      [6]  ← ↑N
+      /
+    NIL  ← ↑A        acá va el 5
+```
+
+**Paso 4 — Insertar.** El ciclo termina con `b = 0` (no estaba). Se crea ↑P con 5, `IZQ` y `DER` en NIL. ↑N no es NIL y 5 < 6: `↑N.IZQ ← ↑P`.
+
+```text
+       8
+      / \
+     3   10
+      \
+       6
+      /
+     5
+```
+
+Se muestra "Dato insertado". ↑N hace falta porque cuando ↑A llega a NIL ya no se sabe de qué nodo venía.
+
+**Dato repetido:** con `DATO = 8`, en el primer nodo `DATO = ↑A.dato`: `b ← 1` y se muestra "Dato repetido".
+
+**Árbol vacío:** ↑A empieza en NIL, ↑N queda en NIL y por **Sí** se hace `↑R ← ↑P`: el nuevo es la raíz.
 
 [Ver diagrama SVG](insercion.svg) · [Ver diagrama PNG](insercion.png)

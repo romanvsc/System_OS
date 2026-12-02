@@ -72,8 +72,46 @@ Conectá la salida del último bloque a un único óvalo `Fin`. Los números de 
 - Círculo 3: regresa justo antes de `pasada < cantidad - 1`.
 - Círculo 4: regresa justo antes de `↑B <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Zoe → Ana → Luz pasa a Ana → Luz → Zoe. Vacía y un nodo ya están ordenadas.
+Partimos de esta cola:
+
+```text
+↑u → [Zoe] → [Ana] → [Luz] → NIL
+```
+
+**Paso 1 — Contar (círculo 1).** ↑A recorre toda la cola: `cantidad = 3`.
+
+**Paso 2 — Verificar el orden (círculo 2).** ↑A y ↑B avanzan juntos, ↑B siempre un nodo adelante, comparando cada par vecino.
+
+```text
+↑u → [Zoe] → [Ana] → [Luz] → NIL
+      ▲       ▲
+      ↑A      ↑B        Zoe > Ana → ordenada ← 0
+```
+
+Se muestra "No estaba ordenada; se ordenará".
+
+**Paso 3 — Primera pasada (círculo 3, pasada 0).** Se vuelve a empezar desde ↑u. Cada vez que un par está desordenado se **intercambian los nombres**, no los nodos: los enlaces no cambian.
+
+```text
+↑A en Zoe, ↑B en Ana → se intercambian:
+↑u → [Ana] → [Zoe] → [Luz] → NIL
+              ▲       ▲
+              ↑A      ↑B     Zoe > Luz → se intercambian:
+↑u → [Ana] → [Luz] → [Zoe] → NIL
+```
+
+Al final de cada pasada, el mayor quedó al fondo. `pasada ← 1`.
+
+**Paso 4 — Segunda pasada (pasada 1).** Ana < Luz y Luz < Zoe: no hay intercambios. `pasada ← 2`.
+
+**Paso 5 — Salida.** `pasada < cantidad - 1` (2 < 2) es falso: termina.
+
+```text
+↑u → [Ana] → [Luz] → [Zoe] → NIL
+```
+
+↑u sigue apuntando al mismo nodo de siempre; lo que cambió es el nombre guardado adentro.
 
 [Ver diagrama SVG](ejercicio-06.svg) · [Ver diagrama PNG](ejercicio-06.png)

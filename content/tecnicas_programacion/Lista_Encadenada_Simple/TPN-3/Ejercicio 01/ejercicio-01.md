@@ -28,8 +28,40 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Con 3 → 8 → NIL se muestran 3 y 8.
+Partimos de esta lista:
+
+```text
+↑C → [3] → [8] → NIL
+```
+
+**Paso 1 — Rectángulo inicial.** ↑A arranca en la cabeza. ↑C queda fijo.
+
+```text
+↑C → [3] → [8] → NIL
+      ▲
+      ↑A
+```
+
+**Paso 2 — Primera vuelta.** `↑A <> NIL` es Sí. Se muestra **3** y `↑A ← ↑A.PS`.
+
+```text
+↑C → [3] → [8] → NIL
+            ▲
+            ↑A
+```
+
+**Paso 3 — Segunda vuelta.** Se muestra **8** y ↑A pasa a NIL.
+
+```text
+↑C → [3] → [8] → NIL
+                  ▲
+                  ↑A
+```
+
+**Paso 4 — Salida.** `↑A <> NIL` es No: fin.
+
+La lista no cambia: ↑C sigue en el 3 y ningún enlace se modificó.
 
 [Ver diagrama SVG](ejercicio-01.svg) · [Ver diagrama PNG](ejercicio-01.png)

@@ -39,9 +39,49 @@ Desde la salida del último bloque, conectá un único óvalo `Fin`. Los número
 
 - Círculo 1: vuelve justo antes del rombo `↑A <> NIL Y b = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En `[8] → [5] → [2]`, al buscar 5 se muestran 8 y 5.
+Partimos de esta pila y se ingresa `DATO = 5`.
+
+```text
+↑Y → [8] → [5] → [2] → NIL
+```
+
+**Paso 1 — Rectángulo inicial y entrada.** ↑A arranca en el tope y `b ← 0`.
+
+```text
+↑Y → [8] → [5] → [2] → NIL
+      ▲
+      ↑A                     b = 0
+```
+
+**Paso 2 — Primera vuelta.** Se muestra **8**. Como 8 no es 5, por **No** ↑A baja.
+
+```text
+↑Y → [8] → [5] → [2] → NIL
+            ▲
+            ↑A               b = 0
+```
+
+**Paso 3 — Segunda vuelta.** Se muestra **5**. Como 5 es el buscado, por **Sí** `b ← 1` y ↑A se queda ahí.
+
+```text
+↑Y → [8] → [5] → [2] → NIL
+            ▲
+            ↑A               b = 1
+```
+
+**Paso 4 — Salida.** `b = 0` es falso, se sale del ciclo. En el rombo `b = 0` se va por **No**: no hay mensaje. Se mostraron **8 y 5**; el 2 no se muestra porque está después del encontrado.
+
+**¿Y si no existe?** Con `DATO = 9` se muestran 8, 5 y 2, ↑A llega a NIL con `b = 0` y se muestra "El elemento no existe".
+
+```text
+↑Y → [8] → [5] → [2] → NIL
+                        ▲
+                        ↑A   b = 0
+```
+
+La pila no cambia: solo se mueve ↑A.
 
 Desconectar un nodo no libera su memoria; si se debe liberar, hay que usar la operación enseñada en clase.
 

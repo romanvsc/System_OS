@@ -65,8 +65,48 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A <> NIL Y ↑B <> NIL Y seguir = 1`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-ALFA 1 → 2 → 2 → 5 y BETA 2 → 2 → 4 → 5 producen 2 → 5.
+Partimos de dos listas ordenadas. La lista resultado (↑chi cabeza, ↑U último) empieza vacía.
+
+```text
+ALFA ↑pria → [1] → [2] → [2] → [5] → NIL
+BETA ↑prib → [2] → [2] → [4] → [5] → NIL
+```
+
+La idea: como las dos están ordenadas, se compara ↑A con ↑B y **avanza el que tiene el menor**. Cuando son iguales, el dato está en ambas.
+
+**Paso 1 — 1 contra 2.** `1 < 2`: avanza ↑A.
+
+```text
+ALFA → [1] → [2] → [2] → [5] → NIL
+              ▲
+              ↑A
+BETA → [2] → [2] → [4] → [5] → NIL
+        ▲
+        ↑B
+```
+
+**Paso 2 — 2 contra 2.** Iguales. ↑chi está vacía: se crea ↑P con 2, `↑chi ← ↑P`, `↑U ← ↑P`. Avanzan los dos.
+
+```text
+↑chi → [2] → NIL
+        ▲
+        ↑U
+```
+
+**Paso 3 — 2 contra 2 otra vez.** Iguales, pero `↑U.dato <> ↑A.dato` es No (el 2 ya está al final del resultado): no se repite. Avanzan los dos.
+
+**Paso 4 — 5 contra 4.** `5 > 4`: avanza ↑B.
+
+**Paso 5 — 5 contra 5.** Iguales y distinto del último (2): se crea ↑P con 5, `↑U.PS ← ↑P`, `↑U ← ↑P`. Avanzan los dos; ↑A llega a NIL y termina.
+
+```text
+↑chi → [2] → [5] → NIL
+              ▲
+              ↑U
+```
+
+Se agrega siempre por ↑U (al final), así el resultado queda ascendente. ALFA y BETA no cambian.
 
 [Ver diagrama SVG](ejercicio-09.svg) · [Ver diagrama PNG](ejercicio-09.png)

@@ -38,8 +38,38 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 No hay conectores numerados.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Al agregar 30 al final de la circular 10, 20, el orden desde la cabeza es 10, 20, 30 y la cabeza sigue siendo 10.
+Partimos de esta doble circular y se ingresa `DATO = 30`.
+
+```text
+↑C → [10] ⇄ [20]
+       ▲      ▲
+       └PS/PA─┘
+```
+
+**Paso 1 — Ubicar el último.** `↑N ← ↑C.PA`: es el 20. En una doble circular no hace falta recorrer.
+
+```text
+              ↑N
+              ▼
+↑C → [10] ⇄ [20]
+       ▲      ▲
+       └PS/PA─┘            ↑P → [30]  (suelto)
+```
+
+**Paso 2 — Los enlaces del nuevo.** `↑P.PA ← ↑N` (atrás al 20) y `↑P.PS ← ↑C` (adelante al 10).
+
+**Paso 3 — Los vecinos lo reconocen.** `↑N.PS ← ↑P` (el 20 apunta adelante al 30) y `↑C.PA ← ↑P` (el 10 apunta atrás al 30).
+
+```text
+↑C → [10] ⇄ [20] ⇄ [30]
+       ▲             ▲
+       └─── PS/PA ───┘
+```
+
+↑C no cambia: el 30 quedó entre el último y el primero, o sea, al final.
+
+**Lista vacía:** `↑P.PA ← ↑P`, `↑P.PS ← ↑P`, `↑C ← ↑P`.
 
 [Ver diagrama SVG](insercion_final.svg) · [Ver diagrama PNG](insercion_final.png)

@@ -38,8 +38,50 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A <> NIL Y ↑B <> NIL Y iguales = 1`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-1 → 2 y 1 → 2 son idénticas; 1 → 2 y 1 → 2 → 3 no lo son.
+**Caso 1: listas iguales.**
+
+```text
+↑e → [1] → [2] → NIL
+↑h → [1] → [2] → NIL
+```
+
+**Paso 1.** ↑A y ↑B arrancan en sus cabezas. 1 = 1: avanzan los dos.
+
+```text
+↑e → [1] → [2] → NIL
+            ▲
+            ↑A
+↑h → [1] → [2] → NIL
+            ▲
+            ↑B
+```
+
+**Paso 2.** 2 = 2: avanzan los dos y llegan a NIL **a la vez**.
+
+**Paso 3.** `iguales = 1 Y ↑A = NIL Y ↑B = NIL`: Sí. Se informa que son idénticas.
+
+**Caso 2: una lista más larga.**
+
+```text
+↑e → [1] → [2] → NIL
+↑h → [1] → [2] → [3] → NIL
+```
+
+Los dos primeros datos coinciden, pero cuando ↑A llega a NIL, ↑B todavía está en el 3.
+
+```text
+↑e → [1] → [2] → NIL
+                  ▲
+                  ↑A
+↑h → [1] → [2] → [3] → NIL
+                  ▲
+                  ↑B
+```
+
+`↑B = NIL` es falso: se va por **No**, no son idénticas. Por eso el IF final no mira solo `iguales`, también mira que las dos hayan terminado juntas.
+
+**Caso 3: un dato distinto.** Con 1 → 2 y 1 → 5, al comparar 2 con 5 se hace `iguales ← 0` y el ciclo corta enseguida.
 
 [Ver diagrama SVG](ejercicio-08.svg) · [Ver diagrama PNG](ejercicio-08.png)

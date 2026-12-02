@@ -43,9 +43,43 @@ Desde la salida del último bloque, conectá un único óvalo `Fin`. Los número
 
 - Círculo 1: vuelve justo antes del rombo `↑A <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Para caracteres `A → n → a → + → L → u → i → s`, se muestran Ana y Luis.
+Cada nodo guarda un carácter. Partimos de esta pila:
+
+```text
+↑U → [A] → [n] → [a] → [+] → [L] → [u] → [i] → [s] → NIL
+```
+
+**Paso 1 — Rectángulo inicial.** ↑A arranca en el tope y `nombre ← ""`.
+
+**Paso 2 — Vueltas con letras.** Mientras ↑A no encuentra un `+`, por **No** se va pegando la letra a `nombre`.
+
+```text
+↑U → [A] → [n] → [a] → [+] → [L] → [u] → [i] → [s] → NIL
+                        ▲
+                        ↑A           nombre = "Ana"
+```
+
+**Paso 3 — Llega al separador.** `↑A.dato = "+"` es Sí. `nombre <> ""` es Sí: se muestra **Ana**. Después `nombre ← ""` para empezar el siguiente. ↑A baja.
+
+```text
+↑U → [A] → [n] → [a] → [+] → [L] → [u] → [i] → [s] → NIL
+                              ▲
+                              ↑A     nombre = ""
+```
+
+**Paso 4 — Siguen las letras.** Se arma "Luis" hasta que ↑A llega a NIL.
+
+```text
+↑U → [A] → [n] → [a] → [+] → [L] → [u] → [i] → [s] → NIL
+                                                      ▲
+                                                      ↑A   nombre = "Luis"
+```
+
+**Paso 5 — Después del ciclo.** El último nombre no tiene `+` detrás, por eso hay un IF fuera del ciclo: `nombre <> ""` es Sí y se muestra **Luis**.
+
+Se mostraron **Ana** y **Luis**. La pila no cambia: solo se mueve ↑A.
 
 Desconectar un nodo no libera su memoria; si se debe liberar, hay que usar la operación enseñada en clase.
 

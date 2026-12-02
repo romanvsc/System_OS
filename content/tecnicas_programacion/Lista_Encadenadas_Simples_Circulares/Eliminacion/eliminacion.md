@@ -68,8 +68,46 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 - Círculo 1: regresa justo antes de `↑U.PS <> ↑C`.
 - Círculo 2: regresa justo antes de `detener = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En 10 → 20 → 30 → 10, eliminar 10 deja 20 → 30 → 20; si había solo 10, la cabeza queda NIL.
+Partimos de esta circular y se ingresa `DATO = 10` (la cabeza).
+
+```text
+↑C → [10] → [20] → [30]
+       ▲             │
+       └─────────────┘
+```
+
+**Paso 1 — Ubicar el último (círculo 1).** ↑U queda en el 30.
+
+**Paso 2 — Preparar.** `↑A ← ↑C`, `↑N ← ↑U`. En una circular, el anterior del primero es el último: por eso ↑N no empieza en NIL.
+
+```text
+       ↑A            ↑N
+       ▼             ▼
+↑C → [10] → [20] → [30]
+       ▲             │
+       └─────────────┘
+```
+
+**Paso 3 — Buscar (círculo 2).** El 10 coincide enseguida: `b ← 1`, `detener ← 1`.
+
+**Paso 4 — Saltear.** `↑P ← ↑A`. No es el único (`↑A.PS = ↑A` No). `↑N.PS ← ↑A.PS`: el 30 pasa a apuntar al 20. Como `↑A = ↑C`, `↑C ← ↑A.PS`: la cabeza pasa al 20.
+
+```text
+↑C → [20] → [30]
+       ▲      │
+       └──────┘
+```
+
+**Paso 5 — Desconectar.** `↑P.PS ← NIL`. Se muestra "Dato eliminado".
+
+```text
+↑P → [10] → NIL     (retirado)
+```
+
+**Un solo nodo:** su PS es él mismo, entonces `↑C ← NIL` y la lista queda vacía.
+
+**Si no existe**, ↑A da la vuelta completa, vuelve a ↑C con `b = 0` y se muestra "Dato no encontrado".
 
 [Ver diagrama SVG](eliminacion.svg) · [Ver diagrama PNG](eliminacion.png)

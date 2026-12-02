@@ -58,8 +58,54 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `(↑A <> NIL O ↑H <> NIL) Y seguir = 1`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Una raíz con tres hijos, cada uno sin hijos, tiene 3 hojas.
+Partimos de este árbol general:
+
+```text
+         1
+      /  |  \
+     2   3   4
+         |
+         5
+```
+
+En la representación HIJO / HERMANO, cada nodo apunta solo a su **primer hijo** (↓) y a su **hermano siguiente** (→):
+
+```text
+[1]
+ ↓
+[2] → [3] → [4] → NIL
+       ↓
+      [5]
+```
+
+Una hoja es un nodo con `HIJO = NIL`. La pila ↑H guarda los hermanos que quedan pendientes mientras se baja por los hijos.
+
+**Paso 1 — ↑A en 1.** Tiene hijo: no es hoja. No tiene hermano. `↑A ← ↑A.HIJO` (el 2).
+
+**Paso 2 — ↑A en 2.** `HIJO = NIL`: **es hoja**, cantidad 1. Tiene hermano (3): se apila. `↑A ← ↑A.HIJO` (NIL).
+
+```text
+↑H → [3] → NIL          ↑A = NIL     cantidad 1
+```
+
+**Paso 3 — Desapilar el 3.** ↑A es NIL: `↑A ← 3`. Tiene hijo (5): no es hoja. Tiene hermano (4): se apila. `↑A ← 5`.
+
+```text
+↑H → [4] → NIL          ↑A en 5      cantidad 1
+```
+
+**Paso 4 — ↑A en 5.** Es hoja: cantidad 2. Sin hermano. ↑A pasa a NIL.
+
+**Paso 5 — Desapilar el 4.** Es hoja: cantidad 3. ↑A pasa a NIL.
+
+```text
+↑H → NIL                ↑A = NIL     cantidad 3
+```
+
+**Paso 6 — Salida.** ↑A es NIL y la pila está vacía: se muestra **3** (las hojas 2, 5 y 4).
+
+El árbol no cambia: los nodos de la pila guardan referencias, no mueven nodos del árbol.
 
 [Ver diagrama SVG](contar_hojas.svg) · [Ver diagrama PNG](contar_hojas.png)

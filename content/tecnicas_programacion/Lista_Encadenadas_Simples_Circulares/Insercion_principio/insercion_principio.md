@@ -42,8 +42,39 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑U.PS <> ↑C`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Insertar 5 antes de 10 → 20 → 10 da 5 → 10 → 20 → 5.
+Partimos de esta circular y se ingresa `DATO = 5`.
+
+```text
+↑C → [10] → [20]
+       ▲      │
+       └──────┘
+```
+
+**Paso 1 — Crear y buscar el último.** Se crea ↑P con 5. ↑U recorre hasta el nodo cuyo PS es ↑C: el 20. Hace falta porque el último tiene que apuntar al nuevo primero.
+
+```text
+              ↑U
+              ▼
+↑C → [10] → [20]
+       ▲      │
+       └──────┘            ↑P → [5]  (suelto)
+```
+
+**Paso 2 — Enlazar.**
+- `↑P.PS ← ↑C`: el 5 apunta al 10.
+- `↑U.PS ← ↑P`: el 20 ahora apunta al 5 (el círculo pasa por el nuevo).
+- `↑C ← ↑P`: la cabeza es el 5.
+
+```text
+↑C → [5] → [10] → [20]
+      ▲             │
+      └─────────────┘
+```
+
+Comparado con insertar al final, la única diferencia es el último paso: acá **sí** se mueve la cabeza.
+
+**Lista vacía:** `↑P.PS ← ↑P` y `↑C ← ↑P`.
 
 [Ver diagrama SVG](insercion_principio.svg) · [Ver diagrama PNG](insercion_principio.png)

@@ -54,9 +54,67 @@ Desde la salida del último bloque, conectá un único óvalo `Fin`. Los número
 - Círculo 1: vuelve justo antes del rombo `(↑A <> NIL O ↑B <> NIL) Y seguir = 1`.
 - Círculo 2: vuelve justo antes del rombo `↑H <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Con U = `[1] → [2]` e I = `[8]`, resulta O = `[1] → [8] → [2]`; las dos pilas originales no cambian.
+Partimos de dos pilas. La pila resultado ↑O y la auxiliar ↑H empiezan vacías.
+
+```text
+↑U → [1] → [2] → NIL
+↑I → [8] → NIL
+↑H → NIL
+↑O → NIL
+```
+
+**¿Por qué una pila auxiliar ↑H?** En una pila solo se inserta arriba. Si copiáramos 1, 8, 2 directamente en ↑O, quedaría al revés (2 arriba). Por eso primero se apilan en ↑H (queda invertido) y después se pasan de ↑H a ↑O, que los vuelve a invertir y quedan en el orden pedido.
+
+**Paso 1 — Primera vuelta del ciclo 1, copiar de U.** ↑A está en el 1. Se crea ↑P, se copia el 1, `↑P.PS ← ↑H` y `↑H ← ↑P`. ↑A baja al 2.
+
+```text
+↑U → [1] → [2] → NIL
+            ▲
+            ↑A
+↑H → [1] → NIL
+```
+
+**Paso 2 — Misma vuelta, copiar de I.** ↑B está en el 8. Se crea otro nodo con 8 y se apila en ↑H. ↑B baja a NIL.
+
+```text
+↑I → [8] → NIL
+            ▲
+            ↑B
+↑H → [8] → [1] → NIL
+```
+
+**Paso 3 — Segunda vuelta del ciclo 1.** ↑A todavía tiene el 2: se copia y se apila en ↑H. ↑A baja a NIL. ↑B ya es NIL, así que ese IF se saltea (es el sobrante de la pila más larga).
+
+```text
+↑H → [2] → [8] → [1] → NIL
+```
+
+Ahora ↑A y ↑B son NIL: se sale del ciclo 1.
+
+**Paso 4 — Ciclo 2, pasar de ↑H a ↑O (primera vuelta).** `↑P ← ↑H` toma el nodo de arriba, `↑H ← ↑H.PS` baja el tope de H, `↑P.PS ← ↑O` lo engancha sobre O y `↑O ← ↑P` lo hace tope. **No se crean nodos**: se mueven.
+
+```text
+↑H → [8] → [1] → NIL
+↑O → [2] → NIL
+```
+
+**Paso 5 — Segunda vuelta.** Se mueve el 8.
+
+```text
+↑H → [1] → NIL
+↑O → [8] → [2] → NIL
+```
+
+**Paso 6 — Tercera vuelta.** Se mueve el 1. ↑H queda en NIL y se sale del ciclo 2.
+
+```text
+↑H → NIL
+↑O → [1] → [8] → [2] → NIL
+```
+
+Resultado: desde el tope, **1 (de U), 8 (de I), 2 (sobrante de U)**. Las pilas ↑U y ↑I quedan igual, porque se copiaron los datos y solo se movieron ↑A y ↑B.
 
 Desconectar un nodo no libera su memoria; si se debe liberar, hay que usar la operación enseñada en clase.
 

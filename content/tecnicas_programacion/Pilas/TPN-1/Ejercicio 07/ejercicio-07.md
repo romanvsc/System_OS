@@ -90,9 +90,72 @@ Desde la salida del último bloque, conectá un único óvalo `Fin`. Los número
 - Círculo 1: vuelve justo antes del rombo `cantidad < 2`.
 - Círculo 2: vuelve justo antes del rombo `↑A <> NIL Y b = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En `[9] → [3]`, los pares (3, 9) y (1, 5) dejan `[5] → [3]`.
+Acciones: 1 = insertar, 2 = buscar, 3 = eliminar. Partimos de esta pila y se ingresan los pares `(3, 4)` y `(1, 5)`.
+
+```text
+↑E → [9] → [4] → [3] → NIL
+```
+
+**Primer par: ACCION = 3, DATO = 4 (eliminar el 4).**
+
+**Paso 1 — Preparar la búsqueda.** `↑A ← ↑E`, `↑N ← NIL`, `b ← 0`. ↑N va a guardar el nodo anterior a ↑A, que se necesita para "saltear" al que se elimina.
+
+```text
+↑N → NIL
+↑E → [9] → [4] → [3] → NIL
+      ▲
+      ↑A
+```
+
+**Paso 2 — Primera vuelta del ciclo 2.** 9 no es 4: `↑N ← ↑A` y `↑A ← ↑A.PS`.
+
+```text
+↑E → [9] → [4] → [3] → NIL
+      ▲     ▲
+      ↑N    ↑A
+```
+
+**Paso 3 — Segunda vuelta.** 4 es el buscado: `b ← 1`, ↑A queda en el 4 y ↑N en el 9.
+
+**Paso 4 — Desenganchar.** `b = 1` Sí, `ACCION = 2` No, `↑N = NIL` No (el 4 no es el tope), entonces `↑N.PS ← ↑A.PS`: el 9 pasa a apuntar al 3.
+
+```text
+↑E → [9] ───────→ [3] → NIL
+            [4] ─┘
+             ▲
+             ↑A
+```
+
+**Paso 5 — Desconectar el nodo.** `↑A.PS ← NIL`. El 4 queda suelto, fuera de la pila.
+
+```text
+↑E → [9] → [3] → NIL
+↑A → [4] → NIL      (suelto)
+```
+
+> Si el buscado hubiera sido el 9 (el tope), ↑N seguiría en NIL y por **Sí** se haría `↑E ← ↑A.PS`: el tope pasa a ser el 4.
+
+`cantidad` pasa a 1 y se vuelve al círculo 1.
+
+**Segundo par: ACCION = 1, DATO = 5 (insertar el 5).**
+
+**Paso 6 — Crear y enlazar.** `↑P ← New(PILA)`, `↑P.dato ← 5`, `↑P.PS ← ↑E` (apunta al 9).
+
+```text
+↑P → [5] ─┐
+          ▼
+    ↑E → [9] → [3] → NIL
+```
+
+**Paso 7 — Mover el tope.** `↑E ← ↑P`.
+
+```text
+↑E → [5] → [9] → [3] → NIL
+```
+
+`cantidad` pasa a 2: `cantidad < 2` es No y se sale hacia `Fin`.
 
 Desconectar un nodo no libera su memoria; si se debe liberar, hay que usar la operación enseñada en clase.
 

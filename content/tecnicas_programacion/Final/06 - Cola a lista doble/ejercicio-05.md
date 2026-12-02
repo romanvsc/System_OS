@@ -51,8 +51,44 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 - Círculo 1: regresa justo antes de `↑A <> NIL`.
 - Círculo 2: regresa justo antes de `↑Q <> NIL Y seguir = 1`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Con LDES A y cola B → C, queda A ⇄ B ⇄ C; la cola continúa B → C.
+Partimos de una lista doble con un trabajo y una cola con dos.
+
+```text
+NIL ← [A] → NIL          (LDES ↑g)
+↑u → [B] → [C] → NIL     (cola)
+```
+
+**Paso 1 — Buscar el último de la LDES (círculo 1).** ↑A recorre hasta NIL; ↑F queda en A.
+
+```text
+NIL ← [A] → NIL
+       ▲
+       ↑F
+```
+
+**Paso 2 — Copiar B (círculo 2).** ↑Q está en B. Se crea ↑P con B, `↑P.PA ← ↑F` (apunta hacia atrás a A), `↑P.PS ← NIL`. Como la LDES no está vacía, `↑F.PS ← ↑P` (A apunta a B). Después `↑F ← ↑P`. ↑Q avanza.
+
+```text
+NIL ← [A] ⇄ [B] → NIL
+             ▲
+             ↑F
+↑u → [B] → [C] → NIL
+            ▲
+            ↑Q
+```
+
+**Paso 3 — Copiar C.** Igual: C apunta hacia atrás a B, B apunta a C, ↑F pasa a C. ↑Q llega a NIL.
+
+```text
+NIL ← [A] ⇄ [B] ⇄ [C] → NIL
+                   ▲
+                   ↑F
+```
+
+**Paso 4 — Salida.** ↑Q es NIL: fin. Los trabajos quedan al final, en el mismo orden de la cola.
+
+La cola **no se vacía**: ↑Q solo la recorre y se copian los nombres.
 
 [Ver diagrama SVG](ejercicio-05.svg) · [Ver diagrama PNG](ejercicio-05.png)

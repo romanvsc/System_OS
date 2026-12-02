@@ -47,9 +47,51 @@ Desde la salida del último bloque, conectá un único óvalo `Fin`. Los número
 
 - Círculo 1: vuelve justo antes del rombo `↑A <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Para edades 8, 10 y 9: cantidad 3, promedio 9, mayor 10 y menor 8.
+Partimos de esta pila de edades:
+
+```text
+↑L → [8] → [10] → [9] → NIL
+```
+
+**Paso 1 — Rectángulo inicial.** ↑A arranca en el tope. Como `↑A <> NIL`, se va por **Sí** y `mayor` y `menor` toman el primer dato (8), así se compara contra una edad real y no contra 0.
+
+```text
+↑L → [8] → [10] → [9] → NIL
+      ▲
+      ↑A          cantidad 0 · suma 0 · mayor 8 · menor 8
+```
+
+**Paso 2 — Primera vuelta.** Se cuenta el 8: cantidad 1, suma 8. 8 no es mayor ni menor que 8. ↑A baja.
+
+```text
+↑L → [8] → [10] → [9] → NIL
+            ▲
+            ↑A    cantidad 1 · suma 8 · mayor 8 · menor 8
+```
+
+**Paso 3 — Segunda vuelta.** Se cuenta el 10: cantidad 2, suma 18. 10 > 8, entonces `mayor ← 10`. ↑A baja.
+
+```text
+↑L → [8] → [10] → [9] → NIL
+                   ▲
+                   ↑A   cantidad 2 · suma 18 · mayor 10 · menor 8
+```
+
+**Paso 4 — Tercera vuelta.** Se cuenta el 9: cantidad 3, suma 27. No cambia mayor ni menor. ↑A baja a NIL.
+
+```text
+↑L → [8] → [10] → [9] → NIL
+                         ▲
+                         ↑A   cantidad 3 · suma 27 · mayor 10 · menor 8
+```
+
+**Paso 5 — Salida.** `promedio ← 27 / 3 = 9`. Se muestran **cantidad 3, promedio 9, mayor 10, menor 8**.
+
+**Pila vacía:** si `↑L = NIL`, se va por **No** del primer rombo, se muestran cantidad 0 y "Pila vacía", y nunca se divide por cero.
+
+La pila no cambia: solo se mueve ↑A.
 
 Desconectar un nodo no libera su memoria; si se debe liberar, hay que usar la operación enseñada en clase.
 

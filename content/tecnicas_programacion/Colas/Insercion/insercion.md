@@ -41,8 +41,46 @@ Conectá la salida del último bloque a un único óvalo `Fin`. Los números de 
 
 No hay conectores numerados.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Con 10 → 20, insertar 30 produce 10 → 20 → 30.
+Partimos de esta cola (↑C primero, ↑U último) y se ingresa `DATO = 30`. En una cola **se inserta por el final**.
+
+```text
+↑C → [10] → [20] → NIL
+              ▲
+              ↑U
+```
+
+**Paso 1 — Crear el nodo.** `↑P ← New(COLA)`, `↑P.dato ← 30`, `↑P.PS ← NIL` (va a ser el último).
+
+```text
+↑P → [30] → NIL     (suelto)
+```
+
+**Paso 2 — ¿Cola vacía?** `↑C = NIL` es No: `↑U.PS ← ↑P`. El 20 pasa a apuntar al 30.
+
+```text
+↑C → [10] → [20] → [30] → NIL
+              ▲      ▲
+              ↑U     ↑P
+```
+
+**Paso 3 — Mover el último.** `↑U ← ↑P`.
+
+```text
+↑C → [10] → [20] → [30] → NIL
+                     ▲
+                     ↑U
+```
+
+↑C no se mueve: el primero sigue siendo el 10.
+
+**Cola vacía:** ↑C y ↑U son NIL. Por **Sí** se hace `↑C ← ↑P` y después `↑U ← ↑P`: el nodo es primero y último a la vez.
+
+```text
+↑C → [30] → NIL
+       ▲
+       ↑U
+```
 
 [Ver diagrama SVG](insercion.svg) · [Ver diagrama PNG](insercion.png)

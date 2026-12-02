@@ -32,8 +32,40 @@ Conectá la salida del último bloque a un único óvalo `Fin`. Los números de 
 
 - Círculo 1: regresa justo antes de `↑B <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Con 4 → 7 se muestran 4, 7 y 2.
+Partimos de esta cola (el 4 es el primero, el que saldría antes):
+
+```text
+primero ↑A → [4] → [7] → NIL
+```
+
+**Paso 1 — Rectángulo inicial.** ↑B arranca en el primero y `cantidad ← 0`. ↑A queda fijo.
+
+```text
+↑A → [4] → [7] → NIL
+      ▲
+      ↑B          cantidad 0
+```
+
+**Paso 2 — Primera vuelta.** `↑B <> NIL` es Sí. Se muestra **4**, cantidad pasa a 1 y ↑B avanza.
+
+```text
+↑A → [4] → [7] → NIL
+            ▲
+            ↑B    cantidad 1
+```
+
+**Paso 3 — Segunda vuelta.** Se muestra **7**, cantidad pasa a 2 y ↑B llega a NIL.
+
+```text
+↑A → [4] → [7] → NIL
+                  ▲
+                  ↑B   cantidad 2
+```
+
+**Paso 4 — Salida.** `↑B <> NIL` es No. Se muestra **cantidad 2**.
+
+La cola no cambia: solo se movió ↑B.
 
 [Ver diagrama SVG](ejercicio-01.svg) · [Ver diagrama PNG](ejercicio-01.png)

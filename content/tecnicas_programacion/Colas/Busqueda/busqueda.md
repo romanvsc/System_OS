@@ -41,8 +41,36 @@ Conectá la salida del último bloque a un único óvalo `Fin`. Los números de 
 
 - Círculo 1: regresa justo antes de `↑A <> NIL Y b = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En 10 → 20 → 30, buscar 20 lo encuentra y deja la cola igual.
+Partimos de esta cola y se ingresa `DATO = 20`.
+
+```text
+↑C → [10] → [20] → [30] → NIL
+```
+
+**Paso 1 — Rectángulo inicial.** ↑A arranca en el primero y `b ← 0`.
+
+```text
+↑C → [10] → [20] → [30] → NIL
+       ▲
+       ↑A                       b = 0
+```
+
+**Paso 2 — Primera vuelta.** 10 no es 20: `↑A ← ↑A.PS`.
+
+```text
+↑C → [10] → [20] → [30] → NIL
+              ▲
+              ↑A                b = 0
+```
+
+**Paso 3 — Segunda vuelta.** 20 es el buscado: `b ← 1`.
+
+**Paso 4 — Salida.** Se sale del ciclo; `b = 1`: "Dato encontrado".
+
+**Si no existe**, ↑A llega a NIL con `b = 0`: "Dato no encontrado".
+
+La cola no cambia: ↑A solo la recorre, no se saca ningún nodo.
 
 [Ver diagrama SVG](busqueda.svg) · [Ver diagrama PNG](busqueda.png)

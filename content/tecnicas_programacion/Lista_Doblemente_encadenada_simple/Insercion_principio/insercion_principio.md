@@ -38,8 +38,38 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 No hay conectores numerados.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Insertar 5 en 10 ⇄ 20 produce NIL ← 5 ⇄ 10 ⇄ 20 → NIL.
+Partimos de esta lista y se ingresa `DATO = 5`.
+
+```text
+NIL ← [10] ⇄ [20] → NIL
+        ▲
+        ↑C
+```
+
+**Paso 1 — Crear.** `↑P ← New(LDES)`, `↑P.dato ← 5`, `↑P.PA ← NIL` (va a ser el primero) y `↑P.PS ← ↑C` (apunta adelante al 10).
+
+```text
+NIL ← [5] ──→ [10] ⇄ [20] → NIL
+       ▲
+       ↑P        el 10 todavía apunta atrás a NIL
+```
+
+**Paso 2 — Enlace hacia atrás.** `↑C <> NIL` es Sí: `↑C.PA ← ↑P`. Ahora el 10 apunta atrás al 5.
+
+```text
+NIL ← [5] ⇄ [10] ⇄ [20] → NIL
+```
+
+**Paso 3 — Mover la cabeza.** `↑C ← ↑P`.
+
+```text
+NIL ← [5] ⇄ [10] ⇄ [20] → NIL
+       ▲
+       ↑C
+```
+
+**Lista vacía:** ↑C es NIL, así que se saltea `↑C.PA ← ↑P` (no hay nodo) y queda `NIL ← [5] → NIL`.
 
 [Ver diagrama SVG](insercion_principio.svg) · [Ver diagrama PNG](insercion_principio.png)

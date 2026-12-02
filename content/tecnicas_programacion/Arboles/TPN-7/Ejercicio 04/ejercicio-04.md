@@ -95,8 +95,44 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 - Círculo 1: regresa justo antes de `(↑A <> NIL O ↑H <> NIL) Y seguir = 1`.
 - Círculo 2: regresa justo antes de `(↑A <> NIL O ↑H <> NIL) Y seguir = 1`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Si la raíz tiene dos nodos a la izquierda y uno a la derecha, informa que no está balanceado.
+Partimos de este árbol:
+
+```text
+         8
+       /   \
+      3     10
+       \
+        6
+   ─────────  ──────
+   rama izq.  rama der.
+```
+
+Se cuentan por separado los nodos de la rama izquierda (desde `↑R.IZQ`) y los de la rama derecha (desde `↑R.DER`). La raíz no se cuenta en ninguna.
+
+**Rama izquierda (círculo 1).** ↑A arranca en el 3.
+
+- ↑A en 3: `izquierda = 1`. Tiene derecho (6): se apila. `↑A ← 3.IZQ` (NIL).
+
+```text
+↑H → [6] → NIL            ↑A = NIL     izquierda 1
+```
+
+- ↑A es NIL: se desapila el 6. `izquierda = 2`. Sin hijos: ↑A a NIL.
+
+```text
+↑H → NIL                  ↑A = NIL     izquierda 2
+```
+
+La pila quedó vacía y ↑A es NIL: termina la rama izquierda.
+
+**Rama derecha (círculo 2).** ↑A arranca en el 10.
+
+- ↑A en 10: `derecha = 1`. Sin hijos: ↑A a NIL y la pila está vacía. Termina.
+
+**Comparación.** `izquierda = derecha` → 2 = 1 es No: se muestra **"No está balanceado"**.
+
+Si se agregara un hijo al 10, las dos ramas tendrían 2 nodos y el árbol estaría balanceado según la definición del enunciado. El árbol no cambia: la pila guarda referencias.
 
 [Ver diagrama SVG](ejercicio-04.svg) · [Ver diagrama PNG](ejercicio-04.png)

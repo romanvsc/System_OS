@@ -32,8 +32,35 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 No hay conectores numerados.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Insertar 5 en 10 → 20 produce 5 → 10 → 20.
+Partimos de esta lista y se ingresa `DATO = 5`.
+
+```text
+↑C → [10] → [20] → NIL
+```
+
+**Paso 1 — Crear.** `↑P ← New(LES)`, `↑P.dato ← 5`.
+
+```text
+↑P → [5]            (suelto)
+↑C → [10] → [20] → NIL
+```
+
+**Paso 2 — Enlazar.** `↑P.PS ← ↑C`: el nuevo apunta a la cabeza actual.
+
+```text
+↑P → [5] ─┐
+          ▼
+    ↑C → [10] → [20] → NIL
+```
+
+**Paso 3 — Mover la cabeza.** `↑C ← ↑P`.
+
+```text
+↑C → [5] → [10] → [20] → NIL
+```
+
+No hace falta recorrer: insertar al principio es igual que apilar. **Lista vacía:** ↑C es NIL, así que `↑P.PS ← NIL` y queda `↑C → [5] → NIL`, sin caso especial.
 
 [Ver diagrama SVG](insercion_principio.svg) · [Ver diagrama PNG](insercion_principio.png)

@@ -74,8 +74,50 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `(↑A <> NIL O ↑B <> NIL) Y seguir = 1`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-T = 1 → 2 → 3 y L = 8 producen NIL ← 1 ⇄ 8 ⇄ 2 ⇄ 3 → NIL.
+Partimos de dos listas simples. La LDES nueva (↑C cabeza, ↑F último) empieza vacía.
+
+```text
+↑T → [1] → [2] → [3] → NIL
+↑L → [8] → NIL
+↑C → NIL
+```
+
+**Paso 1 — Primera vuelta, de T.** Se crea ↑P con 1, `↑P.PA ← ↑F` (NIL), `↑P.PS ← NIL`. La LDES está vacía: `↑C ← ↑P`. `↑F ← ↑P`. ↑A avanza.
+
+```text
+NIL ← [1] → NIL
+       ▲
+       ↑C ↑F
+```
+
+**Paso 2 — Misma vuelta, de L.** Se crea ↑P con 8, `↑P.PA ← ↑F` (apunta hacia atrás al 1). `↑F.PS ← ↑P` (el 1 apunta al 8). `↑F ← ↑P`. ↑B llega a NIL.
+
+```text
+NIL ← [1] ⇄ [8] → NIL
+             ▲
+             ↑F
+```
+
+**Paso 3 — Segunda vuelta.** De T se agrega el 2 al final. ↑B ya es NIL: se saltea.
+
+```text
+NIL ← [1] ⇄ [8] ⇄ [2] → NIL
+                   ▲
+                   ↑F
+```
+
+**Paso 4 — Tercera vuelta.** De T se agrega el 3 (sobrante). ↑A llega a NIL.
+
+```text
+NIL ← [1] ⇄ [8] ⇄ [2] ⇄ [3] → NIL
+                         ▲
+                         ↑F
+```
+
+**Paso 5 — Salida.** ↑A y ↑B son NIL: fin.
+
+Cada nodo nuevo hace dos enlaces: su PA hacia ↑F y el PS de ↑F hacia él. Las listas T y L no cambian.
 
 [Ver diagrama SVG](ejercicio-07.svg) · [Ver diagrama PNG](ejercicio-07.png)

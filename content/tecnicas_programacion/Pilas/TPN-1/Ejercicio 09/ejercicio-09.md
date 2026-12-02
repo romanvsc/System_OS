@@ -40,9 +40,43 @@ Desde la salida del último bloque, conectá un único óvalo `Fin`. Los número
 
 - Círculo 1: vuelve justo antes del rombo `↑A <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Para `[2] → [5] → [8]` y límites 8 y 2, se cuenta solo 5: cantidad 1.
+Partimos de esta pila y se ingresan `NUM1 = 8`, `NUM2 = 2`.
+
+```text
+↑T → [2] → [5] → [8] → NIL
+```
+
+**Paso 1 — Ordenar los límites.** `8 < 2` es No: `menor ← 2`, `mayor ← 8`. Así funciona igual aunque se ingresen al revés.
+
+**Paso 2 — Primera vuelta.** ↑A en el 2. ¿`2 > 2`? No (los extremos no cuentan). ↑A baja.
+
+```text
+↑T → [2] → [5] → [8] → NIL
+            ▲
+            ↑A          cantidad 0
+```
+
+**Paso 3 — Segunda vuelta.** ↑A en el 5. `5 > 2 Y 5 < 8`: Sí, `cantidad ← 1`. ↑A baja.
+
+```text
+↑T → [2] → [5] → [8] → NIL
+                  ▲
+                  ↑A    cantidad 1
+```
+
+**Paso 4 — Tercera vuelta.** ↑A en el 8. `8 < 8` es falso: no se cuenta. ↑A baja a NIL.
+
+```text
+↑T → [2] → [5] → [8] → NIL
+                        ▲
+                        ↑A   cantidad 1
+```
+
+**Paso 5 — Salida.** `↑A <> NIL` es No. Se muestra **cantidad = 1**.
+
+La pila no cambia: solo se mueve ↑A.
 
 Desconectar un nodo no libera su memoria; si se debe liberar, hay que usar la operación enseñada en clase.
 

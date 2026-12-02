@@ -34,8 +34,46 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 - Círculo 1: regresa justo antes de `↑A <> NIL`.
 - Círculo 2: regresa justo antes de `↑A <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En NIL ← 10 ⇄ 20 → NIL se muestra 10, 20 y luego 20, 10.
+Partimos de esta lista doble:
+
+```text
+NIL ← [10] ⇄ [20] → NIL
+        ▲
+        ↑C
+```
+
+**Ida (círculo 1): hacia adelante por PS.** ↑A arranca en ↑C y ↑F lo sigue un paso atrás.
+
+```text
+NIL ← [10] ⇄ [20] → NIL
+        ▲
+        ↑A              se muestra 10
+NIL ← [10] ⇄ [20] → NIL
+        ▲      ▲
+        ↑F     ↑A       se muestra 20
+NIL ← [10] ⇄ [20] → NIL
+               ▲     ▲
+               ↑F    ↑A   (NIL: termina la ida)
+```
+
+↑F quedó en el último. Por eso se lo guarda: desde ahí se puede volver.
+
+**Vuelta (círculo 2): hacia atrás por PA.** `↑A ← ↑F`.
+
+```text
+NIL ← [10] ⇄ [20] → NIL
+               ▲
+               ↑A       se muestra 20
+NIL ← [10] ⇄ [20] → NIL
+        ▲
+        ↑A              se muestra 10
+NIL ← [10] ⇄ [20] → NIL
+ ▲
+ ↑A                     (NIL: termina la vuelta)
+```
+
+Se muestran **10, 20** y después **20, 10**. Esto solo se puede hacer en una lista doble: en una simple no hay PA para volver.
 
 [Ver diagrama SVG](recorrido.svg) · [Ver diagrama PNG](recorrido.png)

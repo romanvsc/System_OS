@@ -39,8 +39,41 @@ Conectá la salida del último bloque a un único óvalo `Fin`. Los números de 
 
 No hay conectores numerados.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-De 10 → 20 sale 10 y queda 20. Si solo había un nodo, ambos extremos quedan en NIL.
+Partimos de esta cola. En una cola **se saca por adelante** (el primero que entró).
+
+```text
+↑C → [10] → [20] → NIL
+              ▲
+              ↑U
+```
+
+**Paso 1 — ¿Hay algo?** `↑C <> NIL` es Sí.
+
+**Paso 2 — Sacar el primero.** `↑P ← ↑C` guarda el nodo que sale; `↑C ← ↑C.PS` adelanta el primero al 20.
+
+```text
+↑P → [10] ─┐
+           ▼
+     ↑C → [20] → NIL
+            ▲
+            ↑U
+```
+
+**Paso 3 — ¿Quedó vacía?** `↑C = NIL` es No: ↑U no cambia.
+
+**Paso 4 — Mostrar y desconectar.** Se muestra **10** y `↑P.PS ← NIL`.
+
+```text
+↑C → [20] → NIL
+       ▲
+       ↑U
+↑P → [10] → NIL     (extraído)
+```
+
+**Un solo nodo:** al hacer `↑C ← ↑C.PS`, ↑C queda en NIL. Como `↑C = NIL` es Sí, también `↑U ← NIL`; si no, ↑U seguiría apuntando a un nodo que ya salió.
+
+**Cola vacía:** se muestra "Cola vacía" y no se toca nada.
 
 [Ver diagrama SVG](extraccion.svg) · [Ver diagrama PNG](extraccion.png)

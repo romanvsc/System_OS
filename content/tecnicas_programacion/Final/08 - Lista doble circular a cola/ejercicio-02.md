@@ -91,8 +91,47 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 - Círculo 2: regresa justo antes de `↑A.PS <> ↑T`.
 - Círculo 3: regresa justo antes de `pendientes > 0 Y seguir = 1`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En Ana, Luis, Ana, ingresar Ana deja Luis en la LDESC y Ana → Ana en la cola. Si falla la segunda reserva, queda una Ana en cada estructura junto con Luis.
+Partimos de esta doble circular y de una cola vacía (↑C primero, ↑U último). Se ingresan `Ana` y después `fin`.
+
+```text
+↑T → [Ana] ⇄ [Luis] ⇄ [Eva]
+       ▲                ▲
+       └──── PS/PA ─────┘
+↑C → NIL
+```
+
+**Paso 1 — Contar (círculo 2).** Hay 3 nodos: `pendientes = 3`. ↑A vuelve a ↑T.
+
+**Paso 2 — Ana coincide.** Primero se **copia a la cola** (así, si falta memoria, no se pierde): se crea ↑Q con Ana, la cola está vacía → `↑C ← ↑Q`, `↑U ← ↑Q`.
+
+```text
+↑C → [Ana] → NIL
+       ▲
+       ↑U
+```
+
+**Paso 3 — Retirar de la circular.** `↑P ← ↑A`. No es el único. `↑N ← ↑A.PA` (Eva) y `↑S ← ↑A.PS` (Luis). `↑N.PS ← ↑S` (Eva apunta adelante a Luis) y `↑S.PA ← ↑N` (Luis apunta atrás a Eva). Como era la cabeza, `↑T ← ↑S`. ↑A pasa a Luis.
+
+```text
+       ↑A       ↑N
+       ▼        ▼
+↑T → [Luis] ⇄ [Eva]
+       ▲        ▲
+       └─PS/PA──┘
+↑P → [Ana]   (PA y PS en NIL: retirada)
+```
+
+**Paso 4 — Luis y Eva.** No coinciden; pendientes llega a 0.
+
+**Paso 5 — `fin`.** Termina.
+
+```text
+↑T → [Luis] ⇄ [Eva]       (circular)
+↑C → [Ana] → NIL          (cola)
+```
+
+Se cuenta con `pendientes` en lugar de "volver a ↑T", porque ↑T cambia cuando se borra la cabeza.
 
 [Ver diagrama SVG](ejercicio-02.svg) · [Ver diagrama PNG](ejercicio-02.png)

@@ -115,8 +115,57 @@ Conectá la salida del último bloque a un único óvalo `Fin`. Los números de 
 - Círculo 3: regresa justo antes de `↑A <> NIL Y b = 0`.
 - Círculo 4: regresa justo antes de `↑u <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En 1 → 2, los pares (3, 2) y (1, 5) dejan 1 → 5.
+Acciones: 1 = insertar, 2 = buscar, 3 = borrar. Partimos de esta cola y se ingresan `(3, 2)` y `(1, 5)`.
+
+```text
+↑u → [1] → [2] → NIL
+```
+
+**Paso 1 — Ubicar el último (círculo 1).** ↑A recorre y deja a ↑U en el último.
+
+```text
+↑u → [1] → [2] → NIL
+            ▲
+            ↑U
+```
+
+**Primer par: borrar el 2.** En una cola solo se saca por adelante, así que se sacan todos y se pasan a una auxiliar (↑H primero, ↑V último), salvo el que se borra.
+
+**Paso 2 — Sacar el 1.** `↑P ← ↑u`, `↑u ← ↑P.PS`, `↑P.PS ← NIL`. No es el 2: va a la auxiliar vacía (`↑H ← ↑P`, `↑V ← ↑P`).
+
+```text
+↑u → [2] → NIL
+↑H → [1] → NIL
+      ▲
+      ↑V
+```
+
+**Paso 3 — Sacar el 2.** Ahora `↑u = NIL`, entonces `↑U ← NIL`. Es el buscado: `↑Q ← ↑P`, `b ← 1`. No pasa a la auxiliar.
+
+```text
+↑u → NIL
+↑H → [1] → NIL
+↑Q → [2] → NIL    (retirado)
+```
+
+**Paso 4 — Devolver.** `↑u ← ↑H`, `↑U ← ↑V`.
+
+```text
+↑u → [1] → NIL
+      ▲
+      ↑U
+```
+
+**Segundo par: insertar el 5.** Se crea ↑P con 5 y `↑P.PS ← NIL`. La cola no está vacía: `↑U.PS ← ↑P` (se agrega **al final**) y `↑U ← ↑P`.
+
+```text
+↑u → [1] → [5] → NIL
+            ▲
+            ↑U
+```
+
+`pares` llega a 2 y termina. Respeta la regla de la cola: se inserta por el final y se saca por adelante.
 
 [Ver diagrama SVG](ejercicio-08.svg) · [Ver diagrama PNG](ejercicio-08.png)

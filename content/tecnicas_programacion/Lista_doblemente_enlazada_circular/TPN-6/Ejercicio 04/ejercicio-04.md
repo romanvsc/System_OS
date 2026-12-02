@@ -123,8 +123,45 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 - Círculo 2: regresa justo antes de `detener = 0`.
 - Círculo 3: regresa justo antes de `detener = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Desde lista vacía, (1, 5), (2, 5), (3, 5), (0, 0) inserta, encuentra y elimina 5.
+Acciones: 1 = insertar al final, 2 = buscar, 3 = eliminar. Partimos de esta doble circular y se ingresan `(1, 5)`, `(2, 5)`, `(3, 7)`, `(0, 0)`.
+
+```text
+↑M → [7] ⇄ [9]
+      ▲     ▲
+      └─────┘ PS/PA
+```
+
+**Par (1, 5) — insertar al final.** `↑N ← ↑M.PA` (el 9, último). `↑P.PA ← ↑N`, `↑P.PS ← ↑M`, `↑N.PS ← ↑P`, `↑M.PA ← ↑P`. La cabeza no cambia.
+
+```text
+↑M → [7] ⇄ [9] ⇄ [5]
+      ▲           ▲
+      └── PS/PA ──┘
+```
+
+**Par (2, 5) — buscar.** ↑A recorre desde ↑M. En 7 y 9 no coincide; en 5 sí: `b ← 1`, `detener ← 1`. Si no estuviera, ↑A volvería a ↑M y `detener ← 1` con `b = 0`.
+
+```text
+                  ↑A
+                  ▼
+↑M → [7] ⇄ [9] ⇄ [5]
+      ▲           ▲
+      └── PS/PA ──┘          b = 1
+```
+
+**Par (3, 7) — eliminar la cabeza.** ↑A encuentra el 7 enseguida. No es el único. `↑N ← ↑A.PA` (el 5), `↑S ← ↑A.PS` (el 9). `↑N.PS ← ↑S` y `↑S.PA ← ↑N`: el 5 y el 9 quedan enlazados en los dos sentidos. Como ↑A era ↑M, `↑M ← ↑S`. Se desconecta el 7.
+
+```text
+↑M → [9] ⇄ [5]
+      ▲     ▲
+      └─────┘ PS/PA
+↑A → [7]   (PA y PS en NIL: retirado)
+```
+
+**Par (0, 0).** Termina.
+
+**Si se borra el único nodo** (`↑A.PS = ↑A`), se hace `↑M ← NIL` y la lista queda vacía.
 
 [Ver diagrama SVG](ejercicio-04.svg) · [Ver diagrama PNG](ejercicio-04.png)

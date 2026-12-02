@@ -17,8 +17,41 @@ Los números siguientes solo identifican pasos de esta explicación; **no son co
 
 No hay ciclos ni conectores numerados. Desconectar el nodo no libera su memoria. Si la clase exige liberarla, hay que añadir la instrucción enseñada por la profesora después de mostrar el dato; aquí no suponemos cuál es.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-De `↑C → [30] → [20] → NIL` se muestra y retira 30; queda `↑C → [20] → NIL`. Si solo había un nodo, su `PS` era `NIL`, por lo que el nuevo tope queda en `NIL`. Si ya estaba vacía, se muestra el mensaje y no se modifica.
+Partimos de esta pila:
+
+```text
+↑C → [30] → [20] → NIL
+```
+
+**Paso 1 — ¿Hay algo para sacar?** `↑C <> NIL` es Sí.
+
+**Paso 2 — Marcar el tope.** `↑A ← ↑C`: ↑A guarda el nodo que va a salir, para no perderlo.
+
+```text
+↑C → [30] → [20] → NIL
+       ▲
+       ↑A
+```
+
+**Paso 3 — Bajar el tope.** `↑C ← ↑A.PS`: el tope pasa al 20.
+
+```text
+↑A → [30] ─┐
+           ▼
+     ↑C → [20] → NIL
+```
+
+**Paso 4 — Mostrar y desconectar.** Se muestra `↑A.dato`: **30**. Después `↑A.PS ← NIL`: el 30 queda suelto, fuera de la pila.
+
+```text
+↑C → [20] → NIL
+↑A → [30] → NIL     (extraído)
+```
+
+**Un solo nodo:** su PS era NIL, así que ↑C queda en NIL (pila vacía).
+
+**Pila vacía:** `↑C <> NIL` es No: se muestra "Pila vacía" y no se toca ningún campo.
 
 [Diagrama SVG](extraccion.svg) · [Diagrama PNG](extraccion.png)

@@ -43,8 +43,44 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Agregar 3 a 1 ⇄ 2 produce 1 ⇄ 2 ⇄ 3. En una lista vacía, el nuevo nodo es la cabeza.
+Partimos de esta lista doble (cada nodo apunta al siguiente con PS y al anterior con PA) y se ingresa `DATO = 3`.
+
+```text
+NIL ← [1] ⇄ [2] → NIL
+       ▲
+       ↑C
+```
+
+**Paso 1 — Buscar el último (círculo 1).** ↑A recorre hasta NIL y ↑F queda un paso atrás, en el último.
+
+```text
+NIL ← [1] ⇄ [2] → NIL
+       ▲     ▲     ▲
+       ↑C    ↑F    ↑A
+```
+
+**Paso 2 — Crear el nodo.** `↑P ← New(LDES)`. Se cargan sus enlaces: `↑P.PA ← ↑F` (su anterior es el 2) y `↑P.PS ← NIL` (va a ser el último). Todavía el 2 no sabe que existe.
+
+```text
+NIL ← [1] ⇄ [2] → NIL
+             ▲
+             └──── [3] → NIL     (↑P: ya apunta hacia atrás al 2)
+```
+
+**Paso 3 — Enlazar hacia adelante.** `↑C = NIL` es No: `↑F.PS ← ↑P`. Ahora el 2 apunta al 3: el enlace es doble.
+
+```text
+NIL ← [1] ⇄ [2] ⇄ [3] → NIL
+       ▲     ▲     ▲
+       ↑C    ↑F    ↑P
+```
+
+**Paso 4 — Mover ↑F.** `↑F ← ↑P`: ↑F queda en el nuevo último.
+
+**Lista vacía:** ↑F queda en NIL, así que `↑P.PA ← NIL` es correcto; por **Sí** se hace `↑C ← ↑P` y queda `NIL ← [3] → NIL`.
+
+En una lista doble hay que actualizar **los dos sentidos**: PA del nuevo y PS del anterior.
 
 [Ver diagrama SVG](ejercicio-01.svg) · [Ver diagrama PNG](ejercicio-01.png)

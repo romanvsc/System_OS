@@ -103,8 +103,39 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 - Círculo 3: regresa justo antes de `↑A <> NIL Y b = 0`.
 - Círculo 4: regresa justo antes de `↑A <> NIL Y b = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Los pares (1, 5), (2, 5), (3, 5), (0, 0) agregan, encuentran y eliminan el 5.
+Acciones: 1 = agregar al final, 2 = verificar, 3 = borrar. Partimos de esta lista y se ingresan `(1, 5)`, `(2, 5)`, `(3, 5)`, `(0, 0)`.
+
+```text
+↑i → [7] → NIL
+```
+
+**Par (1, 5) — agregar.** Se crea ↑P con 5 y `↑P.PS ← NIL`. La lista no está vacía: ↑A busca el último (círculo 2, mientras `↑A.PS <> NIL`) y `↑A.PS ← ↑P`.
+
+```text
+↑i → [7] → [5] → NIL
+      ▲     ▲
+      ↑A    ↑P          "Elemento agregado"
+```
+
+**Par (2, 5) — verificar.** ↑A recorre desde ↑i (círculo 3) hasta encontrar el 5.
+
+```text
+↑i → [7] → [5] → NIL
+      ▲     ▲
+      ↑N    ↑A          b = 1 → "Elemento encontrado"
+```
+
+**Par (3, 5) — borrar.** Se busca igual (círculo 4). ↑N está en el 7, no es NIL: `↑N.PS ← ↑A.PS` (el 7 apunta a NIL) y `↑A.PS ← NIL`.
+
+```text
+↑i → [7] → NIL
+↑A → [5] → NIL      (suelto)   "Elemento eliminado"
+```
+
+**Par (0, 0).** `ACCION <> 0 O DATO <> 0` es No: termina. Un par como (1, 0) sí se procesa, porque solo corta cuando **los dos** son 0.
+
+En cada búsqueda ↑A, ↑N y b se reinician, porque cada par empieza a buscar desde la cabeza.
 
 [Ver diagrama SVG](ejercicio-05.svg) · [Ver diagrama PNG](ejercicio-05.png)

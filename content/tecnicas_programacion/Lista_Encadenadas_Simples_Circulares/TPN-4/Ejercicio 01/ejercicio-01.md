@@ -51,8 +51,50 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `detener = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Con 4 → 8 → 6 → 4, mejor 8, peor 4 y promedio 6.
+Partimos de esta lista circular: el último (6) apunta de nuevo al primero (4). **No hay NIL**: por eso el recorrido no puede terminar con `↑A <> NIL`.
+
+```text
+↑y → [4] → [8] → [6]
+      ▲           │
+      └───────────┘
+```
+
+**Paso 1 — Rectángulo inicial.** La lista no está vacía. ↑A arranca en ↑y; `mejor` y `peor` toman el 4.
+
+```text
+      ↑A
+      ▼
+↑y → [4] → [8] → [6]
+      ▲           │
+      └───────────┘          mejor 4 · peor 4 · cantidad 0 · suma 0
+```
+
+**Paso 2 — Primera vuelta.** Se cuenta el 4 (cantidad 1, suma 4). ↑A avanza al 8. `↑A = ↑y`? No: sigue.
+
+**Paso 3 — Segunda vuelta.** Se cuenta el 8 (cantidad 2, suma 12). 8 > 4: `mejor ← 8`. ↑A avanza al 6.
+
+```text
+                  ↑A
+                  ▼
+↑y → [4] → [8] → [6]
+      ▲           │
+      └───────────┘          mejor 8 · peor 4 · cantidad 2 · suma 12
+```
+
+**Paso 4 — Tercera vuelta.** Se cuenta el 6 (cantidad 3, suma 18). ↑A avanza por el enlace del último... y **vuelve al 4**.
+
+```text
+      ↑A
+      ▼
+↑y → [4] → [8] → [6]
+      ▲           │
+      └───────────┘          ↑A = ↑y → detener ← 1
+```
+
+**Paso 5 — Salida.** `detener = 0` es No. `promedio ← 18 / 3 = 6`. Se muestran **mejor 8, peor 4, promedio 6**.
+
+La comparación `↑A = ↑y` se hace **después** de avanzar, así el primer nodo se procesa una sola vez.
 
 [Ver diagrama SVG](ejercicio-01.svg) · [Ver diagrama PNG](ejercicio-01.png)

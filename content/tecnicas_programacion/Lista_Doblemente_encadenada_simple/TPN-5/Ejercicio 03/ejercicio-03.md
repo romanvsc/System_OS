@@ -53,8 +53,47 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A <> NIL Y b = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Borrar 2 de 1 ⇄ 2 ⇄ 3 deja 1 ⇄ 3 con los dos enlaces actualizados.
+Partimos de esta lista y se ingresa `DATO = 2`.
+
+```text
+NIL ← [1] ⇄ [2] ⇄ [3] → NIL
+       ▲
+       ↑C
+```
+
+**Paso 1 — Buscar (círculo 1).** ↑A avanza hasta el 2 y `b ← 1`.
+
+**Paso 2 — Ubicar los vecinos.** En una lista doble no hace falta arrastrar un anterior: se obtiene con PA. `↑N ← ↑A.PA` (el 1) y `↑S ← ↑A.PS` (el 3).
+
+```text
+NIL ← [1] ⇄ [2] ⇄ [3] → NIL
+       ▲     ▲     ▲
+       ↑N    ↑A    ↑S
+```
+
+**Paso 3 — Enlace hacia adelante.** `↑N = NIL` es No: `↑N.PS ← ↑S`. El 1 ya apunta al 3, pero el 3 todavía apunta hacia atrás al 2.
+
+```text
+NIL ← [1] ──────→ [3] → NIL
+             [2] ←─┘
+```
+
+**Paso 4 — Enlace hacia atrás.** `↑S <> NIL` es Sí: `↑S.PA ← ↑N`. Ahora el 3 apunta hacia atrás al 1.
+
+```text
+NIL ← [1] ⇄ [3] → NIL
+```
+
+**Paso 5 — Desconectar.** `↑A.PA ← NIL`, `↑A.PS ← NIL`: el 2 queda suelto.
+
+```text
+NIL ← [2] → NIL     (retirado)
+```
+
+**Casos de los extremos:**
+- Si se borra el **primero**, ↑N es NIL: por **Sí** se hace `↑C ← ↑S` (cambia la cabeza).
+- Si se borra el **último**, ↑S es NIL: se saltea `↑S.PA ← ↑N` (no hay nodo siguiente).
 
 [Ver diagrama SVG](ejercicio-03.svg) · [Ver diagrama PNG](ejercicio-03.png)

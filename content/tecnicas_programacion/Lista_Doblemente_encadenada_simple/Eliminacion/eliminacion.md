@@ -53,8 +53,43 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A <> NIL Y b = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Eliminar 20 de 10 ⇄ 20 ⇄ 30 enlaza 10 y 30 en ambos sentidos.
+Partimos de esta lista y se ingresa `DATO = 20`.
+
+```text
+NIL ← [10] ⇄ [20] ⇄ [30] → NIL
+        ▲
+        ↑C
+```
+
+**Paso 1 — Buscar (círculo 1).** ↑A avanza hasta el 20: `b ← 1`.
+
+**Paso 2 — Vecinos.** `↑N ← ↑A.PA` (10) y `↑S ← ↑A.PS` (30). No hace falta arrastrar un anterior: PA lo da.
+
+```text
+NIL ← [10] ⇄ [20] ⇄ [30] → NIL
+        ▲      ▲      ▲
+        ↑N     ↑A     ↑S
+```
+
+**Paso 3 — Adelante.** `↑N = NIL` es No: `↑N.PS ← ↑S`. El 10 apunta al 30, pero el 30 todavía apunta atrás al 20.
+
+```text
+NIL ← [10] ─────────→ [30] → NIL
+              [20] ←──┘
+```
+
+**Paso 4 — Atrás.** `↑S <> NIL`: `↑S.PA ← ↑N`. El 30 apunta atrás al 10.
+
+```text
+NIL ← [10] ⇄ [30] → NIL
+```
+
+**Paso 5 — Desconectar.** `↑A.PA ← NIL`, `↑A.PS ← NIL`.
+
+**Extremos:**
+- Borrar el **primero**: ↑N es NIL, entonces `↑C ← ↑S`.
+- Borrar el **último**: ↑S es NIL, se saltea `↑S.PA ← ↑N`.
 
 [Ver diagrama SVG](eliminacion.svg) · [Ver diagrama PNG](eliminacion.png)

@@ -57,8 +57,48 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 - Círculo 1: regresa justo antes de `NOMBRE <> "0"`.
 - Círculo 2: regresa justo antes de `↑A <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Ana ⇄ Luis ⇄ Ana, al ingresar Ana, queda Luis. Ingresar 0 finaliza.
+Partimos de esta lista y se ingresan `Ana` y después `0`.
+
+```text
+NIL ← [Ana] ⇄ [Luis] ⇄ [Ana] → NIL
+        ▲
+        ↑c
+```
+
+**Paso 1 — ↑A en la primera Ana.** Antes de comparar, `↑S ← ↑A.PS` guarda el siguiente (Luis), porque si se borra el nodo se pierde su PS. Coincide: `↑N ← ↑A.PA` es NIL (es el primero), entonces `↑c ← ↑S`. `↑S <> NIL`: `↑S.PA ← NIL`. Se desconecta Ana.
+
+```text
+NIL ← [Luis] ⇄ [Ana] → NIL
+        ▲
+        ↑c
+
+NIL ← [Ana] → NIL     (retirado)          borrados 1
+```
+
+`↑A ← ↑S`: ↑A sigue en Luis.
+
+**Paso 2 — ↑A en Luis.** `↑S ← ↑A.PS` (la otra Ana). No coincide. `↑A ← ↑S`.
+
+```text
+NIL ← [Luis] ⇄ [Ana] → NIL
+                 ▲
+                 ↑A
+```
+
+**Paso 3 — ↑A en la segunda Ana.** `↑S ← NIL` (es la última). Coincide: `↑N ← Luis`, `↑N.PS ← ↑S` (Luis apunta a NIL). `↑S <> NIL` es No: se saltea. Se desconecta.
+
+```text
+NIL ← [Luis] → NIL
+        ▲
+        ↑c                                 borrados 2
+```
+
+`↑A ← ↑S` deja ↑A en NIL y termina el círculo 2. Como `borrados <> 0`, no hay mensaje de "no encontrado".
+
+**Paso 4 — Se ingresa 0.** Termina el ciclo principal.
+
+A diferencia de una búsqueda común, acá se recorre toda la lista para borrar **todas** las coincidencias.
 
 [Ver diagrama SVG](ejercicio-04.svg) · [Ver diagrama PNG](ejercicio-04.png)

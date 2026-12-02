@@ -42,8 +42,46 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑U.PS <> ↑C`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Agregar 30 a 10 → 20 → 10 da 10 → 20 → 30 → 10.
+Partimos de esta circular y se ingresa `DATO = 30`.
+
+```text
+↑C → [10] → [20]
+       ▲      │
+       └──────┘
+```
+
+**Paso 1 — Crear.** `↑P ← New(LESC)`, `↑P.dato ← 30`.
+
+**Paso 2 — Buscar el último (círculo 1).** `↑U ← ↑C` y avanza mientras `↑U.PS <> ↑C`. Se detiene en el 20, porque su PS es la cabeza.
+
+```text
+              ↑U
+              ▼
+↑C → [10] → [20]
+       ▲      │
+       └──────┘            ↑P → [30]  (suelto)
+```
+
+**Paso 3 — Enlazar.**
+- `↑P.PS ← ↑C`: el 30 apunta a la cabeza (va a cerrar el círculo).
+- `↑U.PS ← ↑P`: el 20 deja de apuntar al 10 y apunta al 30.
+
+```text
+↑C → [10] → [20] → [30]
+       ▲             │
+       └─────────────┘
+```
+
+↑C no cambia: el nuevo queda al final.
+
+**Lista vacía:** `↑P.PS ← ↑P` (se apunta a sí mismo) y `↑C ← ↑P`.
+
+```text
+↑C → [30]
+       ▲ │
+       └─┘
+```
 
 [Ver diagrama SVG](insercion_final.svg) · [Ver diagrama PNG](insercion_final.png)

@@ -49,8 +49,40 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 - Círculo 1: regresa justo antes de `detener = 0`.
 - Círculo 2: regresa justo antes de `detener = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Con cabeza 10 y nodos 10 ⇄ 20 ⇄ 30 circulares, se muestran 10, 20, 30 y luego 30, 20, 10.
+Partimos de esta doble circular: el último apunta al primero con PS y el primero apunta al último con PA.
+
+```text
+↑C → [10] ⇄ [20] ⇄ [30]
+       ▲             ▲
+       └─── PS/PA ───┘
+```
+
+**Ida (círculo 1): por PS.** ↑A arranca en ↑C. En cada vuelta se muestra el dato, ↑A avanza y se pregunta si volvió a ↑C.
+
+| ↑A en | se muestra | después de avanzar, ↑A en | ¿`↑A = ↑C`? |
+|---|---|---|---|
+| 10 | 10 | 20 | No |
+| 20 | 20 | 30 | No |
+| 30 | 30 | 10 | **Sí** → detener |
+
+**Vuelta (círculo 2): por PA.** `↑A ← ↑C.PA`: el último se obtiene directo, sin recorrer.
+
+```text
+                     ↑A
+                     ▼
+↑C → [10] ⇄ [20] ⇄ [30]
+       ▲             ▲
+       └─── PS/PA ───┘
+```
+
+| ↑A en | se muestra | después de retroceder, ↑A en | ¿`↑A = ↑C.PA`? |
+|---|---|---|---|
+| 30 | 30 | 20 | No |
+| 20 | 20 | 10 | No |
+| 10 | 10 | 30 | **Sí** → detener |
+
+Se muestran **10, 20, 30** y después **30, 20, 10**. En ningún momento aparece NIL: el corte es volver al punto de partida.
 
 [Ver diagrama SVG](recorrido.svg) · [Ver diagrama PNG](recorrido.png)

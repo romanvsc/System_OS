@@ -32,9 +32,49 @@ Desde la salida del último bloque, conectá un único óvalo `Fin`. Los número
 
 - Círculo 1: vuelve justo antes del rombo `↑A <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Para `↑C → [3] → [4] → [-5] → NIL`, se muestran 3 y -5.
+Partimos de esta pila (el 3 es el tope):
+
+```text
+TOPE → [3] → [4] → [-5] → NIL
+```
+
+**Paso 1 — Rectángulo inicial.** `↑C ← tope` y `↑A ← ↑C`: los dos punteros señalan al mismo nodo. ↑C queda fijo en el tope; ↑A es el que se va a mover.
+
+```text
+↑C → [3] → [4] → [-5] → NIL
+      ▲
+      ↑A
+```
+
+**Paso 2 — Primera vuelta.** `↑A <> NIL` es Sí. `↑A.dato` vale 3, `3 MOD 2 = 1`, es impar: **se muestra 3**. Después `↑A ← ↑A.PS` mueve el auxiliar al nodo de abajo.
+
+```text
+↑C → [3] → [4] → [-5] → NIL
+            ▲
+            ↑A
+```
+
+**Paso 3 — Segunda vuelta.** `↑A.dato` vale 4, es par: no se muestra nada. `↑A ← ↑A.PS`.
+
+```text
+↑C → [3] → [4] → [-5] → NIL
+                  ▲
+                  ↑A
+```
+
+**Paso 4 — Tercera vuelta.** `↑A.dato` vale -5, `-5 MOD 2 <> 0`, es impar: **se muestra -5**. `↑A ← ↑A.PS` lo lleva a NIL.
+
+```text
+↑C → [3] → [4] → [-5] → NIL
+                         ▲
+                         ↑A
+```
+
+**Paso 5 — Salida del ciclo.** `↑A <> NIL` es No: se sale por la izquierda hacia `Fin`.
+
+Resultado: se mostraron **3** y **-5**. La pila quedó igual que al principio: ↑C nunca se movió y no se cambió ningún enlace; solo se movió ↑A.
 
 Desconectar un nodo no libera su memoria; si se debe liberar, hay que usar la operación enseñada en clase.
 

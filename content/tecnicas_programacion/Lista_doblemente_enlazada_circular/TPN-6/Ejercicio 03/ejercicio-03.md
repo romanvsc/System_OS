@@ -49,8 +49,39 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A <> NIL Y seguir = 1`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Pila Ana/4 → Luis/6 → Ana/3 genera la circular Ana, Ana; la pila permanece igual.
+Partimos de esta pila (nombre / nota). La doble circular ↑C empieza vacía. Se considera desaprobado con nota < 6.
+
+```text
+↑l → [Ana/4] → [Luis/6] → [Eva/3] → NIL     (pila)
+↑C → NIL                                    (circular)
+```
+
+**Paso 1 — ↑A en Ana/4.** 4 < 6: se crea ↑P con Ana. La circular está vacía: `↑P.PA ← ↑P`, `↑P.PS ← ↑P` (se apunta a sí mismo en los dos sentidos) y `↑C ← ↑P`.
+
+```text
+↑C → [Ana]
+      ▲  ▲
+      └──┘  PS/PA
+```
+
+**Paso 2 — ↑A en Luis/6.** 6 no es < 6: no se copia.
+
+**Paso 3 — ↑A en Eva/3.** 3 < 6: se crea ↑P con Eva. Se agrega **al final**, que en una doble circular es "antes de la cabeza":
+- `↑N ← ↑C.PA`: el último actual (Ana, porque es el único).
+- `↑P.PA ← ↑N`, `↑P.PS ← ↑C`: Eva apunta atrás a Ana y adelante a la cabeza.
+- `↑N.PS ← ↑P`: Ana apunta adelante a Eva.
+- `↑C.PA ← ↑P`: la cabeza apunta atrás a Eva (el nuevo último).
+
+```text
+↑C → [Ana] ⇄ [Eva]
+       ▲       ▲
+       └PS/PA──┘
+```
+
+**Paso 4 — Salida.** ↑A llega a NIL: fin. ↑C no cambia porque se agrega al final; así se respeta el orden en que se leyó la pila.
+
+La pila no cambia: se copiaron los nombres.
 
 [Ver diagrama SVG](ejercicio-03.svg) · [Ver diagrama PNG](ejercicio-03.png)

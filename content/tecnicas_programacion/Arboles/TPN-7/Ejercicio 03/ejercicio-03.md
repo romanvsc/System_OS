@@ -63,8 +63,42 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `(↑A <> NIL O ↑H <> NIL) Y seguir = 1`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Una raíz con un hijo y un nieto tiene nivel máximo 2; una raíz sola tiene nivel máximo 0.
+Partimos de este árbol (la raíz está en nivel 0):
+
+```text
+       8             nivel 0
+      / \
+     3   10          nivel 1
+      \
+       6             nivel 2
+```
+
+↑A baja siempre por la izquierda sumando 1 al nivel. Cada vez que un nodo tiene hijo derecho, se apila ese hijo **junto con su nivel**, para retomarlo después sin perder la cuenta.
+
+**Paso 1 — ↑A en 8, nivel 0.** `maximo ← 0`. Tiene derecho (10): se apila (10, nivel 1). `↑A ← 3`, `nivel ← 1`.
+
+```text
+↑H → [10 · niv 1] → NIL        ↑A en 3, nivel 1     maximo 0
+```
+
+**Paso 2 — ↑A en 3, nivel 1.** `maximo ← 1`. Tiene derecho (6): se apila (6, nivel 2). `↑A ← 3.IZQ` (NIL), nivel 2.
+
+```text
+↑H → [6 · niv 2] → [10 · niv 1] → NIL     ↑A = NIL     maximo 1
+```
+
+**Paso 3 — Desapilar el 6.** `↑A ← 6`, `nivel ← 2` (el guardado). `maximo ← 2`. Sin derecho. ↑A baja a NIL.
+
+```text
+↑H → [10 · niv 1] → NIL        ↑A = NIL     maximo 2
+```
+
+**Paso 4 — Desapilar el 10.** `nivel ← 1`. 1 no supera a 2. Sin hijos: ↑A a NIL.
+
+**Paso 5 — Salida.** ↑A es NIL y la pila vacía. Se muestra **maximo = 2**.
+
+Si no se guardara el nivel en la pila, al volver al 10 no se sabría a qué profundidad está.
 
 [Ver diagrama SVG](ejercicio-03.svg) · [Ver diagrama PNG](ejercicio-03.png)

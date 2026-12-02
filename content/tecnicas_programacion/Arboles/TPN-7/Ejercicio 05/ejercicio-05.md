@@ -95,8 +95,56 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 - Círculo 1: regresa justo antes de `(↑A <> NIL O ↑H <> NIL) Y b = 0 Y seguir = 1`.
 - Círculo 2: regresa justo antes de `(↑D <> NIL O ↑G <> NIL) Y seguir = 1`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Si Ana tiene hijos Beto y Cora y Beto tiene hija Dora, buscar Ana muestra Beto, Dora y Cora; no muestra a Ana ni a sus hermanos.
+Partimos de este árbol genealógico y se ingresa `NOMBRE = Ana`.
+
+```text
+           Raúl
+          /    \
+       Ana      Eva
+      /   \
+   Beto   Cora
+    |
+   Dora
+```
+
+En HIJO / HERMANO (↓ primer hijo, → hermano siguiente):
+
+```text
+[Raúl]
+  ↓
+[Ana] ──────────→ [Eva]
+  ↓
+[Beto] → [Cora]
+  ↓
+[Dora]
+```
+
+**Parte 1 — Buscar a Ana (círculo 1).**
+
+- ↑A en Raúl: no es Ana. No tiene hermano. `↑A ← Raúl.HIJO` (Ana).
+- ↑A en Ana: coincide, `b ← 1`. El ciclo termina con ↑A en Ana. (Eva nunca se apila porque se encontró antes.)
+
+**Parte 2 — Recorrer solo sus descendientes (círculo 2).** ↑D arranca en el **primer hijo** de Ana, no en Ana: así no se muestra a Ana ni a Eva (su hermana). La pila ↑G guarda hermanos pendientes.
+
+- ↑D en Beto: se muestra **Beto**. Tiene hermano (Cora): se apila. `↑D ← Beto.HIJO` (Dora).
+
+```text
+↑G → [Cora] → NIL          ↑D en Dora
+```
+
+- ↑D en Dora: se muestra **Dora**. Sin hermano. `↑D ← NIL`.
+- ↑D es NIL: se desapila Cora.
+
+```text
+↑G → NIL                   ↑D en Cora
+```
+
+- ↑D en Cora: se muestra **Cora**. Sin hermano ni hijos: ↑D a NIL.
+
+**Salida.** ↑D es NIL y ↑G vacía: termina. Se mostraron **Beto, Dora, Cora**.
+
+Si el nombre no está, el ciclo 1 termina con `b = 0` y se muestra "Persona no encontrada". Si la persona no tiene hijos, ↑D empieza en NIL y se muestra "No tiene descendientes".
 
 [Ver diagrama SVG](ejercicio-05.svg) · [Ver diagrama PNG](ejercicio-05.png)

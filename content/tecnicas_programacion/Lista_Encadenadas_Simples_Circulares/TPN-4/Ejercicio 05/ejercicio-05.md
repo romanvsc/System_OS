@@ -68,8 +68,49 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 - Círculo 2: regresa justo antes de `↑U.PS <> ↑J`.
 - Círculo 3: regresa justo antes de `pendientes > 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En Ana → Luis → Ana → Ana, ingresar Ana elimina ambos nodos Ana y deja Luis → Luis; luego ingresar fin termina.
+Partimos de esta circular y se ingresan `Ana` y después `fin`.
+
+```text
+↑J → [Ana] → [Luis] → [Eva]
+       ▲                │
+       └────────────────┘
+```
+
+**Paso 1 — Contar y ubicar el último (círculo 2).** ↑U avanza hasta el nodo cuyo PS es ↑J: queda en Eva. `pendientes = 3` (hay que revisar 3 nodos).
+
+**Paso 2 — Preparar.** `↑A ← ↑J`, `↑N ← ↑U`. En una circular, el anterior del primero es el último: por eso ↑N arranca en Eva y no en NIL.
+
+```text
+       ↑A               ↑N
+       ▼                ▼
+↑J → [Ana] → [Luis] → [Eva]
+       ▲                │
+       └────────────────┘     pendientes 3
+```
+
+**Paso 3 — Ana coincide.** `↑P ← ↑A`. No es el único (`↑A.PS = ↑A` No). `↑T ← ↑A.PS` (Luis) y `↑N.PS ← ↑T`: Eva pasa a apuntar a Luis. Como ↑A era la cabeza, `↑J ← ↑T`. ↑A avanza a ↑T. `↑P.PS ← NIL` desconecta a Ana.
+
+```text
+                ↑A      ↑N
+                ▼       ▼
+↑J ────────→ [Luis] → [Eva]
+                ▲       │
+                └───────┘
+↑P → [Ana] → NIL     (retirado)        pendientes 2
+```
+
+**Paso 4 — Luis y Eva.** No coinciden: ↑N y ↑A avanzan; pendientes baja a 1 y después a 0. Se sale del ciclo con `borrados = 1`.
+
+```text
+↑J → [Luis] → [Eva]
+       ▲        │
+       └────────┘
+```
+
+**Paso 5 — `fin`.** Termina el ciclo principal.
+
+Se usa el contador `pendientes` en lugar de "volver a ↑J" porque ↑J puede cambiar durante el borrado. **Si se borra el único nodo** (`↑A.PS = ↑A`), la lista queda `↑J → NIL`.
 
 [Ver diagrama SVG](ejercicio-05.svg) · [Ver diagrama PNG](ejercicio-05.png)

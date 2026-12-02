@@ -62,8 +62,38 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `detener = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Eliminar la cabeza 10 de la circular 10, 20, 30 deja cabeza 20 y el cierre entre 30 y 20.
+Partimos de esta doble circular y se ingresa `DATO = 10` (la cabeza).
+
+```text
+↑C → [10] ⇄ [20] ⇄ [30]
+       ▲             ▲
+       └─── PS/PA ───┘
+```
+
+**Paso 1 — Buscar.** ↑A arranca en ↑C y el 10 coincide: `b ← 1`, `detener ← 1`.
+
+**Paso 2 — Vecinos.** No es el único. `↑N ← ↑A.PA` (el 30, porque el anterior del primero es el último) y `↑S ← ↑A.PS` (el 20).
+
+```text
+       ↑A     ↑S     ↑N
+       ▼      ▼      ▼
+↑C → [10] ⇄ [20] ⇄ [30]
+       ▲             ▲
+       └─── PS/PA ───┘
+```
+
+**Paso 3 — Saltear en los dos sentidos.** `↑N.PS ← ↑S` (el 30 apunta adelante al 20) y `↑S.PA ← ↑N` (el 20 apunta atrás al 30). Como `↑A = ↑C`, `↑C ← ↑S`.
+
+```text
+↑C → [20] ⇄ [30]
+       ▲      ▲
+       └PS/PA─┘
+```
+
+**Paso 4 — Desconectar.** `↑A.PA ← NIL`, `↑A.PS ← NIL`: el 10 queda suelto.
+
+**Un solo nodo** (`↑A.PS = ↑A`): `↑C ← NIL`. **Si no existe**, ↑A da la vuelta completa con `b = 0` y no se toca nada.
 
 [Ver diagrama SVG](eliminacion.svg) · [Ver diagrama PNG](eliminacion.png)

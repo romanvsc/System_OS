@@ -50,8 +50,41 @@ Conectá la salida del último bloque a un único óvalo `Fin`. Los números de 
 
 - Círculo 1: regresa justo antes de `↑A <> NIL Y seguir = 1`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Desde el tope 3 → 4 → 5 resulta la cola 3 → 5; la pila no cambia.
+Partimos de esta pila. La cola nueva empieza vacía: ↑R (primero) y ↑U (último) en NIL.
+
+```text
+↑T → [3] → [4] → [5] → NIL      (pila)
+↑R → NIL   ↑U → NIL             (cola)
+```
+
+**Paso 1 — ↑A en el 3 (impar).** Se crea ↑P con 3 y `↑P.PS ← NIL`. Como la cola está vacía (`↑R = NIL`), `↑R ← ↑P`. Después de la unión, `↑U ← ↑P`. ↑A baja.
+
+```text
+↑T → [3] → [4] → [5] → NIL
+            ▲
+            ↑A
+↑R → [3] → NIL
+      ▲
+      ↑U
+```
+
+**Paso 2 — ↑A en el 4 (par).** No se hace nada. ↑A baja.
+
+**Paso 3 — ↑A en el 5 (impar).** Se crea ↑P con 5. La cola ya no está vacía: `↑U.PS ← ↑P` engancha el 5 detrás del 3. Después `↑U ← ↑P`. ↑A baja a NIL.
+
+```text
+↑T → [3] → [4] → [5] → NIL
+                        ▲
+                        ↑A
+↑R → [3] → [5] → NIL
+            ▲
+            ↑U
+```
+
+**Paso 4 — Salida.** `↑A <> NIL` es No: fin.
+
+En la cola se **agrega por el final (↑U)**, por eso los impares quedan en el mismo orden en que se leyeron desde el tope. ↑R nunca se mueve después del primero. La pila no cambia: se copiaron los datos.
 
 [Ver diagrama SVG](ejercicio-04.svg) · [Ver diagrama PNG](ejercicio-04.png)

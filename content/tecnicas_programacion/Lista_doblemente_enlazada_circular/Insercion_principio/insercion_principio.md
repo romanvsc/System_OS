@@ -38,8 +38,40 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 No hay conectores numerados.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Al insertar 5 antes de la circular 10, 20, la cabeza pasa a 5 y el último 20 enlaza con 5 en ambos sentidos.
+Partimos de esta doble circular y se ingresa `DATO = 5`.
+
+```text
+↑C → [10] ⇄ [20]
+       ▲      ▲
+       └PS/PA─┘
+```
+
+**Paso 1 — Ubicar el último.** `↑N ← ↑C.PA` (el 20).
+
+**Paso 2 — Cuatro enlaces.** Son los mismos que al insertar al final:
+- `↑P.PA ← ↑N`: el 5 apunta atrás al 20.
+- `↑P.PS ← ↑C`: el 5 apunta adelante al 10.
+- `↑N.PS ← ↑P`: el 20 cierra el círculo hacia el 5.
+- `↑C.PA ← ↑P`: el 10 apunta atrás al 5.
+
+```text
+               ↑C
+               ▼
+[20] ⇄ [5] ⇄ [10] ⇄ [20] ...   (el 5 quedó entre el 20 y el 10; ↑C sigue en el 10)
+```
+
+**Paso 3 — Mover la cabeza.** `↑C ← ↑P`.
+
+```text
+↑C → [5] ⇄ [10] ⇄ [20]
+      ▲             ▲
+      └─── PS/PA ───┘
+```
+
+La única diferencia con insertar al final es este último paso: mover la cabeza al nuevo.
+
+**Lista vacía:** el nodo se apunta a sí mismo en los dos sentidos y pasa a ser ↑C.
 
 [Ver diagrama SVG](insercion_principio.svg) · [Ver diagrama PNG](insercion_principio.png)

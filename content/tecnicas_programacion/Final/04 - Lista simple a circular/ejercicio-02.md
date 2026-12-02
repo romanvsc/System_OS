@@ -55,8 +55,38 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A <> NIL Y seguir = 1`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-De Ana → Beto → Cora → NIL se obtiene Ana → Cora → Ana. La lista original no cambia.
+Partimos de una lista simple (termina en NIL). La circular nueva (↑C cabeza, ↑U último) empieza vacía. `elegir = 1` significa "este se copia".
+
+```text
+↑m → [Ana] → [Beto] → [Cora] → NIL
+↑C → NIL
+```
+
+**Paso 1 — ↑A en Ana, elegir = 1.** Se crea ↑P con Ana. La circular está vacía: `↑P.PS ← ↑P` (se apunta a sí mismo, el círculo de un solo nodo), `↑C ← ↑P`, `↑U ← ↑P`. Después `elegir ← 0`.
+
+```text
+↑C → [Ana]
+      ▲  │
+      └──┘        ↑U en Ana
+```
+
+**Paso 2 — ↑A en Beto, elegir = 0.** No se copia. `elegir ← 1`.
+
+**Paso 3 — ↑A en Cora, elegir = 1.** Se crea ↑P con Cora. Ya hay nodos:
+- `↑P.PS ← ↑C`: Cora apunta al primero (cierra el círculo).
+- `↑U.PS ← ↑P`: el que era último (Ana) apunta a Cora.
+- `↑U ← ↑P`: Cora es el nuevo último.
+
+```text
+↑C → [Ana] → [Cora]
+       ▲        │
+       └────────┘          ↑U en Cora
+```
+
+**Paso 4 — Salida.** ↑A llega a NIL (la lista original sí termina en NIL): fin.
+
+Resultado: la circular tiene **Ana y Cora** (1.º y 3.º). La lista original no cambia.
 
 [Ver diagrama SVG](ejercicio-02.svg) · [Ver diagrama PNG](ejercicio-02.png)

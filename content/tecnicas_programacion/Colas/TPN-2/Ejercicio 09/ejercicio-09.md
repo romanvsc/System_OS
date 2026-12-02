@@ -102,8 +102,50 @@ Conectá la salida del último bloque a un único óvalo `Fin`. Los números de 
 - Círculo 2: regresa justo antes de `↑A <> NIL Y b = 0`.
 - Círculo 3: regresa justo antes de `↑A <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En 4 → 7 → 9 → 12, buscar 12 y 4 devuelve 2; buscar 7 y 7 devuelve 0.
+Se ingresan 4, 7, 4, 9, 12 y 0. Después se buscan 12 y 4.
+
+**Paso 1 — Cargar el 4.** La cola está vacía, no hay repetido. Se crea ↑P: `↑d ← ↑P` y `↑U ← ↑P`.
+
+```text
+↑d → [4] → NIL
+      ▲
+      ↑U
+```
+
+**Paso 2 — Cargar el 7.** ↑A recorre buscando un 7 (círculo 2) y no lo encuentra. Se agrega al final: `↑U.PS ← ↑P`, `↑U ← ↑P`.
+
+```text
+↑d → [4] → [7] → NIL
+            ▲
+            ↑U
+```
+
+**Paso 3 — Se ingresa otro 4.** ↑A lo encuentra en el primer nodo (`b = 1`): se muestra "Número repetido" y no se crea nodo.
+
+```text
+↑d → [4] → [7] → NIL
+      ▲
+      ↑A       b = 1
+```
+
+**Paso 4 — Cargar 9 y 12.** Igual que el 7, cada uno al final. Con el 0 termina la carga (el 0 no se inserta).
+
+```text
+↑d → [4] → [7] → [9] → [12] → NIL
+                         ▲
+                         ↑U
+```
+
+**Paso 5 — Buscar posiciones (círculo 3).** Se leen `N1 = 12`, `N2 = 4`. ↑A recorre contando posiciones.
+
+```text
+posición:   1     2     3     4
+↑d →       [4] → [7] → [9] → [12] → NIL
+           pos2              pos1
+```
+
+**Paso 6 — Calcular.** `pos1 = 4`, `pos2 = 1`. Como `pos1 < pos2` es No: `cantidad ← 4 - 1 - 1 = 2` (el 7 y el 9). Se muestra **2**.
 
 [Ver diagrama SVG](ejercicio-09.svg) · [Ver diagrama PNG](ejercicio-09.png)

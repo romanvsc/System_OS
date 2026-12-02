@@ -44,8 +44,39 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A.PS <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Agregar 9 a 2 → 4 da 2 → 4 → 9; en una lista vacía queda 9 → NIL.
+Partimos de esta lista y se ingresa `DATO = 9`.
+
+```text
+↑C → [2] → [4] → NIL
+```
+
+**Paso 1 — Crear el nodo.** `↑P ← New(LES)`, `↑P <> NIL` es Sí. `↑P.dato ← 9`, `↑P.PS ← NIL` (va a ser el último).
+
+```text
+↑P → [9] → NIL       (suelto)
+↑C → [2] → [4] → NIL
+```
+
+**Paso 2 — ¿Lista vacía?** `↑C = NIL` es No: hay que buscar el último. `↑A ← ↑C`.
+
+**Paso 3 — Buscar el último (círculo 1).** Mientras `↑A.PS <> NIL`, ↑A avanza. Se pregunta por `↑A.PS` y no por ↑A, para que ↑A **se detenga en el último** y no se pase a NIL.
+
+```text
+↑C → [2] → [4] → NIL
+            ▲
+            ↑A      ↑A.PS = NIL → se detiene
+```
+
+**Paso 4 — Enganchar.** `↑A.PS ← ↑P`: el último deja de apuntar a NIL y apunta al nuevo.
+
+```text
+↑C → [2] → [4] → [9] → NIL
+            ▲     ▲
+            ↑A    ↑P
+```
+
+**Lista vacía:** si `↑C = NIL`, por **Sí** se hace `↑C ← ↑P` y queda `↑C → [9] → NIL`. No se recorre nada.
 
 [Ver diagrama SVG](ejercicio-02.svg) · [Ver diagrama PNG](ejercicio-02.png)

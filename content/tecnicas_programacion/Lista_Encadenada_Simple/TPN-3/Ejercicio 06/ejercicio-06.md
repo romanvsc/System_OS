@@ -38,8 +38,42 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 - Círculo 1: regresa justo antes de `↑c <> NIL`.
 - Círculo 2: regresa justo antes de `↑A.PS <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En 4 → 9 → 2 se retiran sucesivamente 2, 4 y 9; ↑c termina en NIL.
+Partimos de esta lista. En cada vuelta se compara el primero con el último y se retira el menor.
+
+```text
+↑c → [4] → [9] → [2] → NIL
+```
+
+**Vuelta 1 — Buscar el último (círculo 2).** ↑A avanza mientras `↑A.PS <> NIL`; ↑N queda en el penúltimo.
+
+```text
+↑c → [4] → [9] → [2] → NIL
+            ▲     ▲
+            ↑N    ↑A
+```
+
+`4 <= 2` es No: el menor está al final. `↑P ← ↑A` y `↑N.PS ← NIL` (el 9 pasa a ser el último). Después `↑P.PS ← NIL`. **Se retira el 2.**
+
+```text
+↑c → [4] → [9] → NIL
+↑P → [2] → NIL      (retirado)
+```
+
+**Vuelta 2.** El último es el 9 y el primero el 4. `4 <= 9` es Sí: el menor está al principio. `↑P ← ↑c` y `↑c ← ↑c.PS` (la cabeza pasa al 9). **Se retira el 4.**
+
+```text
+↑c → [9] → NIL
+↑P → [4] → NIL      (retirado)
+```
+
+**Vuelta 3.** Queda un solo nodo: ↑A es ↑c, el ciclo de búsqueda no avanza y ↑N queda en NIL. `9 <= 9` es Sí: `↑P ← ↑c`, `↑c ← NIL`. **Se retira el 9.**
+
+```text
+↑c → NIL
+```
+
+`↑c <> NIL` es No: fin. Cuando primero y último son iguales (o hay un solo nodo) se va por **Sí**, así nunca se usa ↑N en NIL.
 
 [Ver diagrama SVG](ejercicio-06.svg) · [Ver diagrama PNG](ejercicio-06.png)

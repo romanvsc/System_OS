@@ -78,8 +78,50 @@ Conectá la salida del último bloque a un único óvalo `Fin`. Los números de 
 
 - Círculo 1: regresa justo antes de `(↑A <> NIL O ↑B <> NIL) Y seguir = 1`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Con 1 → 2 → 3 y 8, resulta 1 → 8 → 2 → 3.
+Partimos de dos colas. La cola resultado (↑E primero, ↑U último) empieza vacía.
+
+```text
+↑o → [1] → [2] → [3] → NIL
+↑t → [8] → NIL
+↑E → NIL   ↑U → NIL
+```
+
+**Paso 1 — Primera vuelta, copiar de ↑A.** Se crea ↑P con 1. La cola resultado está vacía: `↑E ← ↑P`; después `↑U ← ↑P`. ↑A avanza.
+
+```text
+↑E → [1] → NIL
+      ▲
+      ↑U
+```
+
+**Paso 2 — Misma vuelta, copiar de ↑B.** Se crea ↑P con 8. Ya hay nodos: `↑U.PS ← ↑P` lo engancha al final y `↑U ← ↑P`. ↑B avanza a NIL.
+
+```text
+↑E → [1] → [8] → NIL
+            ▲
+            ↑U
+```
+
+**Paso 3 — Segunda vuelta.** ↑A tiene el 2: se agrega al final. ↑B es NIL: ese IF se saltea.
+
+```text
+↑E → [1] → [8] → [2] → NIL
+                  ▲
+                  ↑U
+```
+
+**Paso 4 — Tercera vuelta.** ↑A tiene el 3 (sobrante): se agrega al final. ↑A llega a NIL.
+
+```text
+↑E → [1] → [8] → [2] → [3] → NIL
+                        ▲
+                        ↑U
+```
+
+**Paso 5 — Salida.** ↑A y ↑B son NIL: fin.
+
+Como siempre se inserta **por ↑U (el final)**, el orden se mantiene: 1, 8, 2, 3. ↑E no se mueve después del primer nodo. Las colas originales no cambian: se copiaron los datos.
 
 [Ver diagrama SVG](ejercicio-07.svg) · [Ver diagrama PNG](ejercicio-07.png)

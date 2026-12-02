@@ -50,8 +50,32 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `detener = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En una lista circular 10, 20, buscar 30 informa que no está después de revisar ambos nodos.
+Partimos de esta doble circular y se ingresa `DATO = 30` (no está).
+
+```text
+↑C → [10] ⇄ [20]
+       ▲      ▲
+       └PS/PA─┘
+```
+
+**Paso 1.** No está vacía: `↑A ← ↑C`, `b ← 0`, `detener ← 0`.
+
+**Paso 2.** 10 no es 30: ↑A avanza al 20. ¿Volvió a ↑C? No.
+
+```text
+              ↑A
+              ▼
+↑C → [10] ⇄ [20]
+       ▲      ▲
+       └PS/PA─┘            b = 0
+```
+
+**Paso 3.** 20 no es 30: ↑A avanza y vuelve al 10. `↑A = ↑C`: `detener ← 1`.
+
+**Paso 4.** `b = 1` es No: "no encontrado". Se revisaron los dos nodos una sola vez.
+
+**Buscando 20**, en el paso 3 coincide: `b ← 1` y `detener ← 1` juntos.
 
 [Ver diagrama SVG](busqueda.svg) · [Ver diagrama PNG](busqueda.png)

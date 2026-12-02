@@ -42,8 +42,36 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A.PS <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Insertar 30 en 10 → 20 produce 10 → 20 → 30.
+Partimos de esta lista y se ingresa `DATO = 30`.
+
+```text
+↑C → [10] → [20] → NIL
+```
+
+**Paso 1 — Crear.** `↑P ← New(LES)`, `↑P.dato ← 30`, `↑P.PS ← NIL`.
+
+```text
+↑P → [30] → NIL     (suelto)
+```
+
+**Paso 2 — Buscar el último (círculo 1).** `↑A ← ↑C` y avanza mientras `↑A.PS <> NIL`. Se pregunta por el **siguiente** para que ↑A se detenga sobre el último y no se pase a NIL.
+
+```text
+↑C → [10] → [20] → NIL
+              ▲
+              ↑A      ↑A.PS = NIL → se detiene
+```
+
+**Paso 3 — Enganchar.** `↑A.PS ← ↑P`.
+
+```text
+↑C → [10] → [20] → [30] → NIL
+              ▲      ▲
+              ↑A     ↑P
+```
+
+**Lista vacía:** `↑C = NIL` es Sí: `↑C ← ↑P` y queda `↑C → [30] → NIL`. No se recorre nada (`↑A.PS` daría error con ↑A en NIL).
 
 [Ver diagrama SVG](insercion_final.svg) · [Ver diagrama PNG](insercion_final.png)

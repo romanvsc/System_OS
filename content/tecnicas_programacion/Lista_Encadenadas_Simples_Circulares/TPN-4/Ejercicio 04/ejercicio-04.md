@@ -56,8 +56,53 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 - Círculo 2: regresa justo antes de `↑U.PS <> ↑L`.
 - Círculo 3: regresa justo antes de `↑A.PS <> ↑L Y ↑A.PS.dato <= DATO`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-De 2 → 4 → 4 → 2, insertar 4 conserva 2 → 4 → 4 → 4 → 2; insertar 1 cambia la cabeza a 1.
+Partimos de esta circular ordenada y se ingresan 3, 1 y 0.
+
+```text
+↑L → [2] → [4]
+      ▲     │
+      └─────┘
+```
+
+**Insertar 3 (en el medio).**
+
+**Paso 1.** Se crea ↑P con 3. ↑U busca el último (círculo 2, mientras `↑U.PS <> ↑L`): queda en el 4.
+
+**Paso 2.** `3 < 2` es No: no va al principio. ↑A arranca en ↑L y avanza mientras el siguiente no sea ↑L y sea `<= 3`. El siguiente del 2 es el 4, y `4 <= 3` es falso: ↑A se queda en el 2.
+
+```text
+      ↑A    ↑U
+      ▼     ▼
+↑L → [2] → [4]
+      ▲     │
+      └─────┘          ↑P → [3]  (suelto)
+```
+
+**Paso 3.** `↑P.PS ← ↑A.PS` (el 3 apunta al 4) y `↑A.PS ← ↑P` (el 2 apunta al 3).
+
+```text
+↑L → [2] → [3] → [4]
+      ▲           │
+      └───────────┘
+```
+
+**Insertar 1 (al principio).**
+
+**Paso 4.** ↑U queda en el 4. `1 < 2` es Sí: el nuevo será la cabeza.
+- `↑P.PS ← ↑L`: el 1 apunta al 2.
+- `↑U.PS ← ↑P`: el último deja de apuntar al 2 y apunta al 1 (mantiene el círculo).
+- `↑L ← ↑P`: la cabeza es el 1.
+
+```text
+↑L → [1] → [2] → [3] → [4]
+      ▲                 │
+      └─────────────────┘
+```
+
+**Paso 5.** Se ingresa 0: es el corte, no se inserta. Fin.
+
+Por eso hace falta ↑U: al insertar al principio de una circular, el último tiene que apuntar al nuevo primero.
 
 [Ver diagrama SVG](ejercicio-04.svg) · [Ver diagrama PNG](ejercicio-04.png)

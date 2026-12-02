@@ -42,8 +42,37 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A <> NIL Y b = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En 2 → 4, buscar 4 muestra «Elemento encontrado».
+Partimos de esta lista y se ingresa `DATO = 4`.
+
+```text
+↑f → [2] → [4] → [6] → NIL
+```
+
+**Paso 1 — Preparar.** `↑A ← ↑f`, `↑N ← NIL`, `b ← 0`.
+
+```text
+↑N → NIL
+↑f → [2] → [4] → [6] → NIL
+      ▲
+      ↑A                     b = 0
+```
+
+**Paso 2 — Primera vuelta.** 2 no es 4: `↑N ← ↑A`, `↑A ← ↑A.PS`. ↑N queda siempre un nodo atrás.
+
+```text
+↑f → [2] → [4] → [6] → NIL
+      ▲     ▲
+      ↑N    ↑A               b = 0
+```
+
+**Paso 3 — Segunda vuelta.** 4 es el buscado: `b ← 1`. ↑A se queda en el 4.
+
+**Paso 4 — Salida.** Se sale del ciclo; `b = 1` es Sí: se muestra **"Elemento encontrado"**.
+
+**Si no existe** (por ejemplo 5), ↑A llega a NIL con `b = 0` y se muestra "Elemento no encontrado".
+
+La lista no cambia: solo se mueven ↑A y ↑N.
 
 [Ver diagrama SVG](ejercicio-03.svg) · [Ver diagrama PNG](ejercicio-03.png)

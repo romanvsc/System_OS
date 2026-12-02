@@ -51,8 +51,57 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 - Círculo 1: regresa justo antes de `DATO <> 0`.
 - Círculo 2: regresa justo antes de `↑A.PS <> ↑x Y ↑A.PS.dato <= DATO`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En 2, 4, 4, ingresar 4 y luego 1 produce desde la cabeza 1, 2, 4, 4, 4; ingresar 0 termina.
+Partimos de esta lista doble circular ordenada. El último apunta al primero con PS y el primero apunta al último con PA.
+
+```text
+↑x → [2] ⇄ [4] ⇄ [6]
+      ▲           ▲
+      └── PS/PA ──┘
+```
+
+Se ingresan 5, 1 y 0.
+
+**Insertar 5 (en el medio).**
+
+**Paso 1.** Se crea ↑P con 5. `5 < 2` es No: no va al principio. ↑A arranca en ↑x y avanza mientras el siguiente no sea ↑x y sea `<= 5`: pasa del 2 al 4; el siguiente del 4 es 6, y `6 <= 5` es falso. ↑A queda en el 4.
+
+```text
+            ↑A    ↑N
+            ▼     ▼
+↑x → [2] ⇄ [4] ⇄ [6]
+      ▲           ▲
+      └── PS/PA ──┘          ↑P → [5]  (suelto)
+```
+
+**Paso 2 — Cuatro enlaces.** `↑N ← ↑A.PS` (el 6). Después:
+- `↑P.PA ← ↑A` y `↑P.PS ← ↑N`: el 5 apunta a sus dos vecinos.
+- `↑A.PS ← ↑P`: el 4 apunta adelante al 5.
+- `↑N.PA ← ↑P`: el 6 apunta atrás al 5.
+
+```text
+↑x → [2] ⇄ [4] ⇄ [5] ⇄ [6]
+      ▲                 ▲
+      └───── PS/PA ─────┘
+```
+
+**Insertar 1 (al principio).**
+
+**Paso 3.** `1 < 2` es Sí. `↑N ← ↑x.PA`: en una doble circular el último se obtiene directo con el PA de la cabeza (el 6), sin recorrer.
+- `↑P.PA ← ↑N`, `↑P.PS ← ↑x`: el 1 apunta atrás al 6 y adelante al 2.
+- `↑N.PS ← ↑P`: el 6 ahora cierra el círculo hacia el 1.
+- `↑x.PA ← ↑P`: el 2 apunta atrás al 1.
+- `↑x ← ↑P`: la cabeza es el 1.
+
+```text
+↑x → [1] ⇄ [2] ⇄ [4] ⇄ [5] ⇄ [6]
+      ▲                       ▲
+      └──────── PS/PA ────────┘
+```
+
+**Paso 4.** Se ingresa 0: es el corte. Fin.
+
+**Lista vacía:** el nuevo nodo se apunta a sí mismo en los dos sentidos (`↑P.PA ← ↑P`, `↑P.PS ← ↑P`) y pasa a ser la cabeza.
 
 [Ver diagrama SVG](ejercicio-01.svg) · [Ver diagrama PNG](ejercicio-01.png)

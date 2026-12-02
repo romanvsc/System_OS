@@ -46,8 +46,44 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A <> NIL Y b = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En raíz 8 con hijos 3 y 10, buscar 10 avanza a la derecha y lo encuentra.
+Partimos de este árbol de búsqueda (menores a la izquierda, mayores a la derecha) y se ingresa `DATO = 6`.
+
+```text
+       8
+      / \
+     3   10
+      \
+       6
+```
+
+**Paso 1 — ↑A en 8.** 6 no es 8. `↑N ← ↑A`. 6 < 8: `↑A ← ↑A.IZQ`. Todo el subárbol derecho (10) queda descartado sin mirarlo.
+
+```text
+      [8] ← ↑N
+      / \
+    (3)  10        ↑A en 3
+      \
+       6
+```
+
+**Paso 2 — ↑A en 3.** `↑N ← 3`. 6 > 3: `↑A ← ↑A.DER`.
+
+**Paso 3 — ↑A en 6.** Coincide: `b ← 1`.
+
+```text
+       8
+      / \
+     3   10
+      \
+      (6)          ↑A en 6, ↑N en 3, b = 1
+```
+
+**Paso 4 — Salida.** `b = 1`: se informa que se encontró. Se revisaron 3 nodos, no los 4: en cada nodo se elige un solo lado.
+
+**Si no existe** (por ejemplo 7): 8 → 3 → 6 → `6.DER` es NIL. ↑A llega a NIL con `b = 0`, y ↑N queda en el 6, justo el lugar donde se insertaría.
+
+El árbol no cambia.
 
 [Ver diagrama SVG](busqueda.svg) · [Ver diagrama PNG](busqueda.png)

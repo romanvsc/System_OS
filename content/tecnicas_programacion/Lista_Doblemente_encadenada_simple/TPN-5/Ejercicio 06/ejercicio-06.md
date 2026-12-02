@@ -46,8 +46,38 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 - Círculo 2: regresa justo antes de `pasada < cantidad - 1`.
 - Círculo 3: regresa justo antes de `↑B <> NIL`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-Zoe con teléfono 111 y Ana con teléfono 222 pasan a Ana/222 ⇄ Zoe/111.
+Partimos de esta agenda (nombre / teléfono):
+
+```text
+NIL ← [Zoe/111] ⇄ [Ana/222] ⇄ [Luz/333] → NIL
+          ▲
+          ↑C
+```
+
+**Paso 1 — Contar (círculo 1).** `cantidad = 3`, así que se hacen 2 pasadas.
+
+**Paso 2 — Pasada 0 (círculos 2 y 3).** ↑A y ↑B comparan vecinos. Si están desordenados, se intercambia el **registro completo** (nombre y teléfono juntos), no solo el nombre.
+
+```text
+NIL ← [Zoe/111] ⇄ [Ana/222] ⇄ [Luz/333] → NIL
+          ▲           ▲
+          ↑A          ↑B          Zoe > Ana → intercambiar
+NIL ← [Ana/222] ⇄ [Zoe/111] ⇄ [Luz/333] → NIL
+                      ▲           ▲
+                      ↑A          ↑B   Zoe > Luz → intercambiar
+NIL ← [Ana/222] ⇄ [Luz/333] ⇄ [Zoe/111] → NIL
+```
+
+**Paso 3 — Pasada 1.** Ana < Luz y Luz < Zoe: no hay cambios.
+
+**Paso 4 — Salida.** `pasada < cantidad - 1` es falso: fin.
+
+```text
+NIL ← [Ana/222] ⇄ [Luz/333] ⇄ [Zoe/111] → NIL
+```
+
+Los nodos y sus enlaces PA/PS **no se movieron**: se cambió el contenido. Si solo se cambiara el nombre, Ana quedaría con el teléfono de Zoe.
 
 [Ver diagrama SVG](ejercicio-06.svg) · [Ver diagrama PNG](ejercicio-06.png)

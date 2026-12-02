@@ -47,8 +47,48 @@ Desde la salida del último bloque conectá un único óvalo `Fin`. Los números
 
 - Círculo 1: regresa justo antes de `↑A <> NIL Y b = 0`.
 
-## Ejemplo
+## Ejemplo paso a paso
 
-En 1 → 2 → 3, borrar 2 deja 1 → 3. Si se borra 1 se actualiza ↑C.
+Partimos de esta lista y se ingresa `DATO = 2`.
+
+```text
+↑C → [1] → [2] → [3] → NIL
+```
+
+**Paso 1 — Buscar (círculo 1).** ↑A avanza y ↑N lo sigue un nodo atrás, hasta encontrar el 2 (`b ← 1`).
+
+```text
+↑C → [1] → [2] → [3] → NIL
+      ▲     ▲
+      ↑N    ↑A               b = 1
+```
+
+**Paso 2 — Saltear el nodo.** `b = 1` Sí. `↑N = NIL` es No (el 2 no es el primero), entonces `↑N.PS ← ↑A.PS`: el 1 pasa a apuntar al 3.
+
+```text
+↑C → [1] ─────────→ [3] → NIL
+            [2] ───┘
+             ▲
+             ↑A
+```
+
+**Paso 3 — Desconectar.** `↑A.PS ← NIL`. El 2 queda suelto. Se muestra "Elemento eliminado".
+
+```text
+↑C → [1] → [3] → NIL
+↑A → [2] → NIL      (suelto)
+```
+
+**Si se borra el primero** (`DATO = 1`): ↑A lo encuentra enseguida y ↑N sigue en NIL. Por **Sí** se hace `↑C ← ↑A.PS`: la cabeza pasa al 2.
+
+```text
+↑N → NIL
+↑C ──────→ [2] → [3] → NIL
+↑A → [1] ─┘
+```
+
+Después `↑A.PS ← NIL` y queda `↑C → [2] → [3] → NIL`.
+
+**Si no existe**, ↑A llega a NIL con `b = 0`: "Elemento no encontrado" y la lista no se toca.
 
 [Ver diagrama SVG](ejercicio-04.svg) · [Ver diagrama PNG](ejercicio-04.png)
