@@ -5,26 +5,30 @@
 Una **cola** guarda elementos siguiendo la regla **FIFO** (*First In, First Out*): el primero que entra es el primero que sale. Es como una fila para comprar entradas: quien llegó primero es atendido primero y quien llega se agrega al final.
 
 ```text
-primero ↑C → [10] → [20] → [30] → NIL
-                                  ↑U último
+↑C → [10] → [20] → [30] → NIL
+                   ↑A (recorrió hasta el último)
 ```
 
 Aquí 10 es el primero en salir y 30 es el último que ingresó. Si agregamos 40, queda después de 30. Si quitamos el primero, sale 10 y 20 pasa a ser el primero.
 
 ## Representación de los ejemplos
 
-Suponemos una cola de nodos enlazados: cada nodo guarda `dato` y `PS`, un enlace al siguiente. `↑C` indica el primero y `↑U` el último; `↑U.PS` es `NIL`.
+Suponemos una cola de nodos enlazados: cada nodo guarda `dato` y `PS`, un enlace al siguiente. Como en clase, usamos tres punteros:
 
-- **Cola vacía:** `↑C = NIL` y `↑U = NIL`.
-- **Un solo nodo:** `↑C` y `↑U` apuntan al mismo nodo; su `PS` es `NIL`.
-- **Varios nodos:** `↑C` señala al primero y `↑U` al último.
+- `↑C`: la cabeza de la cola (o el nombre que dé el enunciado). Nunca se mueve para recorrer.
+- `↑A ← ↑C`: el auxiliar que se mueve. Para insertar, avanza con `↑A ← ↑A.PS` mientras `↑A.PS <> NIL` y queda parado en el último nodo.
+- `↑M ← ↑A`: el auxiliar que pide espacio con `↑M ← New(COLA)` para crear el nodo nuevo.
 
-El campo de un nodo se consulta solo si el puntero que lo señala no es `NIL`. Si el enunciado solo da el primero y se necesita el último, se puede recorrer con un auxiliar hasta encontrarlo.
+- **Cola vacía:** `↑C = NIL`; no hay último que buscar.
+- **Un solo nodo:** `↑C` apunta a él y su `PS` es `NIL`; `↑A` ya está en el último.
+- **Varios nodos:** `↑A` recorre desde `↑C` hasta el nodo cuyo `PS` es `NIL`.
+
+El campo de un nodo se consulta solo si el puntero que lo señala no es `NIL`: por eso el recorrido de `↑A` va dentro de `IF ↑C <> NIL`.
 
 ## Operaciones básicas
 
-- **Insertar al final:** crear un nodo con `New(COLA)`, cargarlo y poner su `PS` en `NIL`. Si estaba vacía, el primero pasa a ser el nuevo; si no, el último anterior lo enlaza. Finalmente el último pasa a ser el nuevo. Si no hay memoria, se informa y la cola no cambia. [Ver ejemplo](Insercion/insercion.md).
-- **Extraer el primero:** si la cola no está vacía, guardar el primero, avanzar el puntero al siguiente y mostrar el dato retirado. Si quedó vacía, actualizar también el último a `NIL`. [Ver ejemplo](Extraccion/extraccion.md).
+- **Insertar al final:** llevar `↑A` hasta el último, pedir `↑M ← New(COLA)` y verificar `↑M <> NIL`. Cargar `↑M.dato` y poner `↑M.PS ← NIL`. Si `↑C = NIL`, la cabeza pasa a ser el nuevo (`↑C ← ↑M`); si no, el último lo enlaza (`↑A.PS ← ↑M`). Finalmente `↑A ← ↑M`, así `↑A` queda en el nuevo último. Si no hay memoria, se informa y la cola no cambia. [Ver ejemplo](Insercion/insercion.md).
+- **Extraer el primero:** si la cola no está vacía, guardar el primero en `↑A ← ↑C`, avanzar la cabeza con `↑C ← ↑C.PS`, mostrar `↑A.dato` y desconectarlo con `↑A.PS ← NIL`. Si era el único nodo, `↑C` queda en `NIL` sola. [Ver ejemplo](Extraccion/extraccion.md).
 - **Consultar el primero:** comprobar que el primero no sea `NIL` y mostrar su dato sin modificar la cola; si está vacía, informarlo.
 - **Buscar:** con esta representación puede recorrerse mediante un puntero auxiliar, sin cambiar los enlaces ni los extremos. Si solo se permiten operaciones FIFO en clase, habrá que adaptar el procedimiento usando las operaciones enseñadas. [Ver ejemplo](Busqueda/busqueda.md).
 
