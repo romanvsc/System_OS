@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from 'react'
 import { NavLink } from 'react-router'
 import * as Collapsible from '@radix-ui/react-collapsible'
-import { ChevronRight, CircleCheck, Circle } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
+import { InkEmpty, InkIcon } from '../ui/InkIcon.tsx'
 import { navLabel, progressKey, progressOf } from '../../shared/docs.ts'
 import type { DocNode, Subject, Workspace } from '../../shared/types.ts'
 import { normalize } from '../lib/search.ts'
@@ -16,14 +17,13 @@ function NavItem({ subject, doc, label, done, current }: { subject: string; doc:
         aria-current={current ? 'page' : undefined}
         className={cx(
           'group relative flex items-center gap-2.5 rounded-md py-1.5 pl-3 pr-2 text-sm transition-colors duration-150 pointer-coarse:py-3',
-          current ? 'bg-surface-2/70 text-ink' : 'text-ink-2 hover:bg-surface-2/40 hover:text-ink',
+          current ? 'bg-inverse font-medium text-on-inverse' : 'text-ink-2 hover:bg-surface-2 hover:text-ink',
         )}
       >
-        {current && <span aria-hidden className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-accent animate-[nav-mark_260ms_var(--ease-out)]" />}
         {done ? (
-          <CircleCheck size={14} className="shrink-0 text-done" aria-label="Completado" />
+          <InkIcon name="sello" size={16} label="Completado" className={cx('shrink-0', current ? 'text-on-inverse' : 'text-done')} />
         ) : (
-          <Circle size={14} className="shrink-0 text-ink-3/60" aria-hidden />
+          <InkIcon name="hoja" size={16} className={cx('shrink-0', current ? 'text-on-inverse/70' : 'text-ink-3/60')} />
         )}
         <span className="min-w-0 flex-1 truncate" title={doc.title}>{label ?? navLabel(doc)}</span>
       </NavLink>
@@ -37,7 +37,7 @@ function Group({ title, num, meta, defaultOpen, forceOpen, level = 0, children }
     <Collapsible.Root open={forceOpen || open} onOpenChange={setOpen}>
       <Collapsible.Trigger
         className={cx(
-          'pressable flex w-full items-center gap-1.5 rounded-md py-1.5 pr-2 text-left hover:bg-surface-2/40 pointer-coarse:py-3',
+          'pressable flex w-full items-center gap-1.5 rounded-md py-1.5 pr-2 text-left hover:bg-surface-2 pointer-coarse:py-3',
           level === 0 ? 'pl-1.5 text-sm font-medium text-ink' : 'pl-3 text-xs font-medium text-ink-2',
         )}
       >
@@ -105,7 +105,7 @@ export function SidebarTree({ subject, workspace, currentPath, filter }: { subje
           {resources.map((r) => item(r))}
         </Group>
       )}
-      {empty && <p className="px-3 py-6 text-sm text-ink-3">Nada coincide con “{filter}”.</p>}
+      {empty && <InkEmpty icon="idea">Nada coincide con “{filter}”.</InkEmpty>}
     </div>
   )
 }

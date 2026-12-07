@@ -1,3 +1,4 @@
+import { InkEmpty } from '../ui/InkIcon.tsx'
 import { useDeferredValue, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
 import * as Dialog from '@radix-ui/react-dialog'
@@ -70,7 +71,7 @@ export function CommandPalette() {
         >
           <Dialog.Title className="sr-only">Búsqueda global</Dialog.Title>
           <Command shouldFilter={false} loop label="Búsqueda global" className="flex min-h-0 flex-1 flex-col">
-            <div className="flex items-center gap-3 border-b border-line px-4">
+            <div className="flex items-center gap-3 border-b-2 border-outline px-4">
               <Search size={17} className="text-ink-3" aria-hidden />
               <Command.Input
                 value={query}
@@ -83,7 +84,9 @@ export function CommandPalette() {
             <Command.List className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
               {query && corpus.isLoading && <Command.Loading className="px-3 py-6 text-center text-sm text-ink-3">Indexando contenidos…</Command.Loading>}
               {query && !corpus.isLoading && hits.length === 0 && visibleActions.length === 0 && (
-                <Command.Empty className="px-3 py-10 text-center text-sm text-ink-3">Sin resultados para “{query}”.</Command.Empty>
+                <Command.Empty>
+                  <InkEmpty icon="idea" className="py-8">Sin resultados para “{query}”.</InkEmpty>
+                </Command.Empty>
               )}
               {Object.entries(groups).map(([name, list]) =>
                 list.length ? (

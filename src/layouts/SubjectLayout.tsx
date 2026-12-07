@@ -3,7 +3,6 @@ import { Outlet, useLocation, useMatch, useOutletContext, useParams } from 'reac
 import { m, useReducedMotion } from 'motion/react'
 import { fileUrl } from '../lib/api.ts'
 import { SubjectIntro, introSeen } from '../game/SubjectIntro.tsx'
-import { Backdrop } from '../game/Backdrop.tsx'
 import { SuspenseSignal } from '../ui/RouteProgress.tsx'
 import type { DocNode, Subject, Workspace } from '../../shared/types.ts'
 import { useVisit } from '../lib/api.ts'
@@ -71,7 +70,6 @@ export function SubjectLayout() {
           onDone={() => setIntroFor(null)}
         />
       )}
-      {!isMenu && subject.meta.fondo && <Backdrop variant="eco" src={fileUrl(subject.id, subject.meta.fondo)} />}
       {!isMenu && <Sidebar {...context} />}
       {!isMenu && <MobileDrawer {...context} />}
       {/* En el menú, la salida la hacen sus piezas (no el fondo ni el título, que viajan); en el lector, todo el contenido. */}

@@ -19,7 +19,7 @@ export function Modal({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="anim-overlay fixed inset-0 bg-black/50" style={{ zIndex: 'var(--z-overlay)' }} />
+        <Dialog.Overlay className="anim-overlay fixed inset-0 bg-black/55" style={{ zIndex: 'var(--z-overlay)' }} />
         <Dialog.Content
           className="anim-pop glass-float fixed inset-x-0 top-[10vh] mx-auto max-h-[80vh] w-[calc(100vw-2rem)] max-w-lg overflow-y-auto rounded-[var(--radius-panel)] p-6"
           style={{ zIndex: 'var(--z-overlay)' }}

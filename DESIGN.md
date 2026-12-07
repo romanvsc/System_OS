@@ -168,6 +168,8 @@ components:
 
 # Design System: System OS
 
+> **Desactualizado desde el 2026-12-07.** La identidad pasó a "Tinta y papel" (neobrutalismo suave monocromo, oscuro por defecto). Los valores vigentes están en `src/styles/tokens.css` y la norma en `docs/auditoria-visual.md`; lo que sigue describe la identidad anterior.
+
 ## Overview
 
 **Creative North Star: "La pantalla de título en penumbra"**

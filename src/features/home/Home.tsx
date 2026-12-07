@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
 import { m, useReducedMotion } from 'motion/react'
-import { CircleCheck } from 'lucide-react'
 import { flattenDocs, progressOf } from '../../../shared/docs.ts'
 import type { Subject, Workspace } from '../../../shared/types.ts'
 import { fileUrl, useSubjects, useWorkspace } from '../../lib/api.ts'
@@ -8,12 +7,13 @@ import { useUi } from '../../lib/store.ts'
 import { docRoute, firstDoc, locateDoc, subjectRoute } from '../../lib/subject.ts'
 import { DelayedSkeleton, ErrorState, ProgressBar, relativeTime } from '../../ui/primitives.tsx'
 import { Backdrop } from '../../game/Backdrop.tsx'
+import { InkIcon, InkSticker, subjectIcon } from '../../ui/InkIcon.tsx'
 import { HINT_KEYS, MenuHints } from '../../game/MenuHints.tsx'
 import { TitleMenu, type MenuItem } from '../../game/TitleMenu.tsx'
 import { MenuStage } from '../../game/MenuStage.tsx'
 import { useGameNavigate } from '../../game/transition.tsx'
 
-/** Fondo propio del Inicio (lo aporta Roman en public/; si falta, queda el ambiente). */
+/** Ilustración propia del Inicio (la aporta Roman en public/; si falta, no se muestra su widget). */
 const HOME_FONDO = '/fondo-inicio.webp'
 
 function greeting(hour: number) {
@@ -24,8 +24,9 @@ function greeting(hour: number) {
 }
 
 /**
- * Inicio como pantalla de título con partida guardada: Continuar retoma el último documento de
- * cualquier materia; Materias abre el selector, donde el fondo pasa a la ilustración de cada una.
+ * Inicio como grilla de widgets: nombre y fecha, la ilustración y el menú con la partida guardada.
+ * Continuar retoma el último documento de cualquier materia; Materias abre el selector, donde la
+ * ilustración pasa a la de cada materia.
  */
 export function Home() {
   const subjects = useSubjects()
@@ -73,9 +74,15 @@ export function Home() {
   const subjectItems: MenuItem[] = [
     ...list.map((s) => ({
       id: s.id,
-      label: s.meta.nombre,
+      label: (
+        <>
+          <InkIcon name={subjectIcon(s.meta.nombre)} size={20} className="mr-3 inline-block align-[-3px]" />
+          {s.meta.nombre}
+        </>
+      ),
+      ariaLabel: s.meta.nombre,
       to: subjectRoute(s.id),
-      trailing: progressOf(s.id, flattenDocs(s), progress).ratio >= 1 ? <CircleCheck size={18} className="shrink-0 text-done" aria-label="Completada" /> : undefined,
+      trailing: progressOf(s.id, flattenDocs(s), progress).ratio >= 1 ? <InkIcon name="sello" size={20} label="Completada" className="shrink-0 text-done" /> : undefined,
     })),
     { id: 'volver', label: 'Volver', onSelect: () => back(), gapBefore: true },
   ]
@@ -89,25 +96,41 @@ export function Home() {
   const fondo = highlighted?.meta.fondo ? fileUrl(highlighted.id, highlighted.meta.fondo) : HOME_FONDO
 
   return (
-    <main id="contenido" className="relative flex w-full flex-1 flex-col px-[clamp(1.25rem,6vw,6.5rem)] pb-6">
-      <Backdrop src={fondo} />
+    <main id="contenido" className="relative flex w-full flex-1 flex-col px-3 pb-6 sm:px-6 lg:px-10">
+      <div className="scene-exit grid flex-1 gap-5 pt-2 md:grid-cols-[minmax(0,1fr)_minmax(20rem,28rem)]">
+        <div className="flex min-w-0 flex-col gap-5">
+          <m.section
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="widget group relative flex flex-wrap items-end justify-between gap-6 p-6 sm:p-8"
+          >
+            <InkSticker name="idea" corner="tr" />
+            <InkSticker name="llama" corner="bl" />
+            <h1 className="text-[clamp(3rem,8vw,7rem)] font-bold leading-[0.92] tracking-tight text-ink">
+              System <span className="text-ink-2">OS</span>
+            </h1>
+            <div className="flex items-center gap-3">
+              <span aria-hidden className="digits widget-inverse rounded-[var(--radius-md)] px-3 py-2 text-4xl">
+                {String(now.getDate()).padStart(2, '0')}
+              </span>
+              <p className="text-base leading-snug text-ink-2">
+                {greeting(now.getHours())}.
+                <br />
+                <span className="inline-block first-letter:uppercase">{today}</span>.
+              </p>
+            </div>
+          </m.section>
+          <Backdrop src={fondo} />
+        </div>
 
-      <div className="scene-exit grid flex-1 grid-rows-[1fr_auto] gap-10 pt-[8vh] md:grid-cols-[1fr_minmax(20rem,30rem)] md:grid-rows-1 md:items-end md:pb-10">
-        <m.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="self-end">
-          <h1 className="font-display text-[clamp(3.5rem,10vw,11rem)] leading-[0.92] tracking-tight text-ink">
-            System <span className="italic text-ink-2">OS</span>
-          </h1>
-          <p className="mt-8 text-base text-ink-2">
-            {greeting(now.getHours())}. <span className="inline-block first-letter:uppercase">{today}</span>.
-          </p>
-        </m.div>
-
-        <div className="self-end">
+        <section aria-label="Menú" className="widget group relative flex min-w-0 flex-col justify-end p-5 sm:p-6">
+          <InkSticker name="marcador" corner="bl" />
           {subjects.isPending && <DelayedSkeleton lines={3} />}
           {subjects.isError && <ErrorState title="No se pudieron cargar las materias" message={subjects.error.message} onRetry={() => subjects.refetch()} />}
           {subjects.data && (
             <MenuStage stageKey={level}>
-              <div className="mb-8 min-h-28 pr-3" aria-live="polite">
+              <div className="mb-6 min-h-28 pr-3" aria-live="polite">
                 {level === 'raiz' && save && <SaveSlot key="save" subject={save.subject} docLabel={save.doc.label} resume={save.resume} progress={progress} lastVisit={ws?.lastVisit[save.subject.id]} />}
                 {highlighted && <SubjectSlot key={highlighted.id} subject={highlighted} progress={progress} lastVisit={ws?.lastVisit[highlighted.id]} />}
               </div>
@@ -123,7 +146,7 @@ export function Home() {
               )}
             </MenuStage>
           )}
-        </div>
+        </section>
       </div>
 
       <MenuHints
@@ -152,7 +175,10 @@ function SaveSlot({ subject, docLabel, resume, progress, lastVisit }: SlotProps 
   return (
     <div className="fade-enter ml-auto max-w-80 text-right">
       <p className="truncate text-lg text-ink">{docLabel}</p>
-      <p className="truncate text-sm text-ink-2">{subject.meta.nombre}</p>
+      <p className="flex items-center justify-end gap-2 truncate text-sm text-ink-2">
+        <InkIcon name={subjectIcon(subject.meta.nombre)} size={16} />
+        {subject.meta.nombre}
+      </p>
       <div className="mt-3 ml-auto w-40">
         <ProgressBar ratio={stats.ratio} />
       </div>
@@ -170,6 +196,7 @@ function SubjectSlot({ subject, progress, lastVisit }: SlotProps) {
   const opened = relativeTime(lastVisit)
   return (
     <div className="fade-enter ml-auto max-w-80 text-right">
+      <InkIcon name={subjectIcon(subject.meta.nombre)} size={40} className="ink-float mb-3 ml-auto block text-ink" />
       {subject.meta.descripcion && <p className="text-sm leading-relaxed text-ink-2">{subject.meta.descripcion}</p>}
       <div className="mt-3 ml-auto w-40">
         <ProgressBar ratio={stats.ratio} />

@@ -21,7 +21,15 @@ $$
 - **Factor de capitalización** $$(1 + i \cdot n)$$: lleva un valor presente al futuro.
 - **Factor de actualización** $$\dfrac{1}{1 + i \cdot n}$$: trae un valor futuro al presente.
 
-$$C$$: capital original · $$i$$: tasa en tanto por uno · $$n$$: cantidad de períodos.
+### ¿Qué significa cada letra?
+
+| Letra | Nombre | Qué es | Ejemplo |
+|---|---|---|---|
+| $$C$$ | Capital inicial (o valor presente) | La plata que se presta o se deposita al principio. | $ 10.000 |
+| $$i$$ | Tasa de interés | Lo que se gana por cada peso en un período, escrita en **tanto por uno** (el porcentaje dividido 100). | 1 % mensual → $$0{,}01$$ |
+| $$n$$ | Plazo | Cantidad de períodos que dura la operación, medidos en la **misma unidad** que la tasa. | 3 meses → $$3$$ |
+| $$I$$ | Interés | La ganancia en pesos: lo que se suma al capital. | $ 300 |
+| $$C_n$$ | Monto (o valor final) | Lo que se tiene al final: capital más interés. El subíndice $$n$$ dice "después de $$n$$ períodos". | $ 10.300 |
 
 ## Ejemplo del apunte
 

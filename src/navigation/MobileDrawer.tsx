@@ -16,7 +16,7 @@ export function MobileDrawer(props: SubjectContext) {
         <Dialog.Overlay className="anim-overlay fixed inset-0 bg-black/55" style={{ zIndex: 'var(--z-overlay)' }} />
         <Dialog.Content
           aria-describedby={undefined}
-          className="anim-drawer fixed inset-y-0 left-0 flex w-[min(88vw,20rem)] flex-col border-r border-line bg-surface shadow-[var(--shadow-float)]"
+          className="anim-drawer fixed inset-y-0 left-0 flex w-[min(88vw,20rem)] flex-col rounded-r-[var(--radius-card)] border-y-2 border-r-2 border-outline bg-surface shadow-[var(--shadow-float)]"
           style={{ zIndex: 'var(--z-overlay)' }}
         >
           <Dialog.Title className="sr-only">Navegación de {props.subject.meta.nombre}</Dialog.Title>

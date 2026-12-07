@@ -1,3 +1,4 @@
+import { InkEmpty } from '../ui/InkIcon.tsx'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import Markdown from 'react-markdown'
@@ -81,9 +82,9 @@ export function NoteEditor({ note, subjects, onDeleted }: { note: Note; subjects
   const linked = subject && note.docPath ? locateDoc(subject, note.docPath)?.doc : undefined
 
   return (
-    <div className="flex h-full flex-col rounded-[var(--radius-panel)] border border-note/15 bg-note-soft">
+    <div className="widget flex h-full flex-col">
       <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-2.5 sm:px-6">
-        <div role="tablist" aria-label="Modo del editor" className="flex rounded-md bg-bg/40 p-0.5">
+        <div role="tablist" aria-label="Modo del editor" className="flex rounded-md border-2 border-outline p-0.5">
           {(['editar', 'vista'] as const).map((m) => (
             <button
               key={m}
@@ -91,7 +92,7 @@ export function NoteEditor({ note, subjects, onDeleted }: { note: Note; subjects
               role="tab"
               aria-selected={mode === m}
               onClick={() => setMode(m)}
-              className={cx('pressable rounded px-2.5 py-1 text-xs', mode === m ? 'bg-surface-2 text-ink' : 'text-ink-2 hover:text-ink')}
+              className={cx('pressable rounded px-2.5 py-1 text-xs', mode === m ? 'bg-inverse text-on-inverse' : 'text-ink-2 hover:text-ink')}
             >
               {m === 'editar' ? 'Escribir' : 'Vista previa'}
             </button>
@@ -140,7 +141,7 @@ export function NoteEditor({ note, subjects, onDeleted }: { note: Note; subjects
           onChange={(e) => change({ title: e.target.value })}
           placeholder="Título del apunte"
           maxLength={300}
-          className="w-full bg-transparent font-display text-3xl tracking-tight text-ink outline-none placeholder:text-ink-3"
+          className="w-full bg-transparent text-3xl font-bold tracking-tight text-ink outline-none placeholder:text-ink-3"
         />
         {note.docPath && (
           <p className="mt-2 flex items-center gap-1.5 text-xs text-ink-3">
@@ -173,7 +174,7 @@ export function NoteEditor({ note, subjects, onDeleted }: { note: Note; subjects
               <Markdown remarkPlugins={[remarkGfm, [remarkMath, { singleDollarTextMath: false }]]} rehypePlugins={[rehypeKatex]}>{body}</Markdown>
             </div>
           ) : (
-            <p className="text-sm text-ink-3">Nada para mostrar todavía.</p>
+            <InkEmpty icon="lapiz">Nada para mostrar todavía.</InkEmpty>
           )}
         </div>
       </div>

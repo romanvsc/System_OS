@@ -5,6 +5,17 @@ En el descuento se parte del **valor futuro** (valor nominal, el que figura en e
 - El **interés** se calcula a partir del valor presente.
 - El **descuento** aplica una tasa de descuento $$d$$ sobre el valor futuro.
 
+### ¿Qué significa cada letra?
+
+| Letra | Nombre | Qué es | Ejemplo |
+|---|---|---|---|
+| $$C_n$$ | Valor nominal (o valor futuro) | El importe escrito en el documento, el que se cobra al vencimiento. | $ 10.000 |
+| $$V$$ | Valor actual (o valor efectivo) | Lo que se recibe hoy si se cobra el documento antes de que venza. | $ 9.700 |
+| $$D$$ | Descuento | Lo que se pierde por cobrar antes, en pesos: $$C_n - V$$. | $ 300 |
+| $$d$$ | Tasa de descuento | Porcentaje por período que se descuenta, en **tanto por uno**. Se aplica sobre el valor futuro (no sobre el presente, como $$i$$). | 1 % mensual → $$0{,}01$$ |
+| $$n$$ | Plazo | Períodos que faltan para el vencimiento, en la **misma unidad** que la tasa. | 3 meses → $$3$$ |
+| $$i$$ | Tasa de interés | Aparece al final, en "tasa vencida": la tasa que se aplica sobre el valor presente. | |
+
 ## Descuento comercial (régimen simple)
 
 La tasa se aplica siempre sobre el valor nominal. También se llama interés adelantado.

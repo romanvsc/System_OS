@@ -33,10 +33,10 @@ export function RouteProgress() {
       aria-hidden={!shown}
       aria-busy={shown}
       data-on={shown || undefined}
-      className="route-progress pointer-events-none fixed inset-x-0 top-0 h-0.5 overflow-hidden"
+      className="route-progress pointer-events-none fixed inset-x-0 top-0 h-1 overflow-hidden"
       style={{ zIndex: 'var(--z-toast)' }}
     >
-      <span className="route-progress-bar absolute inset-y-0 left-0 w-1/3 bg-accent" />
+      <span className="route-progress-bar absolute inset-y-0 left-0 w-1/3 bg-ink" />
     </div>
   )
 }

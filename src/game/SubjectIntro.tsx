@@ -88,15 +88,14 @@ export function SubjectIntro({ subject, name, lema, image, onDone }: { subject: 
       style={{ zIndex: 'var(--z-overlay)' }}
       onPointerDown={() => finish.current(true)}
     >
-      {image ? (
-        <img src={image} alt="" className="intro-image absolute inset-0 size-full object-cover" />
-      ) : (
-        <div className="intro-image intro-fallback absolute inset-0" />
+      {image && (
+        <div className="intro-image widget absolute inset-x-[clamp(1.25rem,6vw,6.5rem)] top-[8vh] h-[46vh] overflow-hidden">
+          <img src={image} alt="" className="illustration size-full object-cover" />
+        </div>
       )}
-      <div className="backdrop-legibility absolute inset-0" />
       <div className="absolute inset-x-0 bottom-[18vh] w-full px-[clamp(1.25rem,6vw,6.5rem)]">
-        <span className="intro-line block h-px w-40 origin-left bg-accent" />
-        <p aria-live="polite" className="intro-title mt-6 font-display text-[clamp(2.75rem,7vw,6rem)] leading-[0.95] tracking-tight text-ink text-balance">
+        <span className="intro-line block h-1 w-40 origin-left rounded-full bg-ink" />
+        <p aria-live="polite" className="intro-title mt-6 font-display text-[clamp(2.75rem,7vw,6rem)] font-bold leading-[0.95] tracking-tight text-ink text-balance">
           {name}
         </p>
         {lema && <p className="intro-lema mt-4 max-w-xl text-lg text-ink-2">{lema}</p>}

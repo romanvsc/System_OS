@@ -9,15 +9,17 @@ import { useCurrentDoc } from '../features/subject/useDocNeighbors.ts'
 import { IconButton, ProgressBar, ProgressRing, Tip, cx } from '../ui/primitives.tsx'
 import { SidebarTree } from './SidebarTree.tsx'
 import { GameLink } from '../game/transition.tsx'
+import { LineArt } from '../ui/LineArt.tsx'
 
 function SubjectBadge({ name, accent, size = 'md' }: { name: string; accent: string; size?: 'sm' | 'md' }) {
   return (
     <span
       aria-hidden
-      className={cx('inline-flex shrink-0 items-center justify-center rounded-lg font-display', size === 'md' ? 'size-9 text-lg' : 'size-8 text-base')}
-      style={{ background: `${accent}1a`, color: accent, boxShadow: `inset 0 0 0 1px ${accent}33` }}
+      className={cx('relative inline-flex shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-inverse font-bold text-on-inverse', size === 'md' ? 'size-9 text-base' : 'size-8 text-sm')}
     >
       {monogram(name)}
+      {/* El acento propio de la materia queda como un punto: el resto es tinta. */}
+      <span className="absolute -right-1 -top-1 size-2.5 rounded-full border-2 border-surface" style={{ background: accent }} />
     </span>
   )
 }
@@ -31,7 +33,9 @@ export function SidebarPanel({ subject, docs, workspace, onCollapse, morph }: Su
 
   return (
     <nav aria-label={`Contenidos de ${subject.meta.nombre}`} className="flex h-full w-[var(--width-sidebar)] max-w-full flex-col">
-      <div className="side-in space-y-4 px-3 pb-3 pt-4">
+      {/* La rama nace del borde superior izquierdo: va pegada al contorno, sin margen. */}
+      <LineArt name="sidebar" className="side-in -mb-6 w-full shrink-0" />
+      <div className="side-in space-y-4 px-3 pb-3 pt-0">
         <div className="flex items-center justify-between">
           <GameLink to="/" className="pressable tap inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-xs text-ink-3 hover:text-ink">
             <ArrowLeft size={13} aria-hidden /> Inicio
@@ -42,7 +46,7 @@ export function SidebarPanel({ subject, docs, workspace, onCollapse, morph }: Su
             </IconButton>
           )}
         </div>
-        <GameLink to={subjectRoute(subject.id)} className="pressable flex items-center gap-3 rounded-lg px-1.5 py-1 hover:bg-surface-2/40">
+        <GameLink to={subjectRoute(subject.id)} className="pressable flex items-center gap-3 rounded-md px-1.5 py-1.5 hover:bg-surface-2">
           <SubjectBadge name={subject.meta.nombre} accent={subject.meta.acento} />
           {/* En escritorio, el nombre comparte transición con el título del menú de la materia. */}
           <span className="min-w-0 text-sm font-semibold leading-snug text-ink" style={morph ? { viewTransitionName: 'subject-title' } : undefined}>
@@ -55,7 +59,7 @@ export function SidebarPanel({ subject, docs, workspace, onCollapse, morph }: Su
             {done} de {total} completados
           </p>
         </div>
-        <label className="flex h-8 items-center gap-2 rounded-md border border-line bg-bg/40 px-2.5 text-ink-3 focus-within:border-accent/60">
+        <label className="flex h-10 items-center gap-2 rounded-md border-2 border-outline bg-bg px-2.5 text-ink-3 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus">
           <Search size={13} aria-hidden />
           <span className="sr-only">Filtrar contenidos</span>
           <input
@@ -76,8 +80,8 @@ export function SidebarPanel({ subject, docs, workspace, onCollapse, morph }: Su
           to={notesRoute(subject.id)}
           className={({ isActive }) =>
             cx(
-              'pressable flex items-center gap-2.5 rounded-md px-3 py-2 text-sm',
-              isActive ? 'bg-surface-2/70 text-ink' : 'text-ink-2 hover:bg-surface-2/40 hover:text-ink',
+              'btn w-full justify-start gap-2.5 font-normal',
+              isActive && 'btn-primary [&_svg]:text-on-inverse [&_span]:text-on-inverse',
             )
           }
         >
@@ -94,7 +98,7 @@ export function SidebarPanel({ subject, docs, workspace, onCollapse, morph }: Su
 function SidebarRail({ subject, docs, workspace, onExpand }: SubjectContext & { onExpand: () => void }) {
   const { path } = useCurrentDoc()
   const { done, total, ratio } = progressOf(subject.id, docs, workspace?.progress ?? {})
-  const linkClass = 'pressable inline-flex size-10 items-center justify-center rounded-lg text-ink-2 hover:bg-surface-2/60 hover:text-ink'
+  const linkClass = 'pressable inline-flex size-10 items-center justify-center rounded-md text-ink-2 hover:bg-surface-2 hover:text-ink'
   return (
     <nav aria-label={`Contenidos de ${subject.meta.nombre}`} className="flex h-full w-[var(--width-rail)] flex-col items-center gap-1 py-3">
       <Tip label="Inicio" side="right">
@@ -117,7 +121,7 @@ function SidebarRail({ subject, docs, workspace, onExpand }: SubjectContext & { 
               to={menuRoute(subject.id, { tema: t.id })}
               aria-label={`Tema ${i + 1}: ${t.title}`}
               aria-current={here ? 'location' : undefined}
-              className={cx(linkClass, 'text-sm font-semibold tabular-nums', here && 'bg-surface-2/70 text-ink shadow-[inset_2px_0_0_var(--color-accent)]')}
+              className={cx(linkClass, 'text-sm font-semibold tabular-nums', here && 'bg-inverse text-on-inverse hover:bg-inverse hover:text-on-inverse')}
             >
               {i + 1}
             </GameLink>
@@ -144,7 +148,7 @@ function SidebarRail({ subject, docs, workspace, onExpand }: SubjectContext & { 
 }
 
 /**
- * Sidebar de escritorio: mismo material translúcido que el header, sobre el mismo ambiente.
+ * Sidebar de escritorio: un widget con contorno apoyado sobre el papel, despegado del borde.
  * Ocupa espacio en el flujo y anima su ancho una sola vez al contraer/expandir: el contenido se acomoda
  * con el mismo movimiento, sin saltos.
  */
@@ -153,7 +157,7 @@ export function Sidebar(props: SubjectContext) {
   const toggle = useUi((s) => s.toggleSidebar)
   return (
     <aside
-      className="material-side sticky top-[var(--height-header)] hidden h-[calc(100dvh-var(--height-header))] shrink-0 overflow-hidden transition-[width] duration-300 ease-[var(--ease-out)] md:block"
+      className="material-side sticky top-[var(--height-header)] mb-4 ml-3 hidden h-[calc(100dvh-var(--height-header)-1rem)] shrink-0 overflow-hidden transition-[width] duration-300 ease-[var(--ease-out)] md:block"
       style={{ width: collapsed ? 'var(--width-rail)' : 'var(--width-sidebar)' }}
     >
       {collapsed ? <SidebarRail {...props} onExpand={toggle} /> : <SidebarPanel {...props} onCollapse={toggle} morph />}

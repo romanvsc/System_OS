@@ -3,8 +3,13 @@ import { persist } from 'zustand/middleware'
 
 export type EffectsLevel = 'completo' | 'reducido' | 'apagado'
 export type IntroMode = 'sesion' | 'siempre' | 'nunca'
+export type Theme = 'oscuro' | 'claro'
 
 interface UiState {
+  /** Tinta (oscuro, por defecto) o Papel (claro). */
+  theme: Theme
+  /** Documentos favoritos, con la misma clave que el progreso (progressKey). */
+  favorites: string[]
   sidebarCollapsed: boolean
   effects: EffectsLevel
   /** Diagramas: true = adaptados al modo oscuro; false = colores originales. */
@@ -20,6 +25,8 @@ interface UiState {
   /** Temporizador: tiempo acumulado + inicio del tramo actual (null = pausado). Sobrevive recargas. */
   timerAccumulated: number
   timerStartedAt: number | null
+  setTheme: (t: Theme) => void
+  toggleFavorite: (key: string) => void
   toggleSidebar: () => void
   setEffects: (e: EffectsLevel) => void
   toggleDiagramDark: () => void
@@ -37,6 +44,8 @@ interface UiState {
 export const useUi = create<UiState>()(
   persist(
     (set, get) => ({
+      theme: 'oscuro',
+      favorites: [],
       sidebarCollapsed: typeof window !== 'undefined' && window.innerWidth < 1024,
       effects: 'completo',
       diagramDark: true,
@@ -48,6 +57,8 @@ export const useUi = create<UiState>()(
       settingsOpen: false,
       timerAccumulated: 0,
       timerStartedAt: null,
+      setTheme: (theme) => set({ theme }),
+      toggleFavorite: (key) => set((s) => ({ favorites: s.favorites.includes(key) ? s.favorites.filter((k) => k !== key) : [...s.favorites, key] })),
       toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
       setEffects: (effects) => set({ effects }),
       toggleDiagramDark: () => set((s) => ({ diagramDark: !s.diagramDark })),
@@ -67,6 +78,8 @@ export const useUi = create<UiState>()(
     {
       name: 'system-os:ui',
       partialize: (s) => ({
+        theme: s.theme,
+        favorites: s.favorites,
         sidebarCollapsed: s.sidebarCollapsed,
         effects: s.effects,
         diagramDark: s.diagramDark,

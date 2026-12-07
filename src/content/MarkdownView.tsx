@@ -72,7 +72,12 @@ export const MarkdownView = memo(function MarkdownView({ subject, docPath, title
       return <CodeBlock node={node}>{children}</CodeBlock>
     },
     table({ children }) {
-      return <table>{children}</table>
+      // El marco y el scroll horizontal van en el contenedor: la tabla siempre llena el ancho del marco.
+      return (
+        <div className="table-wrap">
+          <table>{children}</table>
+        </div>
+      )
     },
   }
 

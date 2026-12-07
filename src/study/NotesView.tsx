@@ -1,3 +1,4 @@
+import { InkEmpty } from '../ui/InkIcon.tsx'
 import { useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { ArrowLeft, Plus, Search } from 'lucide-react'
@@ -41,18 +42,18 @@ export function NotesView() {
       <aside className={cx('min-w-0', selected && 'hidden md:block')} aria-label="Lista de apuntes">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <h1 className="font-display text-2xl tracking-tight text-ink">Apuntes</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-ink">Apuntes</h1>
             <p className="mt-0.5 truncate text-sm text-ink-2">{subject ? subjectName(subject) ?? subject : 'Todas las materias'}</p>
           </div>
           <button
             type="button"
             onClick={() => newNote({ subject })}
-            className="pressable inline-flex shrink-0 items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-accent-ink hover:bg-accent-hover"
+            className="btn btn-primary shrink-0"
           >
             <Plus size={15} aria-hidden /> Nuevo
           </button>
         </div>
-        <label className="mt-5 flex h-9 items-center gap-2 rounded-md border border-line bg-surface/40 px-2.5 text-ink-3 focus-within:border-accent/60">
+        <label className="mt-5 flex h-10 items-center gap-2 rounded-md border-2 border-outline bg-surface px-2.5 text-ink-3 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus">
           <Search size={14} aria-hidden />
           <span className="sr-only">Buscar en apuntes</span>
           <input
@@ -64,9 +65,9 @@ export function NotesView() {
           />
         </label>
         {notes.length === 0 ? (
-          <p className="mt-6 text-sm leading-relaxed text-ink-3">
+          <InkEmpty icon={filter ? 'idea' : 'libreta'} className="mt-4">
             {filter ? 'Ningún apunte coincide.' : 'Todavía no hay apuntes. Creá uno con “Nuevo” o con Alt N desde cualquier documento.'}
-          </p>
+          </InkEmpty>
         ) : (
           <ul className="mt-4 space-y-1">
             {notes.map((n) => (
@@ -76,8 +77,8 @@ export function NotesView() {
                   onClick={() => select(n.id)}
                   aria-current={n.id === selectedId ? 'true' : undefined}
                   className={cx(
-                    'pressable w-full rounded-lg border px-3 py-2.5 text-left',
-                    n.id === selectedId ? 'border-note/30 bg-note-soft' : 'border-transparent hover:bg-surface-2/40',
+                    'pressable w-full rounded-md border-2 px-3 py-2.5 text-left',
+                    n.id === selectedId ? 'border-note bg-note-soft' : 'border-transparent hover:bg-surface-2',
                   )}
                 >
                   <span className="flex items-baseline justify-between gap-2">
@@ -102,13 +103,13 @@ export function NotesView() {
             <NoteEditor key={selected.id} note={selected} subjects={subjects.data ?? []} onDeleted={() => select(null)} />
           </>
         ) : (
-          <div className="flex h-full min-h-64 items-center justify-center rounded-[var(--radius-panel)] border border-dashed border-line p-8 text-center text-sm text-ink-3">
+          <div className="flex h-full min-h-64 items-center justify-center rounded-[var(--radius-card)] border-2 border-dashed border-line p-8 text-center text-sm text-ink-3">
             {selectedId ? (
               <span>
                 Este apunte ya no existe. <Link to="?" className="text-ink-2 underline">Volver a la lista</Link>
               </span>
             ) : (
-              'Elegí un apunte de la lista o creá uno nuevo.'
+              <InkEmpty icon="lapiz">Elegí un apunte de la lista o creá uno nuevo.</InkEmpty>
             )}
           </div>
         )}

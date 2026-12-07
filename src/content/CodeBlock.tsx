@@ -24,8 +24,8 @@ export function CodeBlock({ node, children }: { node?: Element; children: ReactN
   }
 
   return (
-    <div className="group relative overflow-hidden rounded-[var(--radius-md)] border border-line bg-surface/80">
-      <div className="flex items-center justify-between border-b border-line px-3.5 py-1.5">
+    <div className="group relative overflow-hidden rounded-[var(--radius-md)] border-2 border-outline bg-surface-3">
+      <div className="flex items-center justify-between border-b-2 border-outline px-3.5 py-1.5">
         <span className="font-mono text-2xs uppercase tracking-wider text-ink-3">{lang ? (LANG_LABEL[lang] ?? lang) : 'código'}</span>
         <button
           type="button"

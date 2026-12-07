@@ -1,15 +1,24 @@
 import { Download, FileDown } from 'lucide-react'
 import { STATIC, downloadBlob, useServerInfo, useWorkspace } from '../lib/api.ts'
-import { useUi, type EffectsLevel, type IntroMode } from '../lib/store.ts'
+import { useUi, type EffectsLevel, type IntroMode, type Theme } from '../lib/store.ts'
 import { Modal } from '../ui/Modal.tsx'
 import { cx } from '../ui/primitives.tsx'
 import { notesToMarkdown } from './exportNotes.ts'
 
-const EFFECTS: { value: EffectsLevel; label: string; hint: string }[] = [
-  { value: 'completo', label: 'Completo', hint: 'Fondo animado en el inicio' },
-  { value: 'reducido', label: 'Reducido', hint: 'Fondos quietos' },
-  { value: 'apagado', label: 'Apagado', hint: 'Sin WebGL, el más liviano' },
+const THEMES: { value: Theme; label: string; hint: string }[] = [
+  { value: 'oscuro', label: 'Tinta', hint: 'Oscuro' },
+  { value: 'claro', label: 'Papel', hint: 'Claro' },
 ]
+
+const EFFECTS: { value: EffectsLevel; label: string; hint: string }[] = [
+  { value: 'completo', label: 'Completo', hint: 'Ilustraciones con movimiento' },
+  { value: 'reducido', label: 'Reducido', hint: 'Ilustraciones quietas' },
+  { value: 'apagado', label: 'Apagado', hint: 'Sin ilustraciones' },
+]
+
+/** Opción de un grupo de radios: la elegida se rellena de tinta. */
+const option = (checked: boolean) =>
+  cx('pressable rounded-md border-2 px-3 py-2.5 text-left', checked ? 'border-outline bg-inverse [&_span]:text-on-inverse' : 'border-line hover:border-outline')
 
 const INTROS: { value: IntroMode; label: string }[] = [
   { value: 'sesion', label: 'Una vez por sesión' },
@@ -20,6 +29,8 @@ const INTROS: { value: IntroMode; label: string }[] = [
 export function SettingsDialog() {
   const open = useUi((s) => s.settingsOpen)
   const setOpen = useUi((s) => s.setSettings)
+  const theme = useUi((s) => s.theme)
+  const setTheme = useUi((s) => s.setTheme)
   const effects = useUi((s) => s.effects)
   const setEffects = useUi((s) => s.setEffects)
   const soundEnabled = useUi((s) => s.soundEnabled)
@@ -32,7 +43,21 @@ export function SettingsDialog() {
 
   return (
     <Modal open={open} onOpenChange={setOpen} title="Configuración">
-      <section aria-labelledby="cfg-efectos">
+      <section aria-labelledby="cfg-tema">
+        <h3 id="cfg-tema" className="mb-3 text-sm font-semibold text-ink">
+          Tema
+        </h3>
+        <div role="radiogroup" aria-labelledby="cfg-tema" className="grid grid-cols-2 gap-2">
+          {THEMES.map((t) => (
+            <button key={t.value} type="button" role="radio" aria-checked={theme === t.value} onClick={() => setTheme(t.value)} className={option(theme === t.value)}>
+              <span className="block text-sm font-medium text-ink">{t.label}</span>
+              <span className="mt-0.5 block text-xs text-ink-2">{t.hint}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="cfg-efectos" className="mt-7">
         <h3 id="cfg-efectos" className="mb-3 text-sm font-semibold text-ink">
           Efectos visuales
         </h3>
@@ -44,10 +69,7 @@ export function SettingsDialog() {
               role="radio"
               aria-checked={effects === e.value}
               onClick={() => setEffects(e.value)}
-              className={cx(
-                'pressable rounded-lg border px-3 py-2.5 text-left',
-                effects === e.value ? 'border-accent/50 bg-accent-soft' : 'border-line hover:border-line-strong',
-              )}
+              className={option(effects === e.value)}
             >
               <span className="block text-sm font-medium text-ink">{e.label}</span>
               <span className="mt-0.5 block text-xs text-ink-2">{e.hint}</span>
@@ -68,12 +90,9 @@ export function SettingsDialog() {
               role="radio"
               aria-checked={introMode === o.value}
               onClick={() => setIntroMode(o.value)}
-              className={cx(
-                'pressable tap rounded-md border px-3 py-1.5 text-sm',
-                introMode === o.value ? 'border-accent/50 bg-accent-soft text-ink' : 'border-line text-ink-2 hover:border-line-strong',
-              )}
+              className={cx(option(introMode === o.value), 'tap py-1.5')}
             >
-              {o.label}
+              <span className="text-sm text-ink">{o.label}</span>
             </button>
           ))}
         </div>
@@ -92,11 +111,11 @@ export function SettingsDialog() {
           aria-checked={soundEnabled}
           aria-labelledby="cfg-sonido"
           onClick={() => setSound(!soundEnabled)}
-          className={cx('pressable tap relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200', soundEnabled ? 'bg-accent' : 'bg-surface-3')}
+          className={cx('pressable tap relative h-7 w-12 shrink-0 rounded-full border-2 border-outline transition-colors duration-200', soundEnabled ? 'bg-inverse' : 'bg-surface-2')}
         >
           <span
             aria-hidden
-            className="absolute left-0.5 top-0.5 size-5 rounded-full bg-ink transition-transform duration-200 ease-[var(--ease-out)]"
+            className={cx('absolute left-0.5 top-0.5 size-5 rounded-full transition-transform duration-200 ease-[var(--ease-out)]', soundEnabled ? 'bg-on-inverse' : 'bg-ink')}
             style={{ transform: soundEnabled ? 'translateX(1.25rem)' : 'none' }}
           />
         </button>
@@ -112,7 +131,7 @@ export function SettingsDialog() {
               type="button"
               disabled={!workspace.data}
               onClick={() => downloadBlob(`system-os-respaldo-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(workspace.data, null, 2), 'application/json')}
-              className="pressable inline-flex items-center gap-2 rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-ink hover:bg-accent-hover disabled:opacity-40"
+              className="btn btn-primary"
             >
               <Download size={15} aria-hidden /> Exportar respaldo (.json)
             </button>
@@ -120,7 +139,7 @@ export function SettingsDialog() {
             <a
               href="/api/workspace?download"
               download
-              className="pressable inline-flex items-center gap-2 rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-ink hover:bg-accent-hover"
+              className="btn btn-primary"
             >
               <Download size={15} aria-hidden /> Exportar respaldo (.json)
             </a>
@@ -129,7 +148,7 @@ export function SettingsDialog() {
             type="button"
             disabled={notes.length === 0}
             onClick={() => downloadBlob(`apuntes-${new Date().toISOString().slice(0, 10)}.md`, notesToMarkdown(notes), 'text/markdown')}
-            className="pressable inline-flex items-center gap-2 rounded-md border border-line-strong px-3 py-2 text-sm text-ink hover:bg-surface-2 disabled:opacity-40"
+            className="btn"
           >
             <FileDown size={15} aria-hidden /> Exportar apuntes (.md)
           </button>

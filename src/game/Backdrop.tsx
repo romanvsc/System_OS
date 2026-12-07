@@ -3,16 +3,14 @@ import { useUi } from '../lib/store.ts'
 import { cx } from '../ui/primitives.tsx'
 
 /**
- * Ilustración de fondo a sangre, por encima del ambiente global. Cambia de imagen con un fundido y
- * entra con un acercamiento lento. Sin imagen no dibuja nada y queda visible el ambiente de siempre.
- * `eco`: la misma ilustración detrás del lector, quieta, oscura y desenfocada, enmascarada arriba y en el
- * borde de la sidebar; la columna de texto queda sobre fondo liso.
+ * Ilustración de la pantalla de título, dentro de su propio widget y en blanco y negro.
+ * Cambia de imagen con un fundido y entra con un acercamiento lento. Sin imagen (o con los efectos apagados)
+ * no dibuja nada: quien la usa no muestra el widget.
  */
-export function Backdrop({ src, alt = '', variant = 'escena' }: { src?: string; alt?: string; variant?: 'escena' | 'eco' }) {
+export function Backdrop({ src, alt = '' }: { src?: string; alt?: string }) {
   const effects = useUi((s) => s.effects)
   const still = effects !== 'completo'
-  const eco = variant === 'eco'
-  if (eco && effects === 'apagado') src = undefined
+  if (effects === 'apagado') src = undefined
   // Se conservan la imagen actual y la anterior para el fundido entre ambas.
   const [layers, setLayers] = useState<{ src: string; key: number }[]>([])
 
@@ -29,12 +27,13 @@ export function Backdrop({ src, alt = '', variant = 'escena' }: { src?: string; 
     }
   }, [src])
 
+  if (layers.length === 0) return null
   return (
     <div
       aria-hidden
-      className="scene-backdrop pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-      // La capa entera (imagen y degradado de legibilidad) viaja junta: sin destello de la imagen sin oscurecer.
-      style={{ viewTransitionName: layers.length > 0 ? 'subject-backdrop' : undefined }}
+      className="scene-backdrop widget relative min-h-56 flex-1 overflow-hidden"
+      // El widget viaja entero entre el Inicio y el menú de la materia.
+      style={{ viewTransitionName: 'subject-backdrop' }}
     >
       {layers.map((l, i) => (
         <img
@@ -42,11 +41,10 @@ export function Backdrop({ src, alt = '', variant = 'escena' }: { src?: string; 
           src={l.src}
           alt={alt}
           decoding="async"
-          className={cx('absolute inset-0 size-full object-cover', eco ? 'backdrop-eco' : i === layers.length - 1 && 'backdrop-in')}
-          style={still && !eco ? { animationName: 'fade-in' } : undefined}
+          className={cx('illustration absolute inset-0 size-full object-cover', i === layers.length - 1 && 'backdrop-in')}
+          style={still ? { animationName: 'fade-in' } : undefined}
         />
       ))}
-      {layers.length > 0 && !eco && <div className="backdrop-legibility absolute inset-0" />}
     </div>
   )
 }

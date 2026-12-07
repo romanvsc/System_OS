@@ -51,7 +51,7 @@ function DiagramViewer({ src, alt, filter, open, onOpenChange }: { src: string; 
   return (
     <Dialog.Root open={open} onOpenChange={(o) => (onOpenChange(o), o || reset())}>
       <Dialog.Portal>
-        <Dialog.Overlay className="anim-overlay fixed inset-0" style={{ zIndex: 'var(--z-overlay)', background: filter ? DARK_PAPER : 'rgb(var(--material-veil) / 0.96)' }} />
+        <Dialog.Overlay className="anim-overlay fixed inset-0" style={{ zIndex: 'var(--z-overlay)', background: filter ? DARK_PAPER : 'var(--color-bg)' }} />
         <Dialog.Content
           aria-describedby={undefined}
           className="anim-overlay fixed inset-0 flex flex-col"
@@ -105,7 +105,9 @@ function DiagramViewer({ src, alt, filter, open, onOpenChange }: { src: string; 
 
 /** Diagrama de flujo de un documento: vista integrada, versión oscura u original, ampliación con zoom y apertura del archivo. */
 export function DiagramFigure({ subject, assets, title }: { subject: string; assets: string[]; title: string }) {
-  const dark = useUi((s) => s.diagramDark)
+  // En el tema claro los diagramas se ven siempre con sus colores originales.
+  const darkTheme = useUi((s) => s.theme === 'oscuro')
+  const dark = useUi((s) => s.diagramDark) && darkTheme
   const toggleDark = useUi((s) => s.toggleDiagramDark)
   const [open, setOpen] = useState(false)
   const main = pick(assets)
@@ -116,14 +118,14 @@ export function DiagramFigure({ subject, assets, title }: { subject: string; ass
 
   return (
     <figure className="wide not-prose my-10">
-      <div className={cx('group relative overflow-hidden rounded-[var(--radius-card)] border border-line transition-colors duration-300', dark ? 'bg-paper-dark' : 'bg-white')}>
+      <div className={cx('group relative overflow-hidden rounded-[var(--radius-md)] border-2 border-outline transition-colors duration-300', dark ? 'bg-paper-dark' : 'bg-white')}>
         <button type="button" onClick={() => setOpen(true)} className="block w-full cursor-zoom-in p-3 sm:p-5" aria-label={`Ampliar ${alt.toLowerCase()}`}>
           <img src={src} alt={alt} loading="lazy" decoding="async" className="mx-auto max-h-[75vh] w-auto max-w-full" style={{ filter }} />
         </button>
-        <div className="absolute right-2 top-2 flex gap-1 rounded-lg border border-line bg-surface/85 p-1 opacity-100 transition-opacity duration-200 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
-          <IconButton label={dark ? 'Ver colores originales' : 'Adaptar al modo oscuro'} onClick={toggleDark} className="size-8" active={!dark}>
+        <div className="absolute right-2 top-2 flex gap-1 rounded-md border-2 border-outline bg-surface p-1 opacity-100 transition-opacity duration-200 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
+          {darkTheme && <IconButton label={dark ? 'Ver colores originales' : 'Adaptar al modo oscuro'} onClick={toggleDark} className="size-8" active={!dark}>
             <SunMoon size={15} aria-hidden />
-          </IconButton>
+          </IconButton>}
           <IconButton label="Ampliar" onClick={() => setOpen(true)} className="size-8">
             <Maximize2 size={15} aria-hidden />
           </IconButton>

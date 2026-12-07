@@ -2,6 +2,20 @@
 @import './tokens.css';
 @import './prose.css';
 
+/* Siete segmentos (DSEG7 Classic, OFL 1.1: assets/fonts/DSEG-LICENSE.txt). Solo cifras, ":" "." y "-". */
+@font-face {
+  font-family: 'DSEG7 Classic';
+  src: url('../assets/fonts/DSEG7Classic-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DSEG7 Classic';
+  src: url('../assets/fonts/DSEG7Classic-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
 @layer base {
   html {
     /* Ancho constante con o sin barra de scroll: si cambia, Chrome cancela la view transition (corte en seco). */
@@ -19,11 +33,12 @@
     overflow-x: hidden;
   }
   ::selection {
-    background: rgb(249 115 22 / 0.35);
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
     border-radius: var(--radius-sm);
   }
   button {
@@ -53,61 +68,140 @@
 }
 
 @layer components {
-  /* Material compartido: superficies translúcidas sobre el mismo ambiente. El blur solo en pantallas grandes. */
   /*
-   * Material continuo: header y sidebar no tienen bordes. Su tinte y desenfoque se disuelven con máscaras de degradado,
-   * así el contenido pasa por debajo sin una línea de corte y todo se lee como una sola superficie.
+   * Tinta y papel: cada pieza que agrupa o se toca es un widget con contorno y "labio" de sombra.
+   * Header y fondo son el papel liso; la sidebar, la lectura y lo que flota son widgets.
    */
-  .material-top::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 -1.75rem 0;
-    z-index: -1;
-    pointer-events: none;
-    background: linear-gradient(180deg, rgb(var(--material-veil) / 0.86) 0%, rgb(var(--material-veil) / 0.6) 55%, rgb(var(--material-veil) / 0) 100%);
-    -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+  .material-top {
+    background: var(--color-bg);
   }
-  @media (min-width: 1024px) {
-    .material-top::before {
-      backdrop-filter: blur(var(--blur-glass));
-    }
-  }
+  .widget,
   .material-side {
-    background: linear-gradient(90deg, rgb(var(--material-tint) / 0.5) 0%, rgb(var(--material-tint) / 0.28) 72%, rgb(var(--material-tint) / 0) 100%);
+    background: var(--color-surface);
+    border: var(--border-widget) solid var(--color-outline);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-pop);
+  }
+  .widget-inverse {
+    background: var(--color-inverse);
+    color: var(--color-on-inverse);
   }
   .glass-float {
-    background: rgb(var(--material-tint) / 0.94);
+    background: var(--color-surface);
+    border: var(--border-widget) solid var(--color-outline);
     box-shadow: var(--shadow-float);
-    border: 1px solid var(--color-line);
   }
-  @supports (backdrop-filter: blur(1px)) {
-    /*
-   * Material continuo: header y sidebar no tienen bordes. Su tinte y desenfoque se disuelven con máscaras de degradado,
-   * así el contenido pasa por debajo sin una línea de corte y todo se lee como una sola superficie.
-   */
-  .material-top::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 -1.75rem 0;
-    z-index: -1;
+  /* Botón con contorno que se hunde al presionarlo (único movimiento del botón). */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-ink);
+    background: var(--color-surface);
+    border: var(--border-ui) solid var(--color-outline);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-pop);
+    transition:
+      transform var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      background-color var(--duration-base) var(--ease-out);
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--color-surface-2);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: var(--shadow-press);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+  }
+  .btn-primary,
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-inverse);
+    color: var(--color-on-inverse);
+  }
+  /* Chip y keycap: relleno de tinta. Único lugar con mayúsculas. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.375rem;
+    height: 1.375rem;
+    padding: 0 0.4rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-2xs);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    background: var(--color-inverse);
+    color: var(--color-on-inverse);
+    border-radius: var(--radius-sm);
+  }
+  /* Barra píldora con contorno (vacío = track, lleno = tinta; al 100 %, done). */
+  .bar {
+    height: 0.875rem;
+    overflow: hidden;
+    background: var(--color-track);
+    border: var(--border-ui) solid var(--color-outline);
+    border-radius: 9999px;
+  }
+  .bar > span {
+    display: block;
+    height: 100%;
+    background: var(--color-inverse);
+    border-radius: 9999px;
+    transform-origin: left;
+    transition: transform 600ms var(--ease-out);
+  }
+  .bar[data-done] > span {
+    background: var(--color-done);
+  }
+  .digits {
+    font-family: var(--font-digits);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+  /* Ilustraciones dentro de un widget, en blanco y negro como el resto. */
+  .illustration {
+    filter: grayscale(1) contrast(1.05);
+  }
+  /* Dibujos de línea (tinta negra sobre transparente): en el tema oscuro se invierten a tiza. */
+  /* PNG de tinta negra sobre transparente; en oscuro la tinta se vuelve clara. */
+  /* brightness(0) lleva cualquier color de tinta a negro: la paleta sigue siendo monocroma. */
+  .line-art {
     pointer-events: none;
-    background: linear-gradient(180deg, rgb(var(--material-veil) / 0.86) 0%, rgb(var(--material-veil) / 0.6) 55%, rgb(var(--material-veil) / 0) 100%);
-    -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+    user-select: none;
+    filter: brightness(0);
   }
-  @media (min-width: 1024px) {
-    .material-top::before {
-      backdrop-filter: blur(var(--blur-glass));
+  html:not([data-theme='light']) .line-art {
+    filter: brightness(0) invert(0.88);
+  }
+  .doc-panel {
+    container: doc-panel / inline-size;
+  }
+  .doc-illustration {
+    display: none;
+  }
+  @container doc-panel (min-width: 54rem) {
+    .doc-illustration {
+      display: block;
+      /* Pegado al borde derecho: margen libre + relleno de la card (2rem), dejando 0.75rem junto a la columna. */
+      width: min(12rem, calc((100cqi - var(--container-read)) / 2 + 1.25rem));
     }
   }
-  .material-side {
-    background: linear-gradient(90deg, rgb(var(--material-tint) / 0.5) 0%, rgb(var(--material-tint) / 0.28) 72%, rgb(var(--material-tint) / 0) 100%);
+  /* Botón de ícono enmarcado, como los del header de la referencia. */
+  .icon-frame {
+    background: var(--color-surface);
+    border: var(--border-ui) solid var(--color-outline);
+    box-shadow: var(--shadow-pop);
   }
-  .glass-float {
-      background: rgb(var(--material-tint) / 0.82);
-      backdrop-filter: blur(18px) saturate(1.15);
-    }
+  .icon-frame:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: var(--shadow-press);
   }
   /* Presionado sutil para cualquier elemento interactivo. */
   .pressable {
@@ -145,15 +239,15 @@
 
 /* ---------- Pantallas de título ---------- */
 .menu-band {
-  background: var(--menu-band);
-  border-radius: var(--radius-sm);
+  background: var(--color-inverse);
+  border-radius: var(--radius-md);
   transition:
     transform var(--menu-band-duration) var(--ease-out),
     height var(--menu-band-duration) var(--ease-out);
 }
 .menu-band--confirm {
   /* Solo cambia el fondo: el transform de la banda ya lo usa su posición. */
-  background: var(--menu-band-confirm);
+  background: var(--color-accent);
 }
 /* Ítems del menú: entran escalonados al montar o al cambiar de nivel. */
 .menu-item-in {
@@ -177,16 +271,6 @@
   to {
     stroke-dashoffset: 0;
   }
-}
-/* Eco quieto: sin bucles ni acercamiento; el desenfoque se pinta una vez. */
-.backdrop-eco {
-  opacity: var(--eco-opacity);
-  filter: blur(18px) saturate(0.85);
-  /* "La cámara entra": acerca la ilustración y sube su zona iluminada a la franja visible del eco. */
-  transform: scale(1.3) translateY(-14%);
-  -webkit-mask-image: var(--eco-mask);
-  mask-image: var(--eco-mask);
-  animation: fade-in var(--duration-scene) var(--ease-out) both;
 }
 /* Entradas al dejar la pantalla de título: sidebar y controles del header. */
 .side-in {
@@ -246,8 +330,8 @@
 /*
  * Cambio de escena en dos tiempos:
  * 1. Salida (data-scene="saliendo", 280 ms): menú, ayudas y contenido se apagan y suben; el fondo se oscurece.
- * 2. View transition (--duration-scene): la ilustración se transforma en eco (o al revés) y el nombre de la
- *    materia viaja; la pantalla nueva entra con un fundido que arranca apenas después.
+ * 2. View transition (--duration-scene): el widget de la ilustración y el nombre de la materia
+ *    viajan; la pantalla nueva entra con un fundido que arranca apenas después.
  */
 .scene-exit {
   transition:
@@ -262,7 +346,7 @@ html[data-scene='saliendo'] .scene-exit {
   transition: filter 300ms var(--ease-out);
 }
 html[data-scene='saliendo'] .scene-backdrop {
-  filter: brightness(0.72);
+  filter: brightness(0.85);
 }
 ::view-transition-group(*) {
   animation-duration: var(--duration-scene);
@@ -298,6 +382,26 @@ html[data-scene='saliendo'] .scene-backdrop {
     transform: translateY(10px);
   }
 }
+/* Cambio de tema: la página nueva se revela en diagonal desde arriba a la izquierda, como tinta que avanza. */
+html.theme-wipe * {
+  view-transition-name: none !important;
+}
+html.theme-wipe::view-transition-old(root),
+html.theme-wipe::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.theme-wipe::view-transition-new(root) {
+  animation: theme-wipe 760ms var(--ease-in-out) both;
+}
+@keyframes theme-wipe {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 0);
+  }
+  to {
+    clip-path: polygon(0 0, 200% 0, 0 200%);
+  }
+}
 /* El texto escala sin deformarse aunque cambie la proporción de la caja. */
 ::view-transition-old(subject-title),
 ::view-transition-new(subject-title) {
@@ -306,9 +410,6 @@ html[data-scene='saliendo'] .scene-backdrop {
   object-fit: none;
 }
 
-.backdrop-legibility {
-  background: var(--backdrop-shade);
-}
 .backdrop-in {
   animation:
     fade-in 900ms var(--ease-out) both,
@@ -343,11 +444,6 @@ html[data-intro] .mark-draw {
 }
 .intro-image {
   animation: intro-image 2600ms var(--ease-out) both;
-}
-.intro-fallback {
-  background:
-    radial-gradient(60% 55% at 78% 30%, var(--ambient-glow), transparent 70%),
-    radial-gradient(50% 50% at 10% 90%, var(--ambient-shade), transparent 70%), var(--color-bg);
 }
 .intro-line {
   animation: intro-line 700ms var(--ease-out) 600ms both;
@@ -446,7 +542,97 @@ html[data-intro] .mark-draw {
  * Movimiento reducido: se conserva el feedback (fundidos breves de opacidad y color) y se quitan
  * desplazamientos, escalas y bucles. Los fondos WebGL quedan quietos desde useEffectsMode.
  */
+/* El check del sello se dibuja al marcar (solo con .ink-draw, no en cada render). */
+.ink-check {
+  stroke-dasharray: 1;
+}
+.ink-draw .ink-check {
+  animation: ink-draw 420ms var(--ease-out) both 80ms;
+}
+@keyframes ink-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* Cards: entran escalonadas, subiendo; las chicas se levantan al pasar el mouse (el labio crece). */
+.widget,
+.material-side {
+  animation: card-in 520ms var(--ease-out) backwards;
+}
+:nth-child(2 of .widget) { animation-delay: 60ms; }
+:nth-child(3 of .widget) { animation-delay: 120ms; }
+:nth-child(4 of .widget) { animation-delay: 180ms; }
+:nth-child(5 of .widget) { animation-delay: 240ms; }
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+}
+.widget-lift {
+  transition:
+    transform 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+}
+.widget-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 0 var(--color-lip), 0 16px 26px rgb(0 0 0 / 0.22);
+}
+/* Cronómetro: los dos puntos laten mientras corre y cada segundo nuevo cae en su lugar. */
+.digits-blink {
+  animation: digits-blink 1s steps(1) infinite;
+}
+@keyframes digits-blink {
+  50% { opacity: 0.15; }
+}
+.digits-tick {
+  display: inline-block;
+  animation: digits-tick 260ms var(--ease-out);
+}
+@keyframes digits-tick {
+  from { transform: translateY(-0.18em); opacity: 0.4; }
+}
+/* Íconos que cambian (play/pausa, sol/luna) entran girando. */
+.icon-swap {
+  animation: icon-swap 360ms var(--ease-out);
+}
+@keyframes icon-swap {
+  from { transform: rotate(-90deg) scale(0.6); opacity: 0; }
+}
+
+/* Los stickers se mecen apenas al pasar el mouse por su card; el emoji de las pantallas vacías flota. */
+.group:hover > .ink-sticker,
+.ink-sticker:hover {
+  animation: ink-wiggle 600ms var(--ease-out);
+}
+@keyframes ink-wiggle {
+  30% { transform: rotate(-12deg) scale(1.08); }
+  60% { transform: rotate(14deg); }
+}
+.ink-float {
+  animation: ink-float 3.2s var(--ease-in-out) infinite alternate;
+}
+@keyframes ink-float {
+  to { transform: translateY(-4px) rotate(-4deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .group:hover > .ink-sticker,
+  .ink-float,
+  .widget,
+  .material-side,
+  .digits-blink,
+  .digits-tick,
+  .icon-swap {
+    animation: none;
+  }
+  .widget-lift:hover {
+    transform: none;
+  }
+  .ink-draw .ink-check {
+    animation: none;
+  }
   html {
     scroll-behavior: auto;
   }
@@ -459,7 +645,8 @@ html[data-intro] .mark-draw {
   .anim-drawer[data-state='closed'] {
     animation: fade-out 120ms ease-in;
   }
-  .pressable:active:not(:disabled) {
+  .pressable:active:not(:disabled),
+  .btn:active:not(:disabled) {
     transform: none;
   }
   .skeleton {
@@ -476,8 +663,7 @@ html[data-intro] .mark-draw {
   }
   .menu-item-in,
   .side-in,
-  .enter-rise,
-  .backdrop-eco {
+  .enter-rise {
     animation: fade-in 160ms ease-out both;
   }
   .mark-draw,
@@ -493,11 +679,5 @@ html[data-intro] .mark-draw {
     animation: none;
     width: 100%;
     opacity: 0.6;
-  }
-}
-@keyframes nav-mark {
-  from {
-    opacity: 0;
-    transform: scaleY(0.4);
   }
 }

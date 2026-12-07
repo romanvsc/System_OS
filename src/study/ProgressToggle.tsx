@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Circle } from 'lucide-react'
+import { InkIcon } from '../ui/InkIcon.tsx'
 import { progressKey } from '../../shared/docs.ts'
 import { useSetProgress, useWorkspace } from '../lib/api.ts'
 import { cx } from '../ui/primitives.tsx'
@@ -25,13 +25,17 @@ export function ProgressToggle({ subject, path, compact }: { subject: string; pa
         mutation.mutate({ key, done: !shown })
       }}
       className={cx(
-        'pressable inline-flex items-center gap-2 rounded-full border font-medium',
+        'pressable inline-flex items-center gap-2 rounded-full border-2 font-medium',
         compact ? 'px-2.5 py-1 text-xs' : 'px-3.5 py-1.5 text-sm',
         shown && popped > 0 && 'check-pop',
-        shown ? 'border-done/40 bg-done-soft text-done' : 'border-line-strong text-ink-2 hover:border-ink-3 hover:text-ink',
+        shown ? 'border-done bg-done-soft text-done' : 'border-outline bg-surface text-ink hover:bg-surface-2',
       )}
     >
-      {shown ? <Check key={popped} size={compact ? 13 : 15} aria-hidden /> : <Circle size={compact ? 13 : 15} aria-hidden />}
+      {shown ? (
+        <InkIcon key={popped} name="sello" size={compact ? 15 : 17} className={cx(popped > 0 && 'ink-draw')} />
+      ) : (
+        <InkIcon name="hoja" size={compact ? 15 : 17} />
+      )}
       {shown ? 'Completado' : 'Marcar como completado'}
       {mutation.isError && <span className="sr-only">No se pudo guardar.</span>}
     </button>

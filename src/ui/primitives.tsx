@@ -37,7 +37,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       aria-label={label}
       className={cx(
         'pressable tap inline-flex size-9 items-center justify-center rounded-md text-ink-2 hover:bg-surface-2/70 hover:text-ink',
-        active && 'bg-surface-2/70 text-ink',
+        active && 'bg-inverse text-on-inverse hover:bg-inverse hover:text-on-inverse',
         className,
       )}
       {...rest}
@@ -50,7 +50,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
 
 export function Kbd({ children }: { children: ReactNode }) {
   return (
-    <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded border border-line-strong bg-surface-2/60 px-1.5 font-mono text-2xs text-ink-2">
+    <kbd className="chip">
       {children}
     </kbd>
   )
@@ -63,13 +63,13 @@ export function ProgressRing({ ratio, size = 40, stroke = 3, label }: { ratio: n
   const done = ratio >= 1
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={label ?? `${Math.round(ratio * 100)} % completado`} className="-rotate-90">
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--color-line-strong)" strokeWidth={stroke} />
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--color-outline)" strokeOpacity={0.35} strokeWidth={stroke} />
       <circle
         cx={size / 2}
         cy={size / 2}
         r={r}
         fill="none"
-        stroke={done ? 'var(--color-done)' : 'var(--color-accent)'}
+        stroke={done ? 'var(--color-done)' : 'var(--color-ink)'}
         strokeWidth={stroke}
         strokeLinecap="round"
         strokeDasharray={c}
@@ -80,15 +80,11 @@ export function ProgressRing({ ratio, size = 40, stroke = 3, label }: { ratio: n
   )
 }
 
-/** Barra de progreso fina; la animación usa transform (scaleX), no width. */
+/** Barra píldora con contorno; la animación usa transform (scaleX), no width. */
 export function ProgressBar({ ratio }: { ratio: number }) {
-  const done = ratio >= 1
   return (
-    <div className="h-1 w-full overflow-hidden rounded-full bg-line" aria-hidden>
-      <div
-        className={cx('h-full origin-left rounded-full', done ? 'bg-done' : 'bg-accent')}
-        style={{ transform: `scaleX(${Math.min(1, Math.max(0, ratio))})`, transition: 'transform 600ms var(--ease-out)' }}
-      />
+    <div className="bar w-full" data-done={ratio >= 1 || undefined} aria-hidden>
+      <span style={{ transform: `scaleX(${Math.min(1, Math.max(0, ratio))})` }} />
     </div>
   )
 }
@@ -120,7 +116,7 @@ export function ErrorState({ title, message, onRetry }: { title: string; message
         <button
           type="button"
           onClick={onRetry}
-          className="pressable mt-6 inline-flex items-center gap-2 rounded-md border border-line-strong px-3 py-1.5 text-sm text-ink hover:bg-surface-2"
+          className="btn mt-6"
         >
           <RotateCcw size={14} aria-hidden /> Reintentar
         </button>

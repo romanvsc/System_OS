@@ -1,16 +1,38 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
-import { CircleCheck } from 'lucide-react'
 import { navLabel, progressKey, progressOf } from '../../../shared/docs.ts'
 import type { DocNode, Practico } from '../../../shared/types.ts'
 import { useSubjectContext } from '../../layouts/SubjectLayout.tsx'
 import { fileUrl } from '../../lib/api.ts'
 import { docRoute, firstDoc, locateDoc, notesRoute, practicoDocs, topicDocs, type MenuLevel } from '../../lib/subject.ts'
-import { HeaderWaves } from '../../effects/HeaderWaves.tsx'
+import { ProgressBar, cx } from '../../ui/primitives.tsx'
 import { Backdrop } from '../../game/Backdrop.tsx'
+import { InkIcon, InkSticker, subjectIcon, type InkIconName } from '../../ui/InkIcon.tsx'
+import { LineArt, unitArt } from '../../ui/LineArt.tsx'
 import { HINT_KEYS, MenuHints } from '../../game/MenuHints.tsx'
 import { TitleMenu, type MenuItem } from '../../game/TitleMenu.tsx'
 import { MenuStage } from '../../game/MenuStage.tsx'
+
+/** Número que cuenta desde 0 al aparecer (directo si se pidió menos movimiento). */
+function CountUp({ value }: { value: number }) {
+  const [n, setN] = useState(0)
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setN(value)
+      return
+    }
+    const t0 = performance.now()
+    let raf = 0
+    const step = (t: number) => {
+      const p = Math.min(1, (t - t0) / 800)
+      setN(Math.round(value * (1 - (1 - p) ** 3)))
+      if (p < 1) raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
+  }, [value])
+  return <>{n}</>
+}
 
 const clean = (l: MenuLevel) => Object.fromEntries(Object.entries(l).filter(([, v]) => v)) as Record<string, string>
 const same = (a: MenuLevel, b: MenuLevel) => JSON.stringify(clean(a)) === JSON.stringify(clean(b))
@@ -55,7 +77,7 @@ export function SubjectOverview() {
     else setParams(clean(target), { replace: true })
   }
 
-  const check = <CircleCheck size={17} className="shrink-0 text-done" aria-label="Completado" />
+  const check = <InkIcon name="sello" size={19} label="Completado" className="shrink-0 text-done" />
   const doneMark = (d: DocNode) => (progress[progressKey(subject.id, d.path)] ? check : undefined)
   const tally = (list: DocNode[]) => {
     const s = progressOf(subject.id, list, progress)
@@ -125,34 +147,64 @@ export function SubjectOverview() {
   const title = crumbs.at(-1)?.label ?? subject.meta.nombre
   const long = items.length > 7
   const activeId = actives[levelKey] ?? (items.some((i) => i.id === suggested) ? suggested : undefined)
+  // Dibujo de la unidad en foco: la abierta, o la marcada en la lista de temas (cambia al recorrerla).
+  const unitIndex = topic ? topicIndex : level.ver === 'temas' ? subject.topics.findIndex((t) => t.id === (activeId ?? subject.topics[0]?.id)) : -1
+  const art = unitArt(subject.id, unitIndex)
 
   return (
-    <div className="relative flex min-h-[calc(100dvh-var(--height-header))] w-full flex-col px-[clamp(1.25rem,6vw,6.5rem)] pb-6">
-      {subject.meta.fondo ? (
-        <Backdrop src={fileUrl(subject.id, subject.meta.fondo)} />
-      ) : (
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[55vh]">
-          <HeaderWaves accent={subject.meta.acento} />
-        </div>
-      )}
-
-      <div className="relative grid flex-1 gap-10 pt-[6vh] md:grid-cols-[1fr_minmax(20rem,30rem)] md:items-end md:pb-10">
-        <div className="self-end">
-          <h1 className="w-fit font-display text-[clamp(2.75rem,7vw,7.5rem)] leading-[0.92] tracking-tight text-ink text-balance" style={{ viewTransitionName: 'subject-title' }}>{subject.meta.nombre}</h1>
-          {(subject.meta.lema || subject.meta.descripcion) && (
-            <p className="scene-exit mt-4 max-w-md text-base leading-relaxed text-ink-2">{subject.meta.lema ?? subject.meta.descripcion}</p>
+    <div className="relative flex min-h-[calc(100dvh-var(--height-header))] w-full flex-col px-3 pb-6 sm:px-6 lg:px-10">
+      {/* Sin ilustración, los widgets se ajustan a su contenido en lugar de estirarse hasta el pie. */}
+      <div className={cx('relative grid flex-1 gap-5 pt-2 md:grid-cols-[minmax(0,1fr)_minmax(20rem,30rem)]', !subject.meta.fondo && 'md:items-start')}>
+        <div className="flex min-w-0 flex-col gap-5">
+          <section className="widget group relative p-6 sm:p-8">
+            <InkSticker name={subjectIcon(subject.meta.nombre)} corner="tr" className="size-16 [&_svg]:size-8" />
+            <h1 className="w-fit text-[clamp(2.5rem,6vw,5.5rem)] font-bold leading-[0.95] tracking-tight text-ink text-balance" style={{ viewTransitionName: 'subject-title' }}>{subject.meta.nombre}</h1>
+            {(subject.meta.lema || subject.meta.descripcion) && (
+              <p className="scene-exit mt-4 max-w-md text-base leading-relaxed text-ink-2">{subject.meta.lema ?? subject.meta.descripcion}</p>
+            )}
+            <div className="scene-exit mt-6 max-w-sm">
+              <ProgressBar ratio={total ? done / total : 0} />
+              <p className="mt-2 text-sm tabular-nums text-ink-2">
+                {done} de {total} completados
+              </p>
+            </div>
+            {subject.warnings.length > 0 && (
+              <p role="status" className="mt-3 text-sm text-danger">
+                materia.json: {subject.warnings.join(' ')}
+              </p>
+            )}
+          </section>
+          <dl className="scene-exit grid grid-cols-3 gap-5">
+            {(
+              [
+                ['Temas', subject.topics.length, 'libreta'],
+                ['Documentos', total, 'hoja'],
+                ['Apuntes', workspace?.notes.filter((n) => n.subject === subject.id).length ?? 0, 'lapiz'],
+              ] as const satisfies readonly (readonly [string, number, InkIconName])[]
+            ).map(([label, value, icon]) => (
+              <div key={label} className="widget widget-lift group relative flex flex-col-reverse gap-1 p-4 sm:p-5">
+                <InkIcon name={icon} size={34} className="absolute right-4 top-4 -rotate-6 text-ink" />
+                <dt className="text-sm text-ink-2">{label}</dt>
+                <dd className="digits text-[clamp(1.5rem,3vw,2.25rem)] text-ink">
+                  <CountUp value={value} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+          {art ? (
+            <section aria-hidden className="scene-exit widget widget-lift group relative grid place-items-center p-6">
+              <InkSticker name="idea" corner="br" />
+              <LineArt key={art} src={art} className="fade-enter max-h-[min(30vh,16rem)] w-full object-contain" />
+              <p className="mt-3 text-sm text-ink-2">
+                Unidad {unitIndex + 1} · {subject.topics[unitIndex].title}
+              </p>
+            </section>
+          ) : (
+            subject.meta.fondo && <Backdrop src={fileUrl(subject.id, subject.meta.fondo)} />
           )}
-          <p className="scene-exit mt-6 text-sm tabular-nums text-ink-3">
-            {done} de {total} completados
-          </p>
-          {subject.warnings.length > 0 && (
-            <p role="status" className="mt-3 text-sm text-danger">
-              materia.json: {subject.warnings.join(' ')}
-            </p>
-          )}
         </div>
 
-        <div className="scene-exit self-end">
+        <section aria-label="Menú de la materia" className="scene-exit widget flex min-w-0 flex-col justify-end p-5 sm:p-6">
           <MenuStage stageKey={levelKey}>
             {!isRoot && (
               <nav aria-label="Nivel del menú" className="mb-3 pr-3">
@@ -186,7 +238,7 @@ export function SubjectOverview() {
               />
             </div>
           </MenuStage>
-        </div>
+        </section>
       </div>
 
       <MenuHints

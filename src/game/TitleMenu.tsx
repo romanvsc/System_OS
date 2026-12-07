@@ -28,7 +28,7 @@ function SelectionMark() {
         pathLength={1}
         d="M9 21.5c2.2 1.6 4.4 2.3 6.8 2.3 3.4 0 5.6-1.7 5.6-4.3 0-5.6-11.6-3.4-11.6-9 0-2.5 2.2-4.3 5.5-4.3 2.1 0 4 .6 5.8 1.8"
         fill="none"
-        stroke="var(--color-accent)"
+        stroke="var(--color-on-inverse)"
         strokeWidth="3.6"
         strokeLinecap="round"
       />
@@ -141,9 +141,10 @@ export function TitleMenu({ label, items, activeId, onActiveChange, onBack, size
 
   const itemClass = (isActive: boolean) =>
     cx(
-      'relative flex w-full items-center justify-end gap-3 rounded-sm py-1.5 pl-10 pr-3 text-right outline-none transition-[color,translate,scale] duration-200 ease-[var(--ease-out)] active:scale-[0.98] pointer-coarse:min-h-11',
+      'relative flex w-full items-center justify-end gap-3 rounded-md py-2 pl-10 pr-4 text-right outline-none transition-[color,translate,scale] duration-200 ease-[var(--ease-out)] active:scale-[0.98] pointer-coarse:min-h-11',
       size === 'lg' ? 'text-[clamp(1.25rem,2.1vw,1.625rem)] leading-tight' : 'text-lg leading-snug',
-      isActive ? '-translate-x-1 text-ink' : 'text-ink-2 hover:text-ink',
+      // Lo activo se invierte: banda de tinta y texto claro (íconos y conteos incluidos).
+      isActive ? 'font-semibold text-on-inverse [&_*]:!text-on-inverse' : 'text-ink-2 hover:text-ink',
     )
 
   return (

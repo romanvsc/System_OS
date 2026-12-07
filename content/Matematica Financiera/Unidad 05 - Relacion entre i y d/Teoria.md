@@ -2,6 +2,16 @@
 
 Para comparar costos financieros conviene pensar en tasa de interés $$i$$. La relación matemática entre $$i$$ y $$d$$ permite traducir una en la otra.
 
+### ¿Qué significa cada letra?
+
+| Letra | Nombre | Qué es |
+|---|---|---|
+| $$i$$ | Tasa de interés (vencida) | Se cobra al final y se calcula sobre el valor presente. |
+| $$d$$ | Tasa de descuento (adelantada) | Se cobra al principio y se calcula sobre el valor futuro. |
+| $$n$$ | Plazo | Cantidad de períodos, en la misma unidad que las tasas. |
+
+Las tasas van en **tanto por uno**: 20 % → $$0{,}20$$.
+
 ## La idea
 
 Un acreedor presta $ 10.000 a un año y cobra el 20 % por adelantado: entrega $ 8.000. Desde el punto de vista del deudor, recibe 8.000 y devuelve 10.000: paga 2.000 de interés sobre 8.000.

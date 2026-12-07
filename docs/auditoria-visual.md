@@ -43,23 +43,24 @@ El detector mecánico de Impeccable no encontró problemas en `src/` ni antes ni
 
 ## Norma
 
-1. **Sin bordes estructurales.** Header, navegación y contenido se separan con tinte, desenfoque y máscaras de degradado (`.material-top`, `.material-side`), nunca con líneas de lado a lado. Las líneas de 1 px solo se usan dentro de la columna de lectura, para separar secciones.
-2. **Un solo ambiente.** Hay una capa de fondo fija para toda la app. Solo lo que flota (diálogos, paleta, drawer, tooltips) tiene superficie propia.
-3. **El naranja es interacción, el cian es "completado" y el ámbar es "apunte personal".** Ningún otro uso.
+> **Actualizada el 2026-12-07: identidad "Tinta y papel"** (neobrutalismo suave monocromo, oscuro por defecto y claro opcional). Reemplaza las reglas 1, 2, 3, 6, 9, 11 y 12 originales; el resto sigue vigente. Los tokens están en `src/styles/tokens.css`.
+
+1. **Widgets con contorno.** Todo lo que agrupa o se toca es un widget (`.widget`, `.btn`): contorno de 2 a 2,5 px en `outline`, radio `--radius-card` o `--radius-md` y sombra de labio `--shadow-pop`. Se separan con espacio, nunca con líneas. Las líneas de 1 px (`line`) solo van dentro de la lectura.
+2. **Papel liso.** El fondo (`bg`) no tiene degradados ni efectos: los widgets se apoyan sobre él. Lo que flota usa `--shadow-float`.
+3. **Invertir es destacar; un solo color.** Lo activo se rellena de tinta (`inverse` con `on-inverse`). El azul tinta (`accent`) es para enlaces, foco y como mucho una palabra destacada. El cian es "completado" y el ámbar, "apunte personal", siempre con ícono.
 4. **Los títulos se sostienen solos.** Nada de etiquetas en mayúsculas encima. Si hace falta contexto, va en un subtítulo o en las migas de pan.
 5. **Una métrica por idea.** El progreso aparece una vez por vista, con barra y "n de N completados".
-6. **Cada color sale de `tokens.css`.** Sin hex en componentes. Los shaders usan `token()` y los acentos dinámicos usan `color-mix`.
+6. **Cada color sale de `tokens.css`.** Sin hex en componentes; los temas cambian solo valores (`html[data-theme]`). El acento de cada materia aparece solo como un punto junto a su monograma.
 7. **44 px mínimos al tocar.** Se usa `.tap`, `pointer-coarse:` o `min-h-11`.
 8. **Movimiento con propósito.** Hay un solo momento de entrada por vista. Se anima con `transform` y `opacity`, con curva de salida exponencial. Con movimiento reducido quedan fundidos, nunca cortes.
-9. **Tipografía:** Instrument Serif solo para títulos cortos, Geist para la interfaz y la lectura, y JetBrains Mono sin ligaduras para código y notación.
+9. **Tipografía:** Geist para todo (títulos en negrita), JetBrains Mono sin ligaduras para código y notación, y la familia `digits` (siete segmentos) solo para números que cuentan algo: fecha, cronómetro, cifras de un widget.
 10. **Lectura:** columna de 42 rem, cuerpo de 17 px con interlineado 1,75. Nada animado detrás del texto largo.
 11. **Pantallas de título** (Inicio y menú de materia):
-    - Composición a los bordes: el nombre abajo a la izquierda, el menú abajo a la derecha y las ayudas de teclas al pie, con íconos dentro de keycaps y sin caracteres Unicode sueltos.
-    - Un solo `TitleMenu` (`src/game/`): la banda de luz y la marca "S" indican selección y foco a la vez, y las flechas funcionan aunque el foco esté en la página.
-    - Sin tarjetas.
+    - Grilla de widgets: a la izquierda el nombre (con la fecha o el avance), las cifras y la ilustración; a la derecha, el widget del menú. Las ayudas de teclas van al pie, en keycaps.
+    - Un solo `TitleMenu` (`src/game/`): la banda de tinta y la marca "S" indican selección y foco a la vez, y las flechas funcionan aunque el foco esté en la página.
 12. **Fondos de materia:**
-    - Ilustración a sangre, bajo el degradado de legibilidad `--backdrop-shade`. El tercio izquierdo queda oscuro para el título.
-    - En el lector solo aparece como **eco**: quieta, desenfocada y enmascarada arriba y en el borde de la sidebar, nunca detrás de la columna de texto.
+    - La ilustración va dentro de su propio widget, en blanco y negro (`.illustration`). Nunca detrás de texto.
+    - En el lector no aparece.
     - Las imágenes las aporta Roman (ver `docs/fondos-prompts.md`); la app no inventa ilustraciones.
 13. **Intro:**
     - Una sola secuencia orquestada (imagen, línea, barrido del nombre, lema), de unos 3 s.
@@ -74,7 +75,6 @@ El detector mecánico de Impeccable no encontró problemas en `src/` ni antes ni
 
 - Tokens únicos, que generan las utilidades de Tailwind (`@theme static`).
 - Secciones semánticas (Enunciado, Ejemplo, Supuestos) detectadas del contenido real, sin tocar los archivos.
-- Diagramas adaptados al modo oscuro, con la opción de ver el original y zoom completo.
-- Fondos WebGL a 30 fps, que se pausan cuando no se ven y pasan a CSS si no hay GPU.
+- Diagramas adaptados al tema oscuro, con la opción de ver el original y zoom completo. En el tema claro se ven siempre originales.
 - Accesibilidad de base: enlace para saltar al contenido, landmarks, diálogos de Radix, foco visible y `aria-current`.
 - Cero peticiones externas.

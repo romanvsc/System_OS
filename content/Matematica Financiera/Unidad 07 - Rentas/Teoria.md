@@ -21,6 +21,23 @@ $$
 
 ## Fórmulas (hoja de la cátedra)
 
+### ¿Qué significa cada letra?
+
+| Letra | Nombre | Qué es | Ejemplo |
+|---|---|---|---|
+| $$c$$ | Cuota | El importe de cada pago (todos iguales en una renta constante). | $ 520,13 |
+| $$n$$ | Cantidad de cuotas | Cuántos pagos tiene la renta. | 3 cuotas → $$3$$ |
+| $$i$$ | Tasa del período | Tasa efectiva en tanto por uno, en la misma unidad que el período de pago. | 2 % mensual → $$0{,}02$$ |
+| $$v$$ | Factor de actualización de un período | $$v = \dfrac{1}{1+i}$$: trae un peso un período hacia atrás. $$v^n$$ lo trae $$n$$ períodos. | $$\dfrac{1}{1{,}02}$$ |
+| $$V$$ o $$V_{(0)}$$ | Valor actual | Lo que valen todas las cuotas juntas **hoy** (momento 0). Ej.: el monto de un préstamo. | $ 1.500 |
+| $$A_n$$ o $$A_{(n)}$$ | Valor final (imposición) | Lo que valen todas las cuotas juntas **al final**, en la fecha de la última cuota. Ej.: lo ahorrado. | |
+| $$t$$ | Diferimiento | Períodos que hay que esperar antes de que empiece la renta (o que se mueve un valor en el tiempo). | |
+| $$V_x$$ | Valor en una fecha $$x$$ | El valor de la renta calculado en una fecha que no es la 0. | |
+| $$c_b$$, $$k_b$$, $$t_b$$ | Datos de cada bloque | En rentas variables: cuota, cantidad de cuotas y diferimiento del bloque $$b$$. | |
+| $$P_m$$ | Pago suelto | Un pago aislado que vence en el período $$m$$. | |
+| TNA | Tasa nominal anual | La tasa anual "de cartel" que después se divide para sacar la del período. | |
+| $$t_{(p)}$$, $$I_{(p-1,p)}$$ | Amortización e interés de la cuota $$p$$ | En amortización: la parte de la cuota que devuelve capital y la que paga interés. (Acá $$t$$ no es diferimiento.) | |
+
 **Rentas vencidas**
 
 $$

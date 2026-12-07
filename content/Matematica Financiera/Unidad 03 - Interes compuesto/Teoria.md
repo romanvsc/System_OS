@@ -18,6 +18,17 @@ $$
 - **Factor de capitalización**: $$(1 + i)^n$$
 - **Factor de actualización**: $$\dfrac{1}{(1 + i)^n} = (1 + i)^{-n}$$
 
+### ¿Qué significa cada letra?
+
+| Letra | Nombre | Qué es | Ejemplo |
+|---|---|---|---|
+| $$C$$ o $$C_0$$ | Capital inicial (o valor presente) | La plata al principio. El subíndice $$0$$ significa "en el momento 0", hoy. Las dos formas son lo mismo. | $ 10.000 |
+| $$i$$ | Tasa de interés efectiva del período | Lo que se gana por cada peso en un período, en **tanto por uno** (porcentaje dividido 100). | 1 % mensual → $$0{,}01$$ |
+| $$n$$ | Plazo | Cantidad de períodos de capitalización, en la **misma unidad** que la tasa. Va como exponente. | 3 meses → $$3$$ |
+| $$C_n$$ | Monto (o valor final) | Lo que se tiene después de $$n$$ períodos, con los intereses ya sumados. | $ 10.303,01 |
+| $$I$$ | Interés | La ganancia total en pesos: $$C_n - C$$. | $ 303,01 |
+| $$\log$$ | Logaritmo | La operación que "baja" el exponente cuando la incógnita es $$n$$ (ver Unidad 1, pasaje de términos). | |
+
 ## Ejemplo del apunte
 
 $ 10.000 al 1 % mensual durante 3 meses:
@@ -62,6 +73,8 @@ $$
 
 - $$j_{(m)}$$: tasa nominal anual con $$m$$ capitalizaciones en el año.
 - $$i_{(m)} = \dfrac{j_{(m)}}{m}$$: tasa efectiva del subperíodo.
+- $$i_1, i_2, i_3$$ y $$n_1, n_2, n_3$$ (en tasas variables): la tasa y el plazo de cada tramo.
+- $$e$$ (en capitalización continua): el número de Euler, $$e \approx 2{,}71828$$.
 - Tasa efectiva anual:
 
 $$

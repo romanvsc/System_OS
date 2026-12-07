@@ -46,7 +46,19 @@ $$
 X \cdot f(t_X) = \sum_k N_k \cdot f(t_k)
 $$
 
-donde $$f$$ es el factor del régimen elegido.
+### ¿Qué significa cada letra?
+
+| Letra | Qué es |
+|---|---|
+| $$X$$ | El pago único (o la cuota nueva) que se busca. |
+| $$t_X$$ | La fecha en que se hace ese pago $$X$$. |
+| $$N_k$$ | El valor nominal de cada documento o pago original; $$k$$ es su número (1.°, 2.°, 3.°…). |
+| $$t_k$$ | La fecha de vencimiento de cada pago original. |
+| $$f$$ | El factor del régimen elegido, que lleva cada importe a la fecha focal: por ejemplo $$\dfrac{1}{(1+i)^t}$$ o $$(1 - d \cdot t)$$. |
+| $$\sum$$ | "Sumatoria": sumar el término para todos los pagos. |
+| $$V_k$$ | El valor actual de cada pago original. |
+| $$n$$ | El plazo del vencimiento común que se busca. |
+| $$d$$, $$i$$ | Tasa de descuento o de interés, en tanto por uno. |
 
 **Vencimiento común**:
 
