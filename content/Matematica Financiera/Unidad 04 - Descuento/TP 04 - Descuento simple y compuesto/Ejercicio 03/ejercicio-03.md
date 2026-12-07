@@ -1,0 +1,29 @@
+# TP 4 — Ejercicio 3: Descuento comercial
+
+**Enunciado de la cátedra** (TP 4, aula virtual — Prof. Jacobacci). Resolución con las fórmulas de la materia.
+
+## Enunciado
+
+¿Cuál será el descuento de un documento de $ 10.000 que vence en 5 meses al 3 % mensual, con descuento comercial?
+
+## Datos
+
+- Cn = 10.000
+- d = 0,03 mensual
+- n = 5
+
+## Fórmula
+
+- `D = Cn · d · n`
+
+## Resolución paso a paso
+
+1. D = 10.000 · 0,03 · 5 = 1.500
+
+## Resultado
+
+El descuento es **$ 1.500**.
+
+## Comprobación
+
+La respuesta de la cátedra es **1.500** y el cálculo da **$ 1.500**: coincide ✓.

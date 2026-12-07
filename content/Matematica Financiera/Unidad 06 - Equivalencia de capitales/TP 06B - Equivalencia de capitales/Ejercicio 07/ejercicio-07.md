@@ -1,0 +1,30 @@
+# TP 6B — Ejercicio 7: G) Pago único en agosto (interés compuesto)
+
+**Enunciado de la cátedra** (TP 6B, aula virtual — Prof. Jacobacci). Resolución con las fórmulas de la materia.
+
+## Enunciado
+
+Se desea sustituir el pago de cuatro capitales de $ 2.800, $ 1.500, $ 3.160 y $ 2.800, con vencimiento los meses de mayo, junio, julio y septiembre por un único capital con vencimiento en agosto. ¿Cuál será el valor de ese pago único, si se aplica una tasa del 5 % anual? Calcular usando interés compuesto.
+
+## Datos
+
+- Mismos datos que el ejercicio A
+
+## Fórmula
+
+- `Cn = C · (1 + i)ⁿ`
+
+## Resolución paso a paso
+
+1. Es la parte compuesta del ejercicio A.
+
+|Capital|Cálculo|Valor en agosto|
+|---|---|---|
+|2.800,00 (mayo)|2.800,00·1,05^(3/12)|2.834,36|
+|1.500,00 (junio)|1.500,00·1,05^(2/12)|1.512,25|
+|3.160,00 (julio)|3.160,00·1,05^(1/12)|3.172,87|
+|2.800,00 (septiembre)|2.800,00·1,05^(-1/12)|2.788,64|
+
+## Resultado
+
+El pago único es de **$ 10.308,12**.
