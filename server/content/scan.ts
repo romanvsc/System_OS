@@ -142,7 +142,9 @@ async function scanTopic(absDir: string, root: string): Promise<(Topic & { order
   for (const p of practicos) {
     const n = tpNumber(p.title) ?? tpNumber(p.statement?.title ?? '')
     if (n !== undefined) {
-      p.title = `Trabajo práctico ${n}`
+      // Letra pegada al número ("Nº 2A", "TP 6B"): distingue prácticos con el mismo número.
+      const letter = /(?:trabajo pr[aá]ctico|tp)\D{0,6}\d+([a-z])(?![a-z])/i.exec(p.statement?.title ?? p.title)?.[1] ?? ''
+      p.title = `Trabajo práctico ${n}${letter.toUpperCase()}`
       order = Math.min(order ?? n, n)
     }
   }

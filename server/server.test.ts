@@ -140,6 +140,8 @@ test('temas en orden de cursada, enunciado suelto dentro de su TP y nombre desde
   await write(s, 'Colas/Teoria.md', '# Colas: teoría básica')
   await write(s, 'Colas/TpN2.md', '# Trabajo Práctico Nº2 “Colas”')
   await write(s, 'Colas/TPN-2/Ejercicio 01/e.md', '# E1')
+  await write(s, 'Colas/TPN-2B/TpN2B.md', '# Trabajo Práctico Nº 2B — Colas circulares')
+  await write(s, 'Colas/TPN-2B/Ejercicio 01/e.md', '# E1')
   await write(s, 'Extra/nota.md', '# Sin TP')
   await write(s, 'Extra/02 - Cola a pila/e.md', '# Trabajo práctico 2 — Ejercicio 10')
   const subject = await scanSubject(s, 'm')
@@ -151,6 +153,7 @@ test('temas en orden de cursada, enunciado suelto dentro de su TP y nombre desde
   assert.equal(colas.practicos[0].statement?.path, 'Colas/TpN2.md')
   assert.equal(colas.practicos[0].statement?.kind, 'practico')
   assert.equal(colas.practicos[0].title, 'Trabajo práctico 2')
+  assert.equal(colas.practicos[1].title, 'Trabajo práctico 2B', 'la letra pegada al número se conserva')
 })
 
 test('unidades numeradas, ejercicios sueltos como práctico y nombre del tema tras los dos puntos', async () => {
