@@ -8,19 +8,22 @@
 
 ## Datos
 
-- Cn = 5.099,72
-- i = 0,02
-- n = 36
+- $$C_n = 5.099{,}72$$
+- $$i = 0{,}02$$
+- $$n = 36$$
 
 ## Fórmula
 
-- `C = Cn / (1 + i)ⁿ`
+$$
+C = \frac{C_n}{(1 + i)^{n}}
+$$
+
 
 ## Resolución paso a paso
 
-1. Factor de actualización: 1 / (1,02)³⁶ = 0,490223
+1. Factor de actualización: $$\frac{1}{(1{,}02)^{36}} = 0{,}490223$$
 
-2. C = 5.099,72 · 0,490223 = 2.500,00
+2. $$C = 5.099{,}72 \cdot 0{,}490223 = 2.500{,}00$$
 
 ## Resultado
 

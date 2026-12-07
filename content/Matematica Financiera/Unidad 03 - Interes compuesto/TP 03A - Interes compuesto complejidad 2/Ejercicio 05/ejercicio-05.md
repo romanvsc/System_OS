@@ -8,22 +8,25 @@ Se deposita un capital de $ 1.000 al 5 % mensual de interés compuesto. Si a los
 
 ## Datos
 
-- C = 1.000
+- $$C = 1.000$$
 - i = 0,05 mensual
 - Mes 3: –300
-- Mes 8: +700
+- Mes 8: $$+700$$
 
 ## Fórmula
 
-- `Cn = C · (1 + i)ⁿ`
+$$
+C_n = C \cdot (1 + i)^{n}
+$$
+
 
 ## Resolución paso a paso
 
-1. Mes 3: 1.000 · 1,05³ = 1.157,63 – 300 = 857,63
+1. Mes 3: $$1.000 \cdot 1{,}05^{3} = 1.157{,}63 - 300 = 857{,}63$$
 
-2. Mes 8: 857,63 · 1,05⁵ = 1.094,57 + 700 = 1.794,57
+2. Mes 8: $$857{,}63 \cdot 1{,}05^{5} = 1.094{,}57 + 700 = 1.794{,}57$$
 
-3. Mes 12: 1.794,57 · 1,05⁴ = 2.181,31
+3. Mes 12: $$1.794{,}57 \cdot 1{,}05^{4} = 2.181{,}31$$
 
 4. Intereses = monto – aportes + retiros = 2.181,31 – 1.000 – 700 + 300 = 781,31
 

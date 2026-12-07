@@ -8,17 +8,20 @@ Un capital de $ 1.000 generó en un año un monto de $ 1.425,76 en un régimen c
 
 ## Datos
 
-- C = 1.000
-- Cn = 1.425,76
-- n = 12 meses
+- $$C = 1.000$$
+- $$C_n = 1.425{,}76$$
+- $$n = 12$$ meses
 
 ## Fórmula
 
-- `i = (Cn / C)^(1/n) – 1`
+$$
+i = (\frac{C_n}{C})^{1/n} - 1
+$$
+
 
 ## Resolución paso a paso
 
-1. i = (1.425,76 / 1.000)^(1/12) – 1 = 0,030000
+1. $$i = (\frac{1.425{,}76}{1.000})^{1/12} - 1 = 0{,}030000$$
 
 ## Resultado
 

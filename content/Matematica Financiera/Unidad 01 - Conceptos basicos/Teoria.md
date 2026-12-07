@@ -6,28 +6,28 @@ Resumen del apunte de la cátedra (Prof. Matías Jacobacci, IAES). El apunte com
 
 | Operación | Asociativa | Conmutativa | Distributiva | Neutro |
 |---|---|---|---|---|
-| Suma | Sí: 2 + (3 + 7) = (2 + 3) + 7 | Sí | – | 0 |
-| Resta | No | No | – | 0 |
-| Multiplicación | Sí | Sí | Sí, respecto de la suma y la resta | 1 |
-| División | No | No | No | 1 |
+| Suma | Sí: $$2 + (3 + 7) = (2 + 3) + 7$$ | Sí | – | $$0$$ |
+| Resta | No | No | – | $$0$$ |
+| Multiplicación | Sí | Sí | Sí, respecto de la suma y la resta | $$1$$ |
+| División | No | No | No | $$1$$ |
 
 Todo número multiplicado por cero da cero. La división por cero no está definida.
 
 ## Potencias y raíces
 
-- aⁿ es multiplicar n veces la base a por sí misma.
-- Potencia de potencia: se multiplican los exponentes → (2²)³ = 2⁶ = 64.
-- Producto de igual base: se suman los exponentes → 2²·2³ = 2⁵.
-- Cociente de igual base: se restan los exponentes → 2⁵ : 2² = 2³.
-- a⁰ = 1 y a¹ = a.
-- Exponente negativo: a⁻ⁿ = 1/aⁿ → 2⁻² = 1/4.
-- Raíz como exponente fraccionario: ⁿ√a = a^(1/n). Raíz de raíz: se multiplican los índices.
-- Ojo: √25 · ³√25 **no** es ⁵√25; es 25^(1/2 + 1/3) = 25^(5/6).
+- $$a^n$$ es multiplicar $$n$$ veces la base $$a$$ por sí misma.
+- Potencia de potencia, se multiplican los exponentes: $$(2^2)^3 = 2^6 = 64$$
+- Producto de igual base, se suman los exponentes: $$2^2 \cdot 2^3 = 2^5 = 32$$
+- Cociente de igual base, se restan los exponentes: $$2^5 : 2^2 = 2^3 = 8$$
+- Potencia cero y uno: $$a^0 = 1$$, $$a^1 = a$$
+- Exponente negativo: $$a^{-n} = \dfrac{1}{a^n}$$, por ejemplo $$2^{-2} = \dfrac{1}{4}$$
+- Raíz como exponente fraccionario: $$\sqrt[n]{a} = a^{1/n}$$. Raíz de raíz: se multiplican los índices, $$\sqrt[3]{\sqrt{25}} = \sqrt[6]{25}$$.
+- Ojo: $$\sqrt{25} \cdot \sqrt[3]{25} \neq \sqrt[5]{25}$$; lo correcto es $$25^{1/2} \cdot 25^{1/3} = 25^{5/6}$$.
 
 ## Orden de las operaciones
 
 1. Paréntesis, corchetes y llaves, en ese orden.
-2. Los signos + y – separan términos: dentro de cada término se resuelven primero multiplicaciones y divisiones.
+2. Los signos $$+$$ y $$-$$ separan términos: dentro de cada término se resuelven primero multiplicaciones y divisiones.
 3. Al final, sumas y restas.
 
 ## Pasaje de términos
@@ -40,10 +40,16 @@ Cada término pasa al otro lado de la igualdad con la operación contraria:
 | restando | sumando |
 | multiplicando | dividiendo |
 | dividiendo | multiplicando |
-| como potencia | como raíz (exponente 1/n) |
-| como exponente incógnita | con logaritmos: aˣ = b → x = log b / log a |
+| como potencia | como raíz (exponente $$1/n$$) |
+| como exponente incógnita | con logaritmos |
 
-Este último caso aparece en toda la materia: (1 + i)ⁿ = Cn/C se despeja con n = log(Cn/C) / log(1 + i).
+El último caso aparece en toda la materia:
+
+$$
+a^x = b \quad\Longrightarrow\quad x = \frac{\log b}{\log a}
+\qquad\text{por ejemplo}\qquad
+(1+i)^n = \frac{C_n}{C} \;\Longrightarrow\; n = \frac{\log C_n - \log C}{\log(1+i)}
+$$
 
 ## La función financiera
 
@@ -66,6 +72,9 @@ Es el precio que se paga por el uso de una unidad de capital en una unidad de ti
 
 Toda acción que hace variar un capital por el solo paso del tiempo. Puede ser **a interés** (el capital crece) o **a descuento** (el capital disminuye por obtenerlo antes). Elementos: CI (capital inicial), CF (capital final), I (interés), UM (unidad monetaria) y UT (unidad de tiempo).
 
-- I = CF – CI
+$$
+I = CF - CI
+$$
+
 - **Leyes simples**: los intereses no se suman al capital para calcular los siguientes.
 - **Leyes compuestas**: los intereses se suman al capital y generan nuevos intereses.

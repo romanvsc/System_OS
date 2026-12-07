@@ -8,22 +8,25 @@ Se depositan $ 10.000 durante un año al 5 % mensual de interés compuesto. Al f
 
 ## Datos
 
-- C = 10.000
-- i = 0,05
+- $$C = 10.000$$
+- $$i = 0{,}05$$
 - Retiro R en el mes 7
 - Monto final 7.000
 
 ## Fórmula
 
-- `Cn = C · (1 + i)ⁿ`
+$$
+C_n = C \cdot (1 + i)^{n}
+$$
+
 
 ## Resolución paso a paso
 
-1. 10.000 · 1,05¹² – R · 1,05⁵ = 7.000
+1. $$10.000 \cdot 1{,}05^{12} - R \cdot 1{,}05^{5} = 7.000$$
 
-2. 17.958,56 – 7.000 = R · 1,276282
+2. $$17.958{,}56 - 7.000 = R \cdot 1{,}276282$$
 
-3. R = 8.586,32
+3. $$R = 8.586{,}32$$
 
 ## Resultado
 

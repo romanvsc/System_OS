@@ -8,19 +8,22 @@ Una inversión de $ 5.200, colocada al 3 % mensual de interés compuesto, permit
 
 ## Datos
 
-- C = 5.200
-- Cn = 6.587,20
-- i = 0,03
+- $$C = 5.200$$
+- $$C_n = 6.587{,}20$$
+- $$i = 0{,}03$$
 
 ## Fórmula
 
-- `n = (log Cn – log C) / log(1 + i)`
+$$
+n = \frac{\log C_n - \log C}{\log(1 + i)}
+$$
+
 
 ## Resolución paso a paso
 
-1. n = (log 6.587,20 – log 5.200) / log 1,03 = (3,818701 – 3,716003) / 0,012837
+1. $$n = \frac{\log 6.587{,}20 - \log 5.200}{\log 1{,}03} = \frac{3{,}818701 - 3{,}716003}{0{,}012837}$$
 
-2. n = 8,0000
+2. $$n = 8{,}0000$$
 
 ## Resultado
 

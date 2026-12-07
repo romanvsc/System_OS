@@ -8,20 +8,26 @@ Una persona deposita a plazo fijo $ 6.890 durante 35 días al 7,5 % anual. Deter
 
 ## Datos
 
-- C = 6.890
+- $$C = 6.890$$
 - i = 0,075 anual
-- n = 35/365
+- $$n = 35/365$$
 
 ## Fórmula
 
-- `Cn = C · (1 + i · n)`
-- `I = Cn – C`
+$$
+C_n = C \cdot (1 + i \cdot n)
+$$
+
+$$
+I = C_n - C
+$$
+
 
 ## Resolución paso a paso
 
-1. Cn = 6.890 · (1 + 0,075 · 35/365) = 6.939,55
+1. $$C_n = 6.890 \cdot (1 + 0{,}075 \cdot 35/365) = 6.939{,}55$$
 
-2. I = Cn – C = 6.939,55 – 6.890 = 49,55
+2. $$I = C_n - C = 6.939{,}55 - 6.890 = 49{,}55$$
 
 ## Resultado
 

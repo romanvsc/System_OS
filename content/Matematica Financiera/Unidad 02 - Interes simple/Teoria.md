@@ -4,23 +4,34 @@ En el interés simple la tasa se aplica **siempre sobre el capital inicial**. El
 
 ## Fórmulas (hoja de la cátedra)
 
-| Busco | Fórmula |
+$$
+I = C \cdot i \cdot n
+\qquad\qquad
+C_n = C \cdot (1 + i \cdot n)
+\qquad\qquad
+I = C_n - C
+$$
+
+| Busco | Fórmulas |
 |---|---|
-| Interés | I = C · i · n   o   I = CF – C |
-| Monto | Cn = C · (1 + i · n) |
-| Capital | C = I / (i · n)   o   C = Cn / (1 + i · n) |
-| Tasa | i = I / (C · n)   o   i = [Cn / C – 1] · 1/n |
-| Plazo | n = I / (C · i)   o   n = [Cn / C – 1] · 1/i |
+| Capital | $$C = \dfrac{I}{i \cdot n}$$ · $$C = \dfrac{C_n}{1 + i \cdot n}$$ |
+| Tasa | $$i = \dfrac{I}{C \cdot n}$$ · $$i = \left[\dfrac{C_n}{C} - 1\right] \cdot \dfrac{1}{n}$$ |
+| Plazo | $$n = \dfrac{I}{C \cdot i}$$ · $$n = \left[\dfrac{C_n}{C} - 1\right] \cdot \dfrac{1}{i}$$ |
 
-- **Factor de capitalización**: (1 + i·n). Lleva un valor presente al futuro.
-- **Factor de actualización**: 1 / (1 + i·n). Trae un valor futuro al presente.
+- **Factor de capitalización** $$(1 + i \cdot n)$$: lleva un valor presente al futuro.
+- **Factor de actualización** $$\dfrac{1}{1 + i \cdot n}$$: trae un valor futuro al presente.
 
-C: capital original; i: tasa en tanto por uno; n: cantidad de períodos.
+$$C$$: capital original · $$i$$: tasa en tanto por uno · $$n$$: cantidad de períodos.
 
 ## Ejemplo del apunte
 
 $ 10.000 al 1 % mensual durante 3 meses: cada mes se ganan $ 100 (1 % de 10.000).
-I = 10.000 · 0,01 · 3 = 300 y Cn = 10.000 · (1 + 0,01·3) = 10.300.
+
+$$
+I = 10.000 \cdot 0{,}01 \cdot 3 = 300
+\qquad
+C_n = 10.000 \cdot (1 + 0{,}01 \cdot 3) = 10.300
+$$
 
 ## Interés constante, rendimiento decreciente
 
@@ -28,9 +39,11 @@ El interés de cada período es constante ($ 100), pero sobre un capital que cre
 
 ## Adecuación del plazo a la tasa
 
-La tasa y el plazo tienen que estar en la **misma unidad de tiempo**. Si la tasa es anual y el plazo está en días, la materia usa el **año de 365 días**:
+La tasa y el plazo tienen que estar en la **misma unidad de tiempo**. Si la tasa es anual y el plazo está en días, la materia usa el **año de 365 días**. Ejemplo: $ 3.000 al 6 % anual durante 32 días:
 
-$ 3.000 al 6 % anual durante 32 días → Cn = 3.000 · (1 + 0,06 · 32/365) = $ 3.015,78.
+$$
+C_n = 3.000 \cdot \left(1 + 0{,}06 \cdot \frac{32}{365}\right) = 3.015{,}78
+$$
 
 Si la tasa es mensual y el plazo está en meses, no hay que convertir nada.
 
@@ -38,8 +51,10 @@ Si la tasa es mensual y el plazo está en meses, no hay que convertir nada.
 
 Cuando hay varios capitales que entran en fechas distintas, se calcula el monto de cada uno por su plazo y se suman. Ejemplo del apunte: préstamo de $ 2.000 el 31/03, $ 3.000 el 30/04 y $ 1.000 el 31/05, todo cancelado el 31/08 al 8,3 % anual:
 
-Cn = 2.000(1 + 0,083·153/365) + 3.000(1 + 0,083·123/365) + 1.000(1 + 0,083·92/365).
+$$
+C_n = 2.000\left(1 + 0{,}083 \cdot \tfrac{153}{365}\right) + 3.000\left(1 + 0{,}083 \cdot \tfrac{123}{365}\right) + 1.000\left(1 + 0{,}083 \cdot \tfrac{92}{365}\right)
+$$
 
 ## Reinversión
 
-Si el monto se reinvierte, el segundo tramo parte del monto del primero: $ 20.000 por 30 días al 9 % → 20.147,95; reinvertido 30 días al 10 % → 20.313,55. Al reinvertir los intereses empiezan a generar intereses: es la idea del interés compuesto.
+Si el monto se reinvierte, el segundo tramo parte del monto del primero: $ 20.000 por 30 días al 9 % dan 20.147,95; reinvertidos 30 días al 10 % dan 20.313,55. Al reinvertir, los intereses empiezan a generar intereses: es la idea del interés compuesto.

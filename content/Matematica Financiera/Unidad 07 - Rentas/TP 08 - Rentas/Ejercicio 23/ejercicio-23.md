@@ -8,17 +8,20 @@ Calcula el valor de la anualidad con la que se amortiza un préstamo de 25.000 e
 
 ## Datos
 
-- V = 25.000
-- n = 6
-- i = 0,10
+- $$V = 25.000$$
+- $$n = 6$$
+- $$i = 0{,}10$$
 
 ## Fórmula
 
-- `C = V · i / (1 – vⁿ)`
+$$
+C = V \cdot \frac{i}{1 - v^{n}}
+$$
+
 
 ## Resolución paso a paso
 
-1. c = 25.000 · 0,10 / (1 – 1,10⁻⁶) = 2.500 / 0,435526 = 5.740,18
+1. $$c = 25.000 \cdot \frac{0{,}10}{1 - 1{,}10^{-6}} = \frac{2.500}{0{,}435526} = 5.740{,}18$$
 
 ## Resultado
 

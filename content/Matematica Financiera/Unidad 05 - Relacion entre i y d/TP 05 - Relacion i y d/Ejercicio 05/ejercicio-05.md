@@ -12,7 +12,10 @@ Si hoy las acciones en la Bolsa bajan un 5 % con respecto a los valores de ayer,
 
 ## Fórmula
 
-- `i = d / (1 – d)`
+$$
+i = \frac{d}{1 - d}
+$$
+
 
 ## Resolución paso a paso
 
@@ -20,7 +23,7 @@ Si hoy las acciones en la Bolsa bajan un 5 % con respecto a los valores de ayer,
 
 2. Ejemplo: 100 → hoy 95. Para volver a 100 hay que ganar 5 sobre 95.
 
-3. i = d / (1 – d) = 0,05 / 0,95 = 0,0526
+3. $$i = \frac{d}{1 - d} = \frac{0{,}05}{0{,}95} = 0{,}0526$$
 
 ## Resultado
 

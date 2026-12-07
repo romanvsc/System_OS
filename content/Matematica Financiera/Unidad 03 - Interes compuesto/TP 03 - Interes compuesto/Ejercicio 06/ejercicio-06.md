@@ -8,19 +8,22 @@ Un capital de $ 2.300, colocado a interés compuesto, produjo en un año (12 mes
 
 ## Datos
 
-- C = 2.300
-- Cn = 4.130,47
-- n = 12
+- $$C = 2.300$$
+- $$C_n = 4.130{,}47$$
+- $$n = 12$$
 
 ## Fórmula
 
-- `i = (Cn / C)^(1/n) – 1`
+$$
+i = (\frac{C_n}{C})^{1/n} - 1
+$$
+
 
 ## Resolución paso a paso
 
-1. Cn / C = 1,795857
+1. $$\frac{C_n}{C} = 1{,}795857$$
 
-2. i = (1,795857)^(1/12) – 1 = 0,050000
+2. $$i = (1{,}795857)^{1/12} - 1 = 0{,}050000$$
 
 ## Resultado
 

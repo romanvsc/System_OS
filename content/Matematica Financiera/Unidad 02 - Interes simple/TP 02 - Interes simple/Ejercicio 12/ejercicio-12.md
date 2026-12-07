@@ -8,19 +8,22 @@ Una persona empeñó un reloj en $ 715. Al cabo de 50 días lo rescató, pagando
 
 ## Datos
 
-- C = 715
-- Cn = 762,01
-- n = 50/365
+- $$C = 715$$
+- $$C_n = 762{,}01$$
+- $$n = 50/365$$
 
 ## Fórmula
 
-- `i = [Cn / C – 1] · 1/n`
+$$
+i = [\frac{C_n}{C} - 1] \cdot 1/n
+$$
+
 
 ## Resolución paso a paso
 
-1. Cn/C – 1 = 0,065748
+1. $$C_n/C - 1 = 0{,}065748$$
 
-2. i = 0,065748 · 365/50 = 0,4800
+2. $$i = 0{,}065748 \cdot 365/50 = 0{,}4800$$
 
 ## Resultado
 

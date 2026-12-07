@@ -8,19 +8,22 @@
 
 ## Datos
 
-- I = 624
+- $$I = 624$$
 - i = 0,02 mensual
-- n = 6 meses
+- $$n = 6$$ meses
 
 ## Fórmula
 
-- `C = I / (i · n)`
+$$
+C = \frac{I}{i \cdot n}
+$$
+
 
 ## Resolución paso a paso
 
-1. Se despeja C de I = C·i·n: C = I / (i·n).
+1. Se despeja C de I = C·i·n: $$C = \frac{I}{i \cdot n}$$.
 
-2. C = 624 / (0,02 · 6) = 624 / 0,12 = 5.200,00
+2. $$C = \frac{624}{0{,}02 \cdot 6} = \frac{624}{0{,}12} = 5.200{,}00$$
 
 ## Resultado
 

@@ -8,19 +8,22 @@ Calcular el monto de una inversión de $ 10.350, colocada durante 55 días al 5,
 
 ## Datos
 
-- C = 10.350
+- $$C = 10.350$$
 - i = 0,0595 anual
-- n = 55/365
+- $$n = 55/365$$
 
 ## Fórmula
 
-- `Cn = C · (1 + i · n)`
+$$
+C_n = C \cdot (1 + i \cdot n)
+$$
+
 
 ## Resolución paso a paso
 
-1. Factor de capitalización: 1 + 0,0595 · 55/365 = 1,00896575
+1. Factor de capitalización: $$1 + 0{,}0595 \cdot 55/365 = 1{,}00896575$$
 
-2. Cn = 10.350 · 1,00896575 = 10.442,80
+2. $$C_n = 10.350 \cdot 1{,}00896575 = 10.442{,}80$$
 
 ## Resultado
 

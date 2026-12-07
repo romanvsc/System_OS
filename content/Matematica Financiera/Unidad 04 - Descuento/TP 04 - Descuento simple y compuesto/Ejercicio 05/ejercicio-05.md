@@ -8,17 +8,20 @@
 
 ## Datos
 
-- Cn = 33.200
+- $$C_n = 33.200$$
 - d = 0,06 anual
-- n = 36/365
+- $$n = 36/365$$
 
 ## Fórmula
 
-- `D = Cn · d · n`
+$$
+D = C_n \cdot d \cdot n
+$$
+
 
 ## Resolución paso a paso
 
-1. D = 33.200 · 0,06 · 36/365 = 196,47
+1. $$D = 33.200 \cdot 0{,}06 \cdot 36/365 = 196{,}47$$
 
 ## Resultado
 

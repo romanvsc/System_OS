@@ -8,19 +8,22 @@ En el siglo XIX, Juan Bautista Alberdi dijo que la Argentina iba a poder conside
 
 ## Datos
 
-- C = 36.200.000 (2001)
-- Cn = 100.000.000
+- $$C = 36.200.000 (2001)$$
+- $$C_n = 100.000.000$$
 - i = 0,0105 anual
 
 ## Fórmula
 
-- `n = (log Cn – log C) / log(1 + i)`
+$$
+n = \frac{\log C_n - \log C}{\log(1 + i)}
+$$
+
 
 ## Resolución paso a paso
 
-1. n = (log 100.000.000 – log 36.200.000) / log 1,0105 = 97,28 años
+1. $$n = \frac{\log 100.000.000 - \log 36.200.000}{\log 1{,}0105} = 97{,}28$$ años
 
-2. 2001 + 97,28 = 2.098,28 → durante el año 2098
+2. $$2001 + 97{,}28 = 2.098{,}28$$ → durante el año 2098
 
 ## Resultado
 

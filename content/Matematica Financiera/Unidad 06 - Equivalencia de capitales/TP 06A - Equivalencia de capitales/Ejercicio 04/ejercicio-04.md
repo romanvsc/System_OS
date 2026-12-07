@@ -14,15 +14,18 @@ Se desea saber cuál es el pago único a efectuar dentro de 3 meses para reempla
 
 ## Fórmula
 
-- `V = Cn · (1 – d)ⁿ`
+$$
+V = C_n \cdot (1 - d)^{n}
+$$
+
 
 ## Resolución paso a paso
 
 1. En el régimen compuesto se puede valuar directamente en el mes 3: cada pago se descuenta los meses que le faltan.
 
-2. 1.000·0,93² = 864,90 ; 2.000·0,93³ = 1.608,71 ; 4.000·0,93⁴ = 2.992,21
+2. $$1.000 \cdot 0{,}93^{2} = 864{,}90$$ ; $$2.000 \cdot 0{,}93^{3} = 1.608{,}71$$ ; $$4.000 \cdot 0{,}93^{4} = 2.992{,}21$$
 
-3. X = 5.465,82
+3. $$X = 5.465{,}82$$
 
 ## Resultado
 

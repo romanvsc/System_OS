@@ -203,3 +203,8 @@
 .hljs-attr {
   color: var(--color-syntax-type);
 }
+
+/* Fórmulas (KaTeX): las de bloque se desplazan solas en pantallas chicas en vez de desbordar la columna. */
+.prose-read .katex { font-size: 1.08em; }
+.prose-read .katex-display { margin: 1rem 0; overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+.prose-read table .katex { font-size: 1em; white-space: nowrap; }

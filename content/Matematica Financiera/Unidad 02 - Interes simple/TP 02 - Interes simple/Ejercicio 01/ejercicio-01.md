@@ -8,17 +8,20 @@
 
 ## Datos
 
-- C = 5.200
+- $$C = 5.200$$
 - i = 0,015 mensual
-- n = 3 meses (misma unidad que la tasa)
+- $$n = 3$$ meses (misma unidad que la tasa)
 
 ## Fórmula
 
-- `I = C · i · n   ·   Cn = C · (1 + i · n)`
+$$
+I = C \cdot i \cdot n \cdot C_n = C \cdot (1 + i \cdot n)
+$$
+
 
 ## Resolución paso a paso
 
-1. I = 5.200 · 0,015 · 3 = 234,00
+1. $$I = 5.200 \cdot 0{,}015 \cdot 3 = 234{,}00$$
 
 ## Resultado
 

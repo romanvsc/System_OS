@@ -8,19 +8,22 @@ Una persona invierte $ 24.700 y recibirá a los 180 días $ 25.430,85. Desea sab
 
 ## Datos
 
-- C = 24.700
-- Cn = 25.430,85
-- n = 180/365
+- $$C = 24.700$$
+- $$C_n = 25.430{,}85$$
+- $$n = 180/365$$
 
 ## Fórmula
 
-- `i = [Cn / C – 1] · 1/n`
+$$
+i = [\frac{C_n}{C} - 1] \cdot 1/n
+$$
+
 
 ## Resolución paso a paso
 
-1. Cn/C – 1 = 0,029589
+1. $$C_n/C - 1 = 0{,}029589$$
 
-2. i = 0,029589 · 365/180 = 0,0600
+2. $$i = 0{,}029589 \cdot 365/180 = 0{,}0600$$
 
 ## Resultado
 

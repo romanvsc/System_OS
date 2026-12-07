@@ -13,13 +13,16 @@ Resuelva el problema anterior con los mismos datos, salvo que el segundo capital
 
 ## Fórmula
 
-- `Cn = C · (1 + i)ⁿ`
+$$
+C_n = C \cdot (1 + i)^{n}
+$$
+
 
 ## Resolución paso a paso
 
-1. (1,06 / 1,05)ⁿ = 1,5
+1. $$(\frac{1{,}06}{1{,}05})^{n} = 1{,}5$$
 
-2. n = log 1,5 / log(1,009524) = 42,7762
+2. $$n = \frac{\log 1{,}5}{\log(1{,}009524)} = 42{,}7762$$
 
 3. Como la diferencia de tasas es chica, el segundo capital tarda mucho más en alcanzar al primero.
 

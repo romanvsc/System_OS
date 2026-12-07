@@ -8,20 +8,23 @@ Una persona compra un terreno de $ 1.800.000 y lo financia con cuotas mensuales 
 
 ## Datos
 
-- V = 1.800.000
-- c = 215.000
-- i = 0,03
+- $$V = 1.800.000$$
+- $$c = 215.000$$
+- $$i = 0{,}03$$
 - Adelantada
 
 ## Fórmula
 
-- `n = –log[1 – V · i / (c · (1 + i))] / log(1 + i)`
+$$
+n = -\log[1 - V \cdot \frac{i}{(c \cdot (1 + i))}] / \log(1 + i)
+$$
+
 
 ## Resolución paso a paso
 
-1. V·i / [c·(1+i)] = 1.800.000 · 0,03 / (215.000 · 1,03) = 0,243847
+1. $$V \cdot i / [c \cdot (1+i)] = 1.800.000 \cdot \frac{0{,}03}{215.000 \cdot 1{,}03} = 0{,}243847$$
 
-2. n = –log(1 – 0,243847) / log 1,03 = 9,4561
+2. $$n = -\frac{\log(1 - 0{,}243847)}{\log 1{,}03} = 9{,}4561$$
 
 ## Resultado
 

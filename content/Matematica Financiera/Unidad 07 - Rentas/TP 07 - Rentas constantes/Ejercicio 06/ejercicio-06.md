@@ -8,19 +8,22 @@ Calcular la cuota mensual vencida que cancela un préstamo de $ 1.800.000 en 10 
 
 ## Datos
 
-- V = 1.800.000
-- n = 120 meses
+- $$V = 1.800.000$$
+- $$n = 120$$ meses
 - TNA 8 %, capitalización mensual, año de 365 días
 
 ## Fórmula
 
-- `C = V · i / (1 – vⁿ)`
+$$
+C = V \cdot \frac{i}{1 - v^{n}}
+$$
+
 
 ## Resolución paso a paso
 
-1. Tasa mensual con año civil: i = 0,08 · 30/365 = 0,0065753
+1. Tasa mensual con año civil: $$i = 0{,}08 \cdot 30/365 = 0{,}0065753$$
 
-2. c = 1.800.000 · 0,0065753 / (1 – (1 + 0,0065753)⁻¹²⁰) = 21.734,87
+2. $$c = 1.800.000 \cdot \frac{0{,}0065753}{(1 - (1 + 0{,}0065753)^{-120})} = 21.734{,}87$$
 
 ## Resultado
 

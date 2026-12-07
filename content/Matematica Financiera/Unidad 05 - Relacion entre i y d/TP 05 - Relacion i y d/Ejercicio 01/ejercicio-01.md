@@ -8,12 +8,18 @@ A partir de los datos proporcionados, resolver por régimen simple las incógnit
 
 ## Datos
 
-- Se igualan los factores de capitalización: 1 + i·n = 1 / (1 – d·n)
+- Se igualan los factores de capitalización: $$1 + i \cdot n = \frac{1}{1 - d \cdot n}$$
 
 ## Fórmula
 
-- `d = i / (1 + i · n)`
-- `i = d / (1 – d · n)`
+$$
+d = \frac{i}{1 + i \cdot n}
+$$
+
+$$
+i = \frac{d}{1 - d \cdot n}
+$$
+
 
 ## Resolución paso a paso
 
@@ -21,16 +27,16 @@ A partir de los datos proporcionados, resolver por régimen simple las incógnit
 
 |Caso|Dato|n|Incógnita|Cálculo|Resultado|
 |---|---|---|---|---|---|
-|a)|i = 0,04 mensual|6 meses|d|0,04 / (1 + 0,04·6)|**0,032258**|
-|b)|i = 0,04 mensual|8 meses|d|0,04 / (1 + 0,04·8)|**0,030303**|
-|c)|i = 0,05 mensual|5 meses|d|0,05 / (1 + 0,05·5)|**0,040000**|
-|d)|i = 0,05 mensual|7 meses|d|0,05 / (1 + 0,05·7)|**0,037037**|
-|e)|i = 0,05 mensual|9 meses|d|0,05 / (1 + 0,05·9)|**0,034483**|
-|f)|d = 0,03 mensual|3 meses|i|0,03 / (1 – 0,03·3)|**0,032967**|
-|g)|d = 0,02 mensual|4 meses|i|0,02 / (1 – 0,02·4)|**0,021739**|
-|h)|d = 0,02 mensual|6 meses|i|0,02 / (1 – 0,02·6)|**0,022727**|
-|i)|d = 0,02 mensual|8 meses|i|0,02 / (1 – 0,02·8)|**0,023810**|
-|j)|d = 0,06 mensual|5 meses|i|0,06 / (1 – 0,06·5)|**0,085714**|
+|a)|i = 0,04 mensual|6 meses|d|$$\frac{0{,}04}{1 + 0{,}04 \cdot 6}$$|**0,032258**|
+|b)|i = 0,04 mensual|8 meses|d|$$\frac{0{,}04}{1 + 0{,}04 \cdot 8}$$|**0,030303**|
+|c)|i = 0,05 mensual|5 meses|d|$$\frac{0{,}05}{1 + 0{,}05 \cdot 5}$$|**0,040000**|
+|d)|i = 0,05 mensual|7 meses|d|$$\frac{0{,}05}{1 + 0{,}05 \cdot 7}$$|**0,037037**|
+|e)|i = 0,05 mensual|9 meses|d|$$\frac{0{,}05}{1 + 0{,}05 \cdot 9}$$|**0,034483**|
+|f)|d = 0,03 mensual|3 meses|i|$$\frac{0{,}03}{1 - 0{,}03 \cdot 3}$$|**0,032967**|
+|g)|d = 0,02 mensual|4 meses|i|$$\frac{0{,}02}{1 - 0{,}02 \cdot 4}$$|**0,021739**|
+|h)|d = 0,02 mensual|6 meses|i|$$\frac{0{,}02}{1 - 0{,}02 \cdot 6}$$|**0,022727**|
+|i)|d = 0,02 mensual|8 meses|i|$$\frac{0{,}02}{1 - 0{,}02 \cdot 8}$$|**0,023810**|
+|j)|d = 0,06 mensual|5 meses|i|$$\frac{0{,}06}{1 - 0{,}06 \cdot 5}$$|**0,085714**|
 
 ## Resultado
 

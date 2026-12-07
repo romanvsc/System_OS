@@ -8,19 +8,22 @@ Nos han concedido un préstamo hipotecario (para comprar un piso) por valor de 8
 
 ## Datos
 
-- V = 80.000
-- n = 180
+- $$V = 80.000$$
+- $$n = 180$$
 - i = 0,05/12 mensual
 
 ## Fórmula
 
-- `C = V · i / (1 – vⁿ)`
+$$
+C = V \cdot \frac{i}{1 - v^{n}}
+$$
+
 
 ## Resolución paso a paso
 
 1. i = 0,05/12 = 0,0041667 (indicación del PDF: tasa anual/12)
 
-2. c = 80.000 · 0,0041667 / (1 – (1 + i)⁻¹⁸⁰) = 632,6349
+2. $$c = 80.000 \cdot \frac{0{,}0041667}{(1 - (1 + i)^{-180})} = 632{,}6349$$
 
 ## Resultado
 

@@ -8,19 +8,22 @@
 
 ## Datos
 
-- Cn = 10.199,44
+- $$C_n = 10.199{,}44$$
 - i = 0,02 mensual
-- n = 3 años = 36 meses
+- $$n = 3$$ años = 36 meses
 
 ## Fórmula
 
-- `C = Cn / (1 + i)ⁿ`
+$$
+C = \frac{C_n}{(1 + i)^{n}}
+$$
+
 
 ## Resolución paso a paso
 
 1. Se adecua el plazo: 3 años = 36 meses.
 
-2. C = 10.199,44 / 1,02³⁶ = 5.000,00
+2. $$C = \frac{10.199{,}44}{1{,}02^{36}} = 5.000{,}00$$
 
 ## Resultado
 

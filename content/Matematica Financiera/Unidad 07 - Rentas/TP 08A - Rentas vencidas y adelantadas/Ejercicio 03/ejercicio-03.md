@@ -8,17 +8,20 @@ Se solicita un préstamo de $ 800.000 a pagar en 18 meses mediante cuotas mensua
 
 ## Datos
 
-- V = 800.000
-- n = 18
-- i = 0,04
+- $$V = 800.000$$
+- $$n = 18$$
+- $$i = 0{,}04$$
 
 ## Fórmula
 
-- `C = V · i / (1 – vⁿ)`
+$$
+C = V \cdot \frac{i}{1 - v^{n}}
+$$
+
 
 ## Resolución paso a paso
 
-1. c = 800.000 · 0,04 / (1 – 1,04⁻¹⁸) = 32.000 / 0,506372 = 63.194,66
+1. $$c = 800.000 \cdot \frac{0{,}04}{1 - 1{,}04^{-18}} = \frac{32.000}{0{,}506372} = 63.194{,}66$$
 
 ## Resultado
 

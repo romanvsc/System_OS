@@ -8,19 +8,22 @@ Una persona solicitó un préstamo de $ 17.250 durante 30 días y devolvió $ 17
 
 ## Datos
 
-- C = 17.250
-- Cn = 17.335,06
-- n = 30/365
+- $$C = 17.250$$
+- $$C_n = 17.335{,}06$$
+- $$n = 30/365$$
 
 ## Fórmula
 
-- `i = [Cn / C – 1] · 1/n`
+$$
+i = [\frac{C_n}{C} - 1] \cdot 1/n
+$$
+
 
 ## Resolución paso a paso
 
-1. Cn/C – 1 = 0,00493101
+1. $$C_n/C - 1 = 0{,}00493101$$
 
-2. i = 0,00493101 · 365/30 = 0,0600
+2. $$i = 0{,}00493101 \cdot 365/30 = 0{,}0600$$
 
 ## Resultado
 

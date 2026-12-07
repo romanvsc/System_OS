@@ -13,15 +13,18 @@ Un capital de $ 3.000 es colocado al 5 % anual de interés compuesto y otro de $
 
 ## Fórmula
 
-- `Cn = C · (1 + i)ⁿ`
+$$
+C_n = C \cdot (1 + i)^{n}
+$$
+
 
 ## Resolución paso a paso
 
-1. 3.000 · 1,05ⁿ = 2.000 · 1,10ⁿ
+1. $$3.000 \cdot 1{,}05^{n} = 2.000 \cdot 1{,}10^{n}$$
 
-2. (1,10 / 1,05)ⁿ = 3.000 / 2.000 = 1,5
+2. $$(\frac{1{,}10}{1{,}05})^{n} = \frac{3.000}{2.000} = 1{,}5$$
 
-3. n = log 1,5 / log(1,047619) = 0,176091 / 0,020203 = 8,7159
+3. $$n = \frac{\log 1{,}5}{\log(1{,}047619)} = \frac{0{,}176091}{0{,}020203} = 8{,}7159$$
 
 ## Resultado
 

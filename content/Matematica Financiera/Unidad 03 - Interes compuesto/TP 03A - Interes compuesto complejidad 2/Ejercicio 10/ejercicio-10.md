@@ -20,9 +20,9 @@ Se invierten $ 40.000 en dos operaciones: la primera al 1,5 % mensual con capita
 
 1. Sin la consigna completa no se puede calcular cuánto va a cada operación. Lo que sí se puede comparar es el rendimiento de las dos tasas en un mismo período.
 
-2. Tasa bimestral equivalente al 1,5 % mensual: (1,015)² – 1 = 0,030225 = 3,0225 %.
+2. Tasa bimestral equivalente al 1,5 % mensual: $$(1{,}015)^{2} - 1 = 0{,}030225 = 3{,}0225 \%$$.
 
-3. Tasa efectiva anual: (1,015)¹² – 1 = 19,56 % ; (1,032)⁶ – 1 = 20,80 %.
+3. Tasa efectiva anual: $$(1{,}015)^{12} - 1 = 19{,}56 \%$$ ; $$(1{,}032)^{6} - 1 = 20{,}80 \%$$.
 
 ## Resultado
 

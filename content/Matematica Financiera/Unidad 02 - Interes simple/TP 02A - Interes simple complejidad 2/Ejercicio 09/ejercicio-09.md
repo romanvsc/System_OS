@@ -10,20 +10,23 @@ Una persona invierte durante 2 años las 7/12 partes de su capital al 5 % anual 
 
 - 7/12 C al 5 %
 - 5/12 C al 4,5 %
-- n = 2 años
-- I1 – I2 = 750
+- $$n = 2$$ años
+- $$I1 - I2 = 750$$
 
 ## Fórmula
 
-- `I = C · i · n   ·   Cn = C · (1 + i · n)`
+$$
+I = C \cdot i \cdot n \cdot C_n = C \cdot (1 + i \cdot n)
+$$
+
 
 ## Resolución paso a paso
 
-1. I1 = 7/12 · C · 0,05 · 2 = 0,058333 C
+1. $$I1 = 7/12 \cdot C \cdot 0{,}05 \cdot 2 = 0{,}058333 C$$
 
-2. I2 = 5/12 · C · 0,045 · 2 = 0,0375 C
+2. $$I2 = 5/12 \cdot C \cdot 0{,}045 \cdot 2 = 0{,}0375 C$$
 
-3. I1 – I2 = 0,020833 C = 750 → C = 36.000,00
+3. $$I1 - I2 = 0{,}020833 C = 750$$ → $$C = 36.000{,}00$$
 
 ## Resultado
 

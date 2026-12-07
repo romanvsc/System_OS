@@ -8,17 +8,20 @@ Se desea constituir un capital de $ 1.500.000 en un plazo de 10 meses mediante d
 
 ## Datos
 
-- A = 1.500.000
-- n = 10
-- i = 0,03
+- $$A = 1.500.000$$
+- $$n = 10$$
+- $$i = 0{,}03$$
 
 ## Fórmula
 
-- `C = An · i / [(1 + i)ⁿ – 1]`
+$$
+C = A_n \cdot i / [(1 + i)^{n} - 1]
+$$
+
 
 ## Resolución paso a paso
 
-1. c = 1.500.000 · 0,03 / [(1,03)¹⁰ – 1] = 45.000 / 0,343916 = 130.845,76
+1. $$c = 1.500.000 \cdot 0{,}03 / [(1{,}03)^{10} - 1] = \frac{45.000}{0{,}343916} = 130.845{,}76$$
 
 ## Resultado
 

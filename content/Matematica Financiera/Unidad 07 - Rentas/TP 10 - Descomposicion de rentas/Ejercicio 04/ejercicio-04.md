@@ -13,12 +13,18 @@ Determinar el valor de la renta 5 meses antes del momento del primer pago.
 
 ## Fórmula
 
-- `V = c · (1 – vⁿ)/i · 1/(1+i)ᵗ`
-- `An = Vₓ · (1 + i)ᵗ`
+$$
+V = c \cdot (1 - v^{n})/i \cdot 1/(1+i)^{t}
+$$
+
+$$
+A_n = V_{x} \cdot (1 + i)^{t}
+$$
+
 
 ## Resolución paso a paso
 
-1. V(–4) = V(0) / (1,015)⁴ = 221.882,90 / 1,061364 = 209.054,57
+1. $$V(-4) = V\frac{0}{(1{,}015)^{4}} = \frac{221.882{,}90}{1{,}061364} = 209.054{,}57$$
 
 ## Resultado
 

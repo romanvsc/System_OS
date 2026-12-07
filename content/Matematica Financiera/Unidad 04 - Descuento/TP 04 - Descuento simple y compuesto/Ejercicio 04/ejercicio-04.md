@@ -8,17 +8,20 @@
 
 ## Datos
 
-- Cn = 10.000
-- D = 1.500
-- n = 5 meses
+- $$C_n = 10.000$$
+- $$D = 1.500$$
+- $$n = 5$$ meses
 
 ## Fórmula
 
-- `d = D / (Cn · n)`
+$$
+d = \frac{D}{C_n \cdot n}
+$$
+
 
 ## Resolución paso a paso
 
-1. d = D / (Cn · n) = 1.500 / (10.000 · 5) = 0,03
+1. $$d = \frac{D}{C_n \cdot n} = \frac{1.500}{10.000 \cdot 5} = 0{,}03$$
 
 ## Resultado
 

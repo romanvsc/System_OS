@@ -15,17 +15,20 @@
 
 ## Fórmula
 
-- `Cn = C · (1 + i)ⁿ`
+$$
+C_n = C \cdot (1 + i)^{n}
+$$
+
 
 ## Resolución paso a paso
 
 1. Equivalencia en el momento 0: lo depositado = valor actual de los retiros.
 
-2. X = 100.000 / 1,035³ + X / 1,035¹⁰
+2. $$X = \frac{100.000}{1{,}035^{3}} + \frac{X}{1{,}035^{10}}$$
 
-3. X · (1 – 1,035⁻¹⁰) = 100.000 · 1,035⁻³ → X · 0,291081 = 90.194,27
+3. $$X \cdot (1 - 1{,}035^{-10}) = 100.000 \cdot 1{,}035^{-3}$$ → $$X \cdot 0{,}291081 = 90.194{,}27$$
 
-4. X = 309.859,50
+4. $$X = 309.859{,}50$$
 
 ## Resultado
 

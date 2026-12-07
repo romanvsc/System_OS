@@ -8,20 +8,23 @@ Calcular el monto total que se retiró luego de efectuar dos colocaciones a plaz
 
 ## Datos
 
-- C1 = 10.000 del 14/5 al 30/11, i = 0,25
-- C2 = 5.000 del 18/6 al 30/11, i = 0,27
+- C1 = 10.000 del 14/5 al 30/11, $$i = 0{,}25$$
+- C2 = 5.000 del 18/6 al 30/11, $$i = 0{,}27$$
 
 ## Fórmula
 
-- `I = C · i · n   ·   Cn = C · (1 + i · n)`
+$$
+I = C \cdot i \cdot n \cdot C_n = C \cdot (1 + i \cdot n)
+$$
+
 
 ## Resolución paso a paso
 
 1. Días: del 14/5 al 30/11 = 200 días; del 18/6 al 30/11 = 165 días (se cuenta el día final y no el inicial).
 
-2. Cn1 = 10.000 · (1 + 0,25 · 200/365) = 11.369,86
+2. $$Cn1 = 10.000 \cdot (1 + 0{,}25 \cdot 200/365) = 11.369{,}86$$
 
-3. Cn2 = 5.000 · (1 + 0,27 · 165/365) = 5.610,27
+3. $$Cn2 = 5.000 \cdot (1 + 0{,}27 \cdot 165/365) = 5.610{,}27$$
 
 4. Total = 16.980,14
 

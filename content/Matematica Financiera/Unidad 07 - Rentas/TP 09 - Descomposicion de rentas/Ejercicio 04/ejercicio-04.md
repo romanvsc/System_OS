@@ -12,8 +12,14 @@ Se desea saber el valor actual de una renta variable de 12 cuotas. La tasa de in
 
 ## Fórmula
 
-- `V = c · (1 – vⁿ)/i · 1/(1+i)ᵗ`
-- `An = Vₓ · (1 + i)ᵗ`
+$$
+V = c \cdot (1 - v^{n})/i \cdot 1/(1+i)^{t}
+$$
+
+$$
+A_n = V_{x} \cdot (1 + i)^{t}
+$$
+
 
 ## Resolución paso a paso
 
@@ -21,10 +27,10 @@ Se desea saber el valor actual de una renta variable de 12 cuotas. La tasa de in
 
 |Bloque|Cuota|Cant.|Diferido t|Cálculo|Valor en 0|
 |---|---|---|---|---|---|
-|Cuotas 1–2|8.000,00|2|0|8.000,00·(1 – v^2)/0,020|15.532,49|
-|Cuotas 3–5|9.000,00|3|2|9.000,00·(1 – v^3)/0,020·1/(1+i)^2|24.947,09|
-|Cuotas 6–9|10.000,00|4|5|10.000,00·(1 – v^4)/0,020·1/(1+i)^5|34.487,77|
-|Cuotas 10–12|15.000,00|3|9|15.000,00·(1 – v^3)/0,020·1/(1+i)^9|36.196,57|
+|Cuotas 1–2|8.000,00|2|0|$$8.000{,}00 \cdot (1 - v^2)/0{,}020$$|15.532,49|
+|Cuotas 3–5|9.000,00|3|2|$$9.000{,}00 \cdot (1 - v^3)/0{,}020 \cdot 1/(1+i)^2$$|24.947,09|
+|Cuotas 6–9|10.000,00|4|5|$$10.000{,}00 \cdot (1 - v^4)/0{,}020 \cdot 1/(1+i)^5$$|34.487,77|
+|Cuotas 10–12|15.000,00|3|9|$$15.000{,}00 \cdot (1 - v^3)/0{,}020 \cdot 1/(1+i)^9$$|36.196,57|
 
 2. Valor actual = 111.163,91
 

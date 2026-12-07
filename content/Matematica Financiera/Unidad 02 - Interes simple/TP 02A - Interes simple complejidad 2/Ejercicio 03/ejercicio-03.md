@@ -14,7 +14,10 @@ Un capital de $ 50.000 fue distribuido en dos inversiones realizadas a 35 y 60 d
 
 ## Fórmula
 
-- `I = C · i · n   ·   Cn = C · (1 + i · n)`
+$$
+I = C \cdot i \cdot n \cdot C_n = C \cdot (1 + i \cdot n)
+$$
+
 
 ## Resolución paso a paso
 
@@ -22,9 +25,9 @@ Un capital de $ 50.000 fue distribuido en dos inversiones realizadas a 35 y 60 d
 
 2. Multiplicando por 365/0,26: 35x + 60y = 2.250.014,42
 
-3. Con x = 50.000 – y: 1.750.000 + 25y = 2.250.014,42 → y = 20.000,58
+3. Con x = 50.000 – y: 1.750.000 + 25y = 2.250.014,42 → y $$= 20.000{,}58$$
 
-4. x = 50.000 – 20.000,58 = 29.999,42
+4. $$x = 50.000 - 20.000{,}58 = 29.999{,}42$$
 
 ## Resultado
 

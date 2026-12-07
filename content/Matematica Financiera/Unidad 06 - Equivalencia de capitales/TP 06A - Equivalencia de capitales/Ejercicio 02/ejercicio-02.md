@@ -15,15 +15,18 @@ Una deuda documentada a 6 y 8 meses con dos importes de $ 1.500 y $ 1.200, respe
 
 ## Fórmula
 
-- `V = Cn · (1 – d · n)`
+$$
+V = C_n \cdot (1 - d \cdot n)
+$$
+
 
 ## Resolución paso a paso
 
-1. Fecha de valuación: hoy (momento 0). Valor actual comercial: V = N·(1 – d·n).
+1. Fecha de valuación: hoy (momento 0). Valor actual comercial: $$V = N \cdot (1 - d \cdot n)$$.
 
-2. 1.500·(1 – 0,02·6) + 1.200·(1 – 0,02·8) = 1.320 + 1.008 = 2.328
+2. $$1.500 \cdot (1 - 0{,}02 \cdot 6) + 1.200 \cdot (1 - 0{,}02 \cdot 8) = 1.320 + 1.008 = 2.328$$
 
-3. X·(1 – 0,02·9) = 2.328 → X = 2.328 / 0,82 = 2.839,02
+3. $$X \cdot (1 - 0{,}02 \cdot 9) = 2.328$$ → $$X = \frac{2.328}{0{,}82} = 2.839{,}02$$
 
 ## Resultado
 

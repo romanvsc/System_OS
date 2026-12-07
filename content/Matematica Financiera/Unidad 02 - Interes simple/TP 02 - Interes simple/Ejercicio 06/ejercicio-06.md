@@ -8,19 +8,22 @@ Hallar el capital que en 120 días produjo un interés de $ 3.000 si la tasa fue
 
 ## Datos
 
-- I = 3.000
+- $$I = 3.000$$
 - i = 0,055 anual
-- n = 120/365
+- $$n = 120/365$$
 
 ## Fórmula
 
-- `C = I / (i · n)`
+$$
+C = \frac{I}{i \cdot n}
+$$
+
 
 ## Resolución paso a paso
 
-1. i·n = 0,055 · 120/365 = 0,018082
+1. $$i \cdot n = 0{,}055 \cdot 120/365 = 0{,}018082$$
 
-2. C = 3.000 / 0,018082 = 165.909,09
+2. $$C = \frac{3.000}{0{,}018082} = 165.909{,}09$$
 
 ## Resultado
 

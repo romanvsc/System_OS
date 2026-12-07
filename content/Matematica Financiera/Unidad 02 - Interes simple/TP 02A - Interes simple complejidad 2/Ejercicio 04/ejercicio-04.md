@@ -9,25 +9,28 @@ Se ha efectuado un depósito a plazo fijo por 50 días al 24 % nominal anual de 
 ## Datos
 
 - x: 50 días al 24 %
-- y: 50 – 20 = 30 días al 22 %
+- y: $$50 - 20 = 30$$ días al 22 %
 - x + y = 35.000
 - Montos: 35.854,80
 
 ## Fórmula
 
-- `I = C · i · n   ·   Cn = C · (1 + i · n)`
+$$
+I = C \cdot i \cdot n \cdot C_n = C \cdot (1 + i \cdot n)
+$$
+
 
 ## Resolución paso a paso
 
 1. El segundo depósito se hizo 20 días después y vence el mismo día: dura 30 días.
 
-2. Factores: 1 + 0,24·50/365 = 1,03287671 ; 1 + 0,22·30/365 = 1,01808219
+2. Factores: $$1 + 0{,}24 \cdot 50/365 = 1{,}03287671$$ ; $$1 + 0{,}22 \cdot 30/365 = 1{,}01808219$$
 
-3. 1,032877x + 1,018082(35.000 – x) = 35.854,80
+3. $$1{,}032877x + 1{,}018082(35.000 - x) = 35.854{,}80$$
 
-4. x = (35.854,80 – 35.632,88) / (0,01479452) = 15.000,37
+4. $$x = \frac{35.854{,}80 - 35.632{,}88}{0{,}01479452} = 15.000{,}37$$
 
-5. y = 35.000 – x = 19.999,63
+5. y $$= 35.000 - x = 19.999{,}63$$
 
 ## Resultado
 

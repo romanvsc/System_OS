@@ -9,18 +9,21 @@ Dos personas que tienen la misma cantidad de dinero lo invierten así: la primer
 ## Datos
 
 - Igual capital C
-- i1 = 0,065 ; i2 = 0,05
+- $$i1 = 0{,}065$$ ; $$i2 = 0{,}05$$
 - Diferencia anual = 600
 
 ## Fórmula
 
-- `I = C · i · n   ·   Cn = C · (1 + i · n)`
+$$
+I = C \cdot i \cdot n \cdot C_n = C \cdot (1 + i \cdot n)
+$$
+
 
 ## Resolución paso a paso
 
-1. C · 0,065 – C · 0,05 = 600 → 0,015 C = 600
+1. $$C \cdot 0{,}065 - C \cdot 0{,}05 = 600$$ → $$0{,}015 C = 600$$
 
-2. C = 600 / 0,015 = 40.000,00
+2. $$C = \frac{600}{0{,}015} = 40.000{,}00$$
 
 ## Resultado
 

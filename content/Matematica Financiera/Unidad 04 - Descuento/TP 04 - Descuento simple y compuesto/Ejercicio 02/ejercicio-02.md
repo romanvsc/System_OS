@@ -8,19 +8,22 @@
 
 ## Datos
 
-- Cn = 10.000
+- $$C_n = 10.000$$
 - i = 0,30 anual vencida
-- n = 90/365
+- $$n = 90/365$$
 
 ## Fórmula
 
-- `C = Cn / (1 + i · n)`
+$$
+C = \frac{C_n}{1 + i \cdot n}
+$$
+
 
 ## Resolución paso a paso
 
-1. Con tasa vencida se actualiza con el factor del interés simple: C = Cn / (1 + i·n).
+1. Con tasa vencida se actualiza con el factor del interés simple: $$C = \frac{C_n}{1 + i \cdot n}$$.
 
-2. C = 10.000 / 1,073973 = 9.311,22
+2. $$C = \frac{10.000}{1{,}073973} = 9.311{,}22$$
 
 3. Es mayor que en el ejercicio 1: la tasa vencida se aplica sobre un importe menor (el valor actual).
 

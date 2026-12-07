@@ -12,7 +12,10 @@ Se desea sustituir el pago de cuatro capitales de $ 2.800, $ 1.500, $ 3.160 y $ 
 
 ## Fórmula
 
-- `Cn = C · (1 + i)ⁿ`
+$$
+C_n = C \cdot (1 + i)^{n}
+$$
+
 
 ## Resolución paso a paso
 
@@ -20,10 +23,10 @@ Se desea sustituir el pago de cuatro capitales de $ 2.800, $ 1.500, $ 3.160 y $ 
 
 |Capital|Cálculo|Valor en agosto|
 |---|---|---|
-|2.800,00 (mayo)|2.800,00·1,05^(3/12)|2.834,36|
-|1.500,00 (junio)|1.500,00·1,05^(2/12)|1.512,25|
-|3.160,00 (julio)|3.160,00·1,05^(1/12)|3.172,87|
-|2.800,00 (septiembre)|2.800,00·1,05^(-1/12)|2.788,64|
+|2.800,00 (mayo)|$$2.800{,}00 \cdot 1{,}05^{3/12}$$|2.834,36|
+|1.500,00 (junio)|$$1.500{,}00 \cdot 1{,}05^{2/12}$$|1.512,25|
+|3.160,00 (julio)|$$3.160{,}00 \cdot 1{,}05^{1/12}$$|3.172,87|
+|2.800,00 (septiembre)|$$2.800{,}00 \cdot 1{,}05^{-1/12}$$|2.788,64|
 
 ## Resultado
 

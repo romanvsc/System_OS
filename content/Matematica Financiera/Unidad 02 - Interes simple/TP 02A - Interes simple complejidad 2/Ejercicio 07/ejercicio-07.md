@@ -14,11 +14,14 @@ Una persona puede comprar una moto pagando $ 19.500 al contado o bien pagando $ 
 
 ## Fórmula
 
-- `Cn = C · (1 + i · n)`
+$$
+C_n = C \cdot (1 + i \cdot n)
+$$
+
 
 ## Resolución paso a paso
 
-1. Si invierte los 19.500 un año: Cn = 19.500 · 1,10 = 21.450,00.
+1. Si invierte los 19.500 un año: $$C_n = 19.500 \cdot 1{,}10 = 21.450{,}00.$$
 
 2. Paga 20.800 y le sobran 21.450,00 – 20.800 = 650,00.
 

@@ -8,19 +8,24 @@ Un ahorro mensual de $ 30.000 se deposita al final de cada mes en una cuenta que
 
 ## Datos
 
-- c = 30.000
-- n = 24
-- i = 0,025
+- $$c = 30.000$$
+- $$n = 24$$
+- $$i = 0{,}025$$
 
 ## Fórmula
 
-- `VF vencida: A = c · [(1+i)ⁿ – 1]/i`
+**VF vencida**
+
+$$
+A = c \cdot [(1+i)^{n} - 1]/i
+$$
+
 
 ## Resolución paso a paso
 
-1. [(1,025)²⁴ – 1]/0,025 = 32,349038
+1. $$[(1{,}025)^{24} - 1]/0{,}025 = 32{,}349038$$
 
-2. A = 30.000 · 32,349038 = 970.471,14
+2. $$A = 30.000 \cdot 32{,}349038 = 970.471{,}14$$
 
 ## Resultado
 

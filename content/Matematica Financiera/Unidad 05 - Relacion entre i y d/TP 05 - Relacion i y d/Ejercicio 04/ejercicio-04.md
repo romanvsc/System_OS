@@ -8,20 +8,26 @@ Una obligación de $ 2.000 tuvo un descuento de $ 118,36 por 90 días. ¿Cuál e
 
 ## Datos
 
-- Cn = 2.000
-- D = 118,36
-- n = 90/365
+- $$C_n = 2.000$$
+- $$D = 118{,}36$$
+- $$n = 90/365$$
 
 ## Fórmula
 
-- `d = D / (Cn · n)`
-- `i = d / (1 – d · n)`
+$$
+d = \frac{D}{C_n \cdot n}
+$$
+
+$$
+i = \frac{d}{1 - d \cdot n}
+$$
+
 
 ## Resolución paso a paso
 
-1. d = D / (Cn·n) = 118,36 / (2.000 · 90/365) = 0,2400
+1. $$d = \frac{D}{C_n \cdot n} = \frac{118{,}36}{2.000 \cdot 90/365} = 0{,}2400$$
 
-2. i = d / (1 – d·n) = 0,2400 / (1 – 0,2400·90/365) = 0,2551
+2. $$i = \frac{d}{1 - d \cdot n} = \frac{0{,}2400}{1 - 0{,}2400 \cdot 90/365} = 0{,}2551$$
 
 ## Resultado
 

@@ -8,17 +8,20 @@
 
 ## Datos
 
-- Cn = 10.000
+- $$C_n = 10.000$$
 - d = 0,03 mensual
-- n = 5
+- $$n = 5$$
 
 ## Fórmula
 
-- `D = Cn · d · n`
+$$
+D = C_n \cdot d \cdot n
+$$
+
 
 ## Resolución paso a paso
 
-1. D = 10.000 · 0,03 · 5 = 1.500
+1. $$D = 10.000 \cdot 0{,}03 \cdot 5 = 1.500$$
 
 ## Resultado
 

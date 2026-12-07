@@ -8,19 +8,22 @@ Una inversión de $ 9.750, colocada durante 60 días, genera un monto de $ 9.845
 
 ## Datos
 
-- C = 9.750
-- Cn = 9.845,36
-- n = 60/365
+- $$C = 9.750$$
+- $$C_n = 9.845{,}36$$
+- $$n = 60/365$$
 
 ## Fórmula
 
-- `i = [Cn / C – 1] · 1/n`
+$$
+i = [\frac{C_n}{C} - 1] \cdot 1/n
+$$
+
 
 ## Resolución paso a paso
 
-1. Cn/C – 1 = 0,00978051
+1. $$C_n/C - 1 = 0{,}00978051$$
 
-2. i = 0,00978051 · 365/60 = 0,0595
+2. $$i = 0{,}00978051 \cdot 365/60 = 0{,}0595$$
 
 ## Resultado
 

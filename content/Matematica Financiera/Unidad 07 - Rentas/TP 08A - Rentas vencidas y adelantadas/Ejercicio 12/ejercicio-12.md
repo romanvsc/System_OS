@@ -8,20 +8,23 @@ Se planea reunir un valor final de $ 850.000 mediante aportes mensuales adelanta
 
 ## Datos
 
-- A = 850.000
-- c = 45.000
-- i = 0,032
+- $$A = 850.000$$
+- $$c = 45.000$$
+- $$i = 0{,}032$$
 - Adelantada
 
 ## Fórmula
 
-- `n = log[An · i / ((1 + i) · C) + 1] / log(1 + i)`
+$$
+n = \log[A_n \cdot \frac{i}{((1 + i) \cdot C)} + 1] / \log(1 + i)
+$$
+
 
 ## Resolución paso a paso
 
-1. A·i / [(1+i)·c] + 1 = 1,585702
+1. $$A \cdot i / [(1+i) \cdot c] + 1 = 1{,}585702$$
 
-2. n = log 1,585702 / log 1,032 = 14,6364
+2. $$n = \frac{\log 1{,}585702}{\log 1{,}032} = 14{,}6364$$
 
 ## Resultado
 

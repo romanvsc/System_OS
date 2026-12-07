@@ -14,15 +14,18 @@ Una entidad posee hoy en cartera dos documentos que vencen dentro de 2 y 8 meses
 
 ## Fórmula
 
-- `V = Cn · (1 – d · n)`
+$$
+V = C_n \cdot (1 - d \cdot n)
+$$
+
 
 ## Resolución paso a paso
 
 1. Se compara cuánto cobra hoy la empresa en cada alternativa.
 
-2. Sin canje (descuento comercial): 500.000·(1 – 0,05·2) + 250.000·(1 – 0,05·8) = 450.000 + 150.000 = 600.000,00
+2. Sin canje (descuento comercial): $$500.000 \cdot (1 - 0{,}05 \cdot 2) + 250.000 \cdot (1 - 0{,}05 \cdot 8) = 450.000 + 150.000 = 600.000{,}00$$
 
-3. Con canje: 750.000·(1 – 0,05·5) = 562.500,00
+3. Con canje: $$750.000 \cdot (1 - 0{,}05 \cdot 5) = 562.500{,}00$$
 
 4. Con descuento compuesto el resultado es el mismo: sin canje 617.105,11 contra 580.335,70 con canje.
 

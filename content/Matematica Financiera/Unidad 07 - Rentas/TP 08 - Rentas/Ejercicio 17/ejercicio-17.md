@@ -8,20 +8,25 @@ Calcula la cantidad total que tendremos si pagamos al final de cada año una anu
 
 ## Datos
 
-- c = 1.500
-- n = 10
-- i = 0,08
+- $$c = 1.500$$
+- $$n = 10$$
+- $$i = 0{,}08$$
 - Pagos al final: vencida
 
 ## Fórmula
 
-- `VF vencida: A = c · [(1+i)ⁿ – 1]/i`
+**VF vencida**
+
+$$
+A = c \cdot [(1+i)^{n} - 1]/i
+$$
+
 
 ## Resolución paso a paso
 
-1. [(1,08)¹⁰ – 1]/0,08 = 14,486562
+1. $$[(1{,}08)^{10} - 1]/0{,}08 = 14{,}486562$$
 
-2. A = 1.500 · 14,486562 = 21.729,84
+2. $$A = 1.500 \cdot 14{,}486562 = 21.729{,}84$$
 
 ## Resultado
 

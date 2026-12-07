@@ -8,20 +8,23 @@ Una suma colocada a 4 meses, a interés compuesto, da un monto de $ 39.168. De h
 
 ## Datos
 
-- C(1+i)⁴ = 39.168
-- C(1+i)¹⁰ = 40.300
+- $$C(1+i)^{4} = 39.168$$
+- $$C(1+i)^{10} = 40.300$$
 
 ## Fórmula
 
-- `Cn = C · (1 + i)ⁿ`
+$$
+C_n = C \cdot (1 + i)^{n}
+$$
+
 
 ## Resolución paso a paso
 
-1. Dividiendo la segunda por la primera se cancela C: (1+i)⁶ = 40.300 / 39.168 = 1,02890114
+1. Dividiendo la segunda por la primera se cancela C: $$(1+i)^{6} = \frac{40.300}{39.168} = 1{,}02890114$$
 
-2. i = (1,028901)^(1/6) – 1 = 0,004759856
+2. $$i = (1{,}028901)^{1/6} - 1 = 0{,}004759856$$
 
-3. C = 39.168 / (1+i)⁴ = 39.168 / 1,01917579 = 38.431,05
+3. $$C = \frac{39.168}{(1+i)^{4}} = \frac{39.168}{1{,}01917579} = 38.431{,}05$$
 
 ## Resultado
 

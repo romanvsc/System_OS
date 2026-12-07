@@ -13,17 +13,20 @@ El Sr. NN retiró a los 10 meses $ 40.000. Si el capital fue colocado al 4 % men
 
 ## Fórmula
 
-- `C = Cn / [(1+i₁)ⁿ¹ · (1+i₂)ⁿ² · (1+i₃)ⁿ³]`
+$$
+C = C_n / [(1+i_{1})^{n1} \cdot (1+i_{2})^{n2} \cdot (1+i_{3})^{n3}]
+$$
+
 
 ## Resolución paso a paso
 
 1. Con tasas que cambian, el factor de capitalización total es el producto de los factores de cada tramo.
 
-2. (1,04)³ = 1,124864 ; (1,05)² = 1,102500 ; (1,08)⁵ = 1,469328
+2. $$(1{,}04)^{3} = 1{,}124864$$ ; $$(1{,}05)^{2} = 1{,}102500$$ ; $$(1{,}08)^{5} = 1{,}469328$$
 
 3. Factor total = 1,822206
 
-4. C = 40.000 / 1,822206 = 21.951,42
+4. $$C = \frac{40.000}{1{,}822206} = 21.951{,}42$$
 
 ## Resultado
 

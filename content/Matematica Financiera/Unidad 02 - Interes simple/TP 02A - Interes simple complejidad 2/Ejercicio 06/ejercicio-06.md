@@ -14,19 +14,22 @@ Un capital colocado al 24 % anual durante 1,5 años produce determinado monto. S
 
 ## Fórmula
 
-- `I = C · i · n   ·   Cn = C · (1 + i · n)`
+$$
+I = C \cdot i \cdot n \cdot C_n = C \cdot (1 + i \cdot n)
+$$
+
 
 ## Resolución paso a paso
 
-1. Monto 1 = C · (1 + 0,24 · 1,5) = 1,36 C
+1. Monto 1 = $$C \cdot (1 + 0{,}24 \cdot 1{,}5) = 1{,}36 C$$
 
-2. Monto 2 = (C + 15.200) · 1,2
+2. Monto 2 = $$(C + 15.200) \cdot 1{,}2$$
 
-3. Planteo: 1,2 C + 18.240 = 2 · 1,36 C = 2,72 C
+3. Planteo: $$1{,}2 C + 18.240 = 2 \cdot 1{,}36 C = 2{,}72 C$$
 
-4. 1,52 C = 18.240 → C = 12.000,00
+4. $$1{,}52 C = 18.240$$ → $$C = 12.000{,}00$$
 
-5. Monto 1 = 1,36 · 12.000,00 = 16.320,00
+5. Monto 1 = $$1{,}36 \cdot 12.000{,}00 = 16.320{,}00$$
 
 ## Resultado
 

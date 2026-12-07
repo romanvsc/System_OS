@@ -9,25 +9,28 @@ Se desea sustituir el pago de cuatro capitales de $ 10.000, $ 20.000, $ 25.000 y
 ## Datos
 
 - d = 0,04 anual (tasa adelantada = tasa de descuento)
-- Operación: 01/03
+- Operación: $$01/03$$
 - Pago único: 15/05 = día 75
 
 ## Fórmula
 
-- `V = Cn · (1 – d)ⁿ`
+$$
+V = C_n \cdot (1 - d)^{n}
+$$
+
 
 ## Resolución paso a paso
 
-1. "Interés adelantado" es una tasa de descuento; la consigna pide el método compuesto: V = N·(1 – d)^(t/365).
+1. "Interés adelantado" es una tasa de descuento; la consigna pide el método compuesto: $$V = N \cdot (1 - d)^{t/365}$$.
 
 |Nominal|Vence|Días|Cálculo|Valor al 01/03|
 |---|---|---|---|---|
-|10.000,00|24/03|23|10.000,00·0,96^(23/365)|9.974,31|
-|20.000,00|15/04|45|20.000,00·0,96^(45/365)|19.899,60|
-|25.000,00|22/05|82|25.000,00·0,96^(82/365)|24.771,77|
-|30.000,00|25/06|116|30.000,00·0,96^(116/365)|29.613,31|
+|10.000,00|$$24/03$$|23|$$10.000{,}00 \cdot 0{,}96^{23/365}$$|9.974,31|
+|20.000,00|$$15/04$$|45|$$20.000{,}00 \cdot 0{,}96^{45/365}$$|19.899,60|
+|25.000,00|$$22/05$$|82|$$25.000{,}00 \cdot 0{,}96^{82/365}$$|24.771,77|
+|30.000,00|$$25/06$$|116|$$30.000{,}00 \cdot 0{,}96^{116/365}$$|29.613,31|
 
-2. Suma = 84.258,99 = X·0,96^(75/365) → X = 84.968,73
+2. Suma = $$84.258{,}99 = X \cdot 0{,}96^{75/365}$$ → $$X = 84.968{,}73$$
 
 ## Resultado
 

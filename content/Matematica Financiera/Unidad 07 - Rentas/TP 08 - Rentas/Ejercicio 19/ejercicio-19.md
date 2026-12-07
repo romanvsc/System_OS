@@ -8,22 +8,27 @@ Durante 4 años, depositamos al principio de cada año 1.000 euros al 5 % con pa
 
 ## Datos
 
-- c = 1.000
-- n = 4
-- i = 0,05
+- $$c = 1.000$$
+- $$n = 4$$
+- $$i = 0{,}05$$
 - Adelantada
 
 ## Fórmula
 
-- `VF adelantada: A = c · [(1+i)ⁿ – 1]/i · (1 + i)`
+**VF adelantada**
+
+$$
+A = c \cdot [(1+i)^{n} - 1]/i \cdot (1 + i)
+$$
+
 
 ## Resolución paso a paso
 
-1. [(1,05)⁴ – 1]/0,05 = 4,310125
+1. $$[(1{,}05)^{4} - 1]/0{,}05 = 4{,}310125$$
 
-2. A = 1.000 · 4,310125 · 1,05 = 4.525,63
+2. $$A = 1.000 \cdot 4{,}310125 \cdot 1{,}05 = 4.525{,}63$$
 
-3. Comprobación depósito por depósito: 1.000·(1,05⁴ + 1,05³ + 1,05² + 1,05) = 1.215,51 + 1.157,63 + 1.102,50 + 1.050 = 4.525,63.
+3. Comprobación depósito por depósito: $$1.000 \cdot (1{,}05^{4} + 1{,}05^{3} + 1{,}05^{2} + 1{,}05) = 1.215{,}51 + 1.157{,}63 + 1.102{,}50 + 1.050 = 4.525{,}63.$$
 
 ## Resultado
 

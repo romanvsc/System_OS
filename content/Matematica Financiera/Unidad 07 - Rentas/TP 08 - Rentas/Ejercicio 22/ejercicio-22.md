@@ -8,17 +8,20 @@ Halla la anualidad con la que se amortiza un préstamo de 40.000 euros en 5 año
 
 ## Datos
 
-- V = 40.000
-- n = 5
-- i = 0,12
+- $$V = 40.000$$
+- $$n = 5$$
+- $$i = 0{,}12$$
 
 ## Fórmula
 
-- `C = V · i / (1 – vⁿ)`
+$$
+C = V \cdot \frac{i}{1 - v^{n}}
+$$
+
 
 ## Resolución paso a paso
 
-1. c = 40.000 · 0,12 / (1 – 1,12⁻⁵) = 4.800 / 0,432573 = 11.096,389
+1. $$c = 40.000 \cdot \frac{0{,}12}{1 - 1{,}12^{-5}} = \frac{4.800}{0{,}432573} = 11.096{,}389$$
 
 ## Resultado
 

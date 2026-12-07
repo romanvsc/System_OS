@@ -8,20 +8,23 @@ Calcule en cuánto tiempo los intereses que genera un capital alcanzan a ser el 
 
 ## Datos
 
-- I = 3C
-- i = 0,04
+- $$I = 3C$$
+- $$i = 0{,}04$$
 
 ## Fórmula
 
-- `n = (log Cn – log C) / log(1 + i)`
+$$
+n = \frac{\log C_n - \log C}{\log(1 + i)}
+$$
+
 
 ## Resolución paso a paso
 
 1. Si los intereses son 3C, el monto es Cn = C + 3C = 4C.
 
-2. C·(1,04)ⁿ = 4C → (1,04)ⁿ = 4
+2. $$C \cdot (1{,}04)^{n} = 4C$$ → $$(1{,}04)^{n} = 4$$
 
-3. n = log 4 / log 1,04 = 35,3460
+3. $$n = \frac{\log 4}{\log 1{,}04} = 35{,}3460$$
 
 ## Resultado
 

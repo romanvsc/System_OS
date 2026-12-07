@@ -8,19 +8,22 @@ Se invierten $ 10.000 al 1 % mensual de interés compuesto durante 12 meses. Cal
 
 ## Datos
 
-- C = 10.000
+- $$C = 10.000$$
 - i = 0,01 mensual
-- n = 12
+- $$n = 12$$
 
 ## Fórmula
 
-- `Cn = C · (1 + i)ⁿ`
+$$
+C_n = C \cdot (1 + i)^{n}
+$$
+
 
 ## Resolución paso a paso
 
-1. Factor de capitalización: (1,01)¹² = 1,126825
+1. Factor de capitalización: $$(1{,}01)^{12} = 1{,}126825$$
 
-2. Cn = 10.000 · 1,126825 = 11.268,25
+2. $$C_n = 10.000 \cdot 1{,}126825 = 11.268{,}25$$
 
 ## Resultado
 

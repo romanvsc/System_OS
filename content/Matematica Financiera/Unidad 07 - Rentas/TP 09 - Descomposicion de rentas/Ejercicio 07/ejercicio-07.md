@@ -12,12 +12,18 @@ Determinar el monto final de la renta anterior.
 
 ## Fórmula
 
-- `V = c · (1 – vⁿ)/i · 1/(1+i)ᵗ`
-- `An = Vₓ · (1 + i)ᵗ`
+$$
+V = c \cdot (1 - v^{n})/i \cdot 1/(1+i)^{t}
+$$
+
+$$
+A_n = V_{x} \cdot (1 + i)^{t}
+$$
+
 
 ## Resolución paso a paso
 
-1. A = 260.575,43 · (1,02)²⁰ = 387.201,39
+1. $$A = 260.575{,}43 \cdot (1{,}02)^{20} = 387.201{,}39$$
 
 ## Resultado
 

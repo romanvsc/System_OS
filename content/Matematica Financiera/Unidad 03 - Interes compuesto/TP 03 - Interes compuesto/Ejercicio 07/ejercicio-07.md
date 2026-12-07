@@ -8,21 +8,24 @@ El interés producido por un capital colocado durante 12 meses al 5 % mensual de
 
 ## Datos
 
-- I = 11.937,85
-- i = 0,05
-- n = 12
+- $$I = 11.937{,}85$$
+- $$i = 0{,}05$$
+- $$n = 12$$
 
 ## Fórmula
 
-- `C = I / [(1 + i)ⁿ – 1]`
+$$
+C = I / [(1 + i)^{n} - 1]
+$$
+
 
 ## Resolución paso a paso
 
-1. I = Cn – C = C·(1+i)ⁿ – C = C·[(1+i)ⁿ – 1]
+1. $$I = C_n - C = C \cdot (1+i)^{n} - C = C \cdot [(1+i)^{n} - 1]$$
 
-2. (1,05)¹² – 1 = 0,795856
+2. $$(1{,}05)^{12} - 1 = 0{,}795856$$
 
-3. C = 11.937,85 / 0,795856 = 15.000,01
+3. $$C = \frac{11.937{,}85}{0{,}795856} = 15.000{,}01$$
 
 ## Resultado
 

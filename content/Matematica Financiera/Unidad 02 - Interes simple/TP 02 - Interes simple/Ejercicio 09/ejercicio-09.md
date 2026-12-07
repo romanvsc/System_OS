@@ -8,19 +8,22 @@
 
 ## Datos
 
-- C = 1.950
-- n = 9 meses
-- I = 245,70
+- $$C = 1.950$$
+- $$n = 9$$ meses
+- $$I = 245{,}70$$
 
 ## Fórmula
 
-- `i = I / (C · n)`
+$$
+i = \frac{I}{C \cdot n}
+$$
+
 
 ## Resolución paso a paso
 
-1. i = I / (C·n)
+1. $$i = \frac{I}{C \cdot n}$$
 
-2. i = 245,70 / (1.950 · 9) = 245,70 / 17.550 = 0,0140
+2. $$i = \frac{245{,}70}{1.950 \cdot 9} = \frac{245{,}70}{17.550} = 0{,}0140$$
 
 ## Resultado
 

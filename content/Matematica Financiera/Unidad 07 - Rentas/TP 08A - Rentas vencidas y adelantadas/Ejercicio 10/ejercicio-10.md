@@ -8,18 +8,21 @@ Se necesita alcanzar un fondo de $ 3.000.000 al cabo de 20 meses. Para ello, se 
 
 ## Datos
 
-- A = 3.000.000
-- n = 20
-- i = 0,028
+- $$A = 3.000.000$$
+- $$n = 20$$
+- $$i = 0{,}028$$
 - Adelantada
 
 ## Fórmula
 
-- `C = An/(1 + i) · i/[(1 + i)ⁿ – 1]`
+$$
+C = A_n/(1 + i) \cdot i/[(1 + i)^{n} - 1]
+$$
+
 
 ## Resolución paso a paso
 
-1. c = 3.000.000 / 1,028 · 0,028 / [(1,028)²⁰ – 1] = 110.833,60
+1. $$c = \frac{3.000.000}{1{,}028} \cdot 0{,}028 / [(1{,}028)^{20} - 1] = 110.833{,}60$$
 
 ## Resultado
 

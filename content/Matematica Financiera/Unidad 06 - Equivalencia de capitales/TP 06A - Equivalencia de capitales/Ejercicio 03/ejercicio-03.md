@@ -14,15 +14,18 @@ El Sr. A le debe al Sr. B una deuda documentada en tres pagos de $ 2.000, $ 3.00
 
 ## Fórmula
 
-- `n = (1 – V / Cn) · 1/d`
+$$
+n = (1 - \frac{V}{C_n}) \cdot 1/d
+$$
+
 
 ## Resolución paso a paso
 
-1. Valores actuales: 2.000·0,96 + 3.000·0,94 + 4.000·0,92 = 1.920 + 2.820 + 3.680 = 8.420,00
+1. Valores actuales: $$2.000 \cdot 0{,}96 + 3.000 \cdot 0{,}94 + 4.000 \cdot 0{,}92 = 1.920 + 2.820 + 3.680 = 8.420{,}00$$
 
-2. 10.000·(1 – 0,02·n) = 8.420,00 → 1 – 0,02n = 0,842
+2. $$10.000 \cdot (1 - 0{,}02 \cdot n) = 8.420{,}00$$ → $$1 - 0{,}02n = 0{,}842$$
 
-3. n = (1 – 0,842) / 0,02 = 7,9 meses
+3. $$n = \frac{1 - 0{,}842}{0{,}02} = 7{,}9$$ meses
 
 4. 0,9 mes · 30 días = 27 días.
 

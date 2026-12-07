@@ -2,7 +2,10 @@ import { memo, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import Markdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import remarkMath from 'remark-math'
+import rehypeKatex from 'rehype-katex'
 import rehypeHighlight from 'rehype-highlight'
+import 'katex/dist/katex.min.css'
 import type { Element } from 'hast'
 import { fileUrl } from '../lib/api.ts'
 import { docRoute } from '../lib/subject.ts'
@@ -75,7 +78,12 @@ export const MarkdownView = memo(function MarkdownView({ subject, docPath, title
 
   return (
     <div className="prose-read">
-      <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSections, [rehypeHighlight, { detect: false }]]} components={components}>
+      {/* Fórmulas con $$…$$ (en línea o en bloque). Un solo $ queda como signo de pesos: "$ 5.200". */}
+      <Markdown
+        remarkPlugins={[remarkGfm, [remarkMath, { singleDollarTextMath: false }]]}
+        rehypePlugins={[rehypeKatex, rehypeSections, [rehypeHighlight, { detect: false }]]}
+        components={components}
+      >
         {markdown}
       </Markdown>
     </div>

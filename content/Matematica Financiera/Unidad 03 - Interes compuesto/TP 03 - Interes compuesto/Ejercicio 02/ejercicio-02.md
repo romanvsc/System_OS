@@ -8,19 +8,22 @@ En el problema anterior, hallar la tasa única que hubiera producido el mismo mo
 
 ## Datos
 
-- C = 21.951,42
-- Cn = 40.000
-- n = 10 meses
+- $$C = 21.951{,}42$$
+- $$C_n = 40.000$$
+- $$n = 10$$ meses
 
 ## Fórmula
 
-- `i = (Cn / C)^(1/n) – 1`
+$$
+i = (\frac{C_n}{C})^{1/n} - 1
+$$
+
 
 ## Resolución paso a paso
 
-1. i = (Cn / C)^(1/n) – 1 = (1,822206)^(1/10) – 1
+1. $$i = (\frac{C_n}{C})^{1/n} - 1 = (1{,}822206)^{1/10} - 1$$
 
-2. i = 0,061842
+2. $$i = 0{,}061842$$
 
 ## Resultado
 

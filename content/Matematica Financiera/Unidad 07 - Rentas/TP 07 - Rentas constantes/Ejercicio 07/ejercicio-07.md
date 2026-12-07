@@ -8,14 +8,20 @@ Completar los espacios en blanco en el siguiente cuadro (rentas perpetuas sin de
 
 ## Fórmula
 
-- `V = c / i`
-- `V = c / i · (1 + i)`
+$$
+V = \frac{c}{i}
+$$
+
+$$
+V = \frac{c}{i} \cdot (1 + i)
+$$
+
 
 ## Resolución paso a paso
 
 1. El PDF del aula virtual termina en el enunciado: el cuadro está en la página siguiente del libro y no se subió.
 
-2. Fórmulas para resolverlo cuando lo tengas: vencida V = c/i, c = V·i, i = c/V; adelantada V = c/i · (1 + i).
+2. Fórmulas para resolverlo cuando lo tengas: vencida $$V = c/i$$, $$c = V \cdot i$$, $$i = c/V$$; adelantada $$V = c/i \cdot (1 + i)$$.
 
 ## Resultado
 

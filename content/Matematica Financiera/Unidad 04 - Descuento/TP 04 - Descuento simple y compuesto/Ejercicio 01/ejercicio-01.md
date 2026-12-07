@@ -8,19 +8,22 @@ Un documento de $ 10.000 se descuenta 90 días antes de vencer al 30 % de inter�
 
 ## Datos
 
-- Cn = 10.000
+- $$C_n = 10.000$$
 - d = 0,30 anual
-- n = 90/365
+- $$n = 90/365$$
 
 ## Fórmula
 
-- `V = Cn · (1 – d · n)`
+$$
+V = C_n \cdot (1 - d \cdot n)
+$$
+
 
 ## Resolución paso a paso
 
-1. Factor de actualización: 1 – 0,30 · 90/365 = 0,926027
+1. Factor de actualización: $$1 - 0{,}30 \cdot 90/365 = 0{,}926027$$
 
-2. V = 10.000 · 0,926027 = 9.260,27
+2. $$V = 10.000 \cdot 0{,}926027 = 9.260{,}27$$
 
 3. Descuento D = 10.000 – 9.260,27 = 739,73
 

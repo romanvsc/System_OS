@@ -15,18 +15,28 @@ Una deuda de $ 15.000 se financia mediante la emisión de dos pagarés a 2 y 4 m
 
 ## Fórmula
 
-- `Simple: C = Cn / (1 + i · n)`
-- `Compuesto: C = Cn / (1 + i)ⁿ`
+**Simple**
+
+$$
+C = \frac{C_n}{1 + i \cdot n}
+$$
+
+**Compuesto**
+
+$$
+C = \frac{C_n}{(1 + i)^{n}}
+$$
+
 
 ## Resolución paso a paso
 
 1. Se valúa todo en el momento 0: la deuda = suma de los valores actuales de los pagarés.
 
-2. a) Simple: 15.000 = X / (1 + 0,025·2) + 0,5X / (1 + 0,025·4) = X · (0,952381 + 0,454545) = 1,406926 X
+2. a) Simple: $$15.000 = \frac{X}{1 + 0{,}025 \cdot 2} + \frac{0{,}5X}{1 + 0{,}025 \cdot 4} = X \cdot (0{,}952381 + 0{,}454545) = 1{,}406926 X$$
 
 3. X = 15.000 / 1,406926 = 10.661,54 y X/2 = 5.330,77
 
-4. b) Compuesto: 15.000 = X / 1,025² + 0,5X / 1,025⁴ = X · (0,951814 + 0,452975) = 1,404790 X
+4. b) Compuesto: $$15.000 = \frac{X}{1{,}025^{2}} + \frac{0{,}5X}{1{,}025^{4}} = X \cdot (0{,}951814 + 0{,}452975) = 1{,}404790 X$$
 
 5. X = 15.000 / 1,404790 = 10.677,75 y X/2 = 5.338,88
 

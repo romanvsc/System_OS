@@ -8,18 +8,23 @@ Un contrato de alquiler estipula el pago de $ 120.000 por mes de forma anticipad
 
 ## Datos
 
-- c = 120.000
-- n = 6
-- i = 0,04
+- $$c = 120.000$$
+- $$n = 6$$
+- $$i = 0{,}04$$
 - Adelantada
 
 ## Fórmula
 
-- `VA adelantada: V = c · (1 – vⁿ)/i · (1 + i)`
+**VA adelantada**
+
+$$
+V = c \cdot (1 - v^{n})/i \cdot (1 + i)
+$$
+
 
 ## Resolución paso a paso
 
-1. V = 120.000 · (1 – 1,04⁻⁶)/0,04 · 1,04 = 120.000 · 5,242137 · 1,04 = 654.218,68
+1. $$V = 120.000 \cdot (1 - 1{,}04^{-6})/0{,}04 \cdot 1{,}04 = 120.000 \cdot 5{,}242137 \cdot 1{,}04 = 654.218{,}68$$
 
 ## Resultado
 

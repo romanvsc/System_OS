@@ -15,18 +15,28 @@ Debo pagar $ 3.000 dentro de 2 meses y $ 5.000 dentro de 7 meses en una operaci�
 
 ## Fórmula
 
-- `Capitalización: Cn = V · (1 – d)⁻ⁿ`
-- `Actualización: V = Cn · (1 – d)ⁿ`
+**Capitalización**
+
+$$
+C_n = V \cdot (1 - d)^{-n}
+$$
+
+**Actualización**
+
+$$
+V = C_n \cdot (1 - d)^{n}
+$$
+
 
 ## Resolución paso a paso
 
 1. Fecha de valuación: mes 4. El pago del mes 2 se capitaliza 2 meses con (1 – d)⁻ⁿ; el del mes 7 se descuenta 3 meses con (1 – d)ⁿ.
 
-2. 3.000 / 0,94² = 3.395,20
+2. $$\frac{3.000}{0{,}94^{2}} = 3.395{,}20$$
 
-3. 5.000 · 0,94³ = 4.152,92
+3. $$5.000 \cdot 0{,}94^{3} = 4.152{,}92$$
 
-4. X = 7.548,12
+4. $$X = 7.548{,}12$$
 
 ## Resultado
 

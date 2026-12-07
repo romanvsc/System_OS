@@ -12,12 +12,18 @@
 
 ## Fórmula
 
-- `V = c · (1 – vⁿ)/i · 1/(1+i)ᵗ`
-- `An = Vₓ · (1 + i)ᵗ`
+$$
+V = c \cdot (1 - v^{n})/i \cdot 1/(1+i)^{t}
+$$
+
+$$
+A_n = V_{x} \cdot (1 + i)^{t}
+$$
+
 
 ## Resolución paso a paso
 
-1. V(3) = V(0) · (1,02)³ = 51.211,15 · 1,061208 = 54.345,68
+1. $$V(3) = V(0) \cdot (1{,}02)^{3} = 51.211{,}15 \cdot 1{,}061208 = 54.345{,}68$$
 
 2. Interpretación: en el momento 3 el valor incluye las cuotas 1 a 3 capitalizadas y las cuotas 4 a 9 actualizadas.
 

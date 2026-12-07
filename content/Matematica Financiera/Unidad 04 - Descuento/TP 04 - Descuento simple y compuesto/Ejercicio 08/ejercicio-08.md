@@ -8,19 +8,22 @@ Dado un documento de valor nominal $ 7.291, cuyo valor actual, 4 trimestres ante
 
 ## Datos
 
-- Cn = 7.291
-- V = 5.000
-- n = 4 trimestres
+- $$C_n = 7.291$$
+- $$V = 5.000$$
+- $$n = 4$$ trimestres
 
 ## Fórmula
 
-- `d = 1 – (V / Cn)^(1/n)`
+$$
+d = 1 - (\frac{V}{C_n})^{1/n}
+$$
+
 
 ## Resolución paso a paso
 
-1. d = 1 – (5.000 / 7.291)^(1/4) = 1 – 0,910009 = 0,0900
+1. $$d = 1 - (\frac{5.000}{7.291})^{1/4} = 1 - 0{,}910009 = 0{,}0900$$
 
-2. D = 7.291 – 5.000 = 2.291
+2. $$D = 7.291 - 5.000 = 2.291$$
 
 ## Resultado
 

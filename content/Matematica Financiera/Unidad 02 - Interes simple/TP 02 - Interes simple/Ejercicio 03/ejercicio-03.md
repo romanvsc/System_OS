@@ -8,19 +8,22 @@ Calcular el interés producido por $ 9.750, colocados durante 120 días al 6,5 %
 
 ## Datos
 
-- C = 9.750
+- $$C = 9.750$$
 - i = 0,065 anual
-- n = 120/365 años
+- $$n = 120/365$$ años
 
 ## Fórmula
 
-- `I = C · i · n   ·   Cn = C · (1 + i · n)`
+$$
+I = C \cdot i \cdot n \cdot C_n = C \cdot (1 + i \cdot n)
+$$
+
 
 ## Resolución paso a paso
 
-1. n = 120/365 = 0,328767 años
+1. $$n = 120/365 = 0{,}328767$$ años
 
-2. I = 9.750 · 0,065 · 120/365 = 208,36
+2. $$I = 9.750 \cdot 0{,}065 \cdot 120/365 = 208{,}36$$
 
 ## Resultado
 

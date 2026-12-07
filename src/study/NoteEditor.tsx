@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import Markdown from 'react-markdown'
+import remarkMath from 'remark-math'
+import rehypeKatex from 'rehype-katex'
+import 'katex/dist/katex.min.css'
 import remarkGfm from 'remark-gfm'
 import { useQueryClient } from '@tanstack/react-query'
 import { Link2, Trash2 } from 'lucide-react'
@@ -167,7 +170,7 @@ export function NoteEditor({ note, subjects, onDeleted }: { note: Note; subjects
             </>
           ) : body.trim() ? (
             <div className="prose-read">
-              <Markdown remarkPlugins={[remarkGfm]}>{body}</Markdown>
+              <Markdown remarkPlugins={[remarkGfm, [remarkMath, { singleDollarTextMath: false }]]} rehypePlugins={[rehypeKatex]}>{body}</Markdown>
             </div>
           ) : (
             <p className="text-sm text-ink-3">Nada para mostrar todavía.</p>

@@ -10,20 +10,23 @@ Para reunir $ 20.000 dentro de 10 meses, hoy se depositan $ 8.000 al 6 % mensual
 
 - Meta: 20.000 en el mes 10
 - Hoy: 8.000
-- i = 0,06
+- $$i = 0{,}06$$
 - Depósito X en el mes 5
 
 ## Fórmula
 
-- `Cn = C · (1 + i)ⁿ`
+$$
+C_n = C \cdot (1 + i)^{n}
+$$
+
 
 ## Resolución paso a paso
 
-1. 8.000 · 1,06¹⁰ + X · 1,06⁵ = 20.000
+1. $$8.000 \cdot 1{,}06^{10} + X \cdot 1{,}06^{5} = 20.000$$
 
-2. 14.326,78 + 1,338226 X = 20.000
+2. $$14.326{,}78 + 1{,}338226 X = 20.000$$
 
-3. X = 5.673,22 / 1,338226 = 4.239,36
+3. $$X = \frac{5.673{,}22}{1{,}338226} = 4.239{,}36$$
 
 ## Resultado
 

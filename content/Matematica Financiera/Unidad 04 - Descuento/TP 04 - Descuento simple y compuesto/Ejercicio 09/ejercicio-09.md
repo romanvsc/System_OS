@@ -8,17 +8,20 @@ Calcular el valor actual de un documento de $ 3.000, descontado por el régimen 
 
 ## Datos
 
-- Cn = 3.000
+- $$C_n = 3.000$$
 - d = 0,03 mensual
-- n = 2
+- $$n = 2$$
 
 ## Fórmula
 
-- `V = Cn · (1 – d)ⁿ`
+$$
+V = C_n \cdot (1 - d)^{n}
+$$
+
 
 ## Resolución paso a paso
 
-1. V = 3.000 · (1 – 0,03)² = 3.000 · 0,9409 = 2.822,70
+1. $$V = 3.000 \cdot (1 - 0{,}03)^{2} = 3.000 \cdot 0{,}9409 = 2.822{,}70$$
 
 ## Resultado
 

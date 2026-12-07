@@ -8,19 +8,22 @@ Una deuda de $ 500.000 se cancela mediante el pago de cuotas mensuales vencidas 
 
 ## Datos
 
-- V = 500.000
-- c = 62.100
-- i = 0,035
+- $$V = 500.000$$
+- $$c = 62.100$$
+- $$i = 0{,}035$$
 
 ## Fórmula
 
-- `n = –log(1 – V · i / c) / log(1 + i)`
+$$
+n = -\frac{\log(1 - V \cdot \frac{i}{c})}{\log(1 + i)}
+$$
+
 
 ## Resolución paso a paso
 
-1. V·i/c = 500.000 · 0,035 / 62.100 = 0,281804
+1. $$V \cdot i/c = 500.000 \cdot \frac{0{,}035}{62.100} = 0{,}281804$$
 
-2. n = –log(1 – 0,281804) / log 1,035 = 9,6220
+2. $$n = -\frac{\log(1 - 0{,}281804)}{\log 1{,}035} = 9{,}6220$$
 
 ## Resultado
 

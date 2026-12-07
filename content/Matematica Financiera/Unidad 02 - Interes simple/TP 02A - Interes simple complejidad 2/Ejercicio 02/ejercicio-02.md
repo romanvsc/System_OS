@@ -15,19 +15,22 @@ Dos personas concurren a un banco y depositan entre ambas $ 120.000 por 10 meses
 
 ## Fórmula
 
-- `I = C · i · n   ·   Cn = C · (1 + i · n)`
+$$
+I = C \cdot i \cdot n \cdot C_n = C \cdot (1 + i \cdot n)
+$$
+
 
 ## Resolución paso a paso
 
-1. Factores: 1 + 0,06·10 = 1,6 y 1 + 0,07·10 = 1,7.
+1. Factores: $$1 + 0{,}06 \cdot 10 = 1{,}6$$ y $$1 + 0{,}07 \cdot 10 = 1{,}7.$$
 
 2. Sistema: x + y = 120.000 ; 1,6x + 1,7y = 195.000.
 
-3. Reemplazando y = 120.000 – x: 1,6x + 204.000 – 1,7x = 195.000 → –0,1x = –9.000.
+3. Reemplazando y = $$120.000 - x$$: $$1{,}6x + 204.000 - 1{,}7x = 195.000$$ → $$-0{,}1x = -9.000.$$
 
 4. x = 90.000,00 (al 6 %) y y = 30.000,00 (al 7 %).
 
-5. Montos: 90.000,00 · 1,6 = 144.000,00 y 30.000,00 · 1,7 = 51.000,00.
+5. Montos: $$90.000{,}00 \cdot 1{,}6 = 144.000{,}00$$ y $$30.000{,}00 \cdot 1{,}7 = 51.000{,}00.$$
 
 ## Resultado
 

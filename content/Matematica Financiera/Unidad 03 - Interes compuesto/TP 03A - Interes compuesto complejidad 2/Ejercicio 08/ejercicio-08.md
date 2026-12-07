@@ -10,19 +10,22 @@ Un señor coloca un capital al 5 % mensual de interés compuesto con la intenci�
 
 - Retiro 300 en el mes 3
 - Depósito X en el mes 8
-- i = 0,05
+- $$i = 0{,}05$$
 
 ## Fórmula
 
-- `Cn = C · (1 + i)ⁿ`
+$$
+C_n = C \cdot (1 + i)^{n}
+$$
+
 
 ## Resolución paso a paso
 
 1. No hace falta conocer el capital: el depósito tiene que compensar, en el mes 12, lo que se perdió por el retiro.
 
-2. X · 1,05⁴ = 300 · 1,05⁹ → X = 300 · 1,05⁵
+2. $$X \cdot 1{,}05^{4} = 300 \cdot 1{,}05^{9}$$ → $$X = 300 \cdot 1{,}05^{5}$$
 
-3. X = 300 · 1,276282 = 382,88
+3. $$X = 300 \cdot 1{,}276282 = 382{,}88$$
 
 ## Resultado
 

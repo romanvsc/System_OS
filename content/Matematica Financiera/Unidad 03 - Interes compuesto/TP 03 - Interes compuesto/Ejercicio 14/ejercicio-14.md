@@ -8,17 +8,20 @@ Una inversión de $ 10.000 permitió obtener $ 42.680,90 de monto, colocado al 4
 
 ## Datos
 
-- C = 10.000
-- Cn = 42.680,90
-- i = 0,04
+- $$C = 10.000$$
+- $$C_n = 42.680{,}90$$
+- $$i = 0{,}04$$
 
 ## Fórmula
 
-- `n = (log Cn – log C) / log(1 + i)`
+$$
+n = \frac{\log C_n - \log C}{\log(1 + i)}
+$$
+
 
 ## Resolución paso a paso
 
-1. n = (log 42.680,90 – log 10.000) / log 1,04 = 0,630234 / 0,017033 = 37,000
+1. $$n = \frac{\log 42.680{,}90 - \log 10.000}{\log 1{,}04} = \frac{0{,}630234}{0{,}017033} = 37{,}000$$
 
 ## Resultado
 

@@ -12,14 +12,20 @@ Se desea saber el valor final de la renta anterior.
 
 ## Fórmula
 
-- `V = c · (1 – vⁿ)/i · 1/(1+i)ᵗ`
-- `An = Vₓ · (1 + i)ᵗ`
+$$
+V = c \cdot (1 - v^{n})/i \cdot 1/(1+i)^{t}
+$$
+
+$$
+A_n = V_{x} \cdot (1 + i)^{t}
+$$
+
 
 ## Resolución paso a paso
 
-1. Se lleva el valor actual al momento 9: A = 51.211,15 · (1,02)⁹ = 61.202,06
+1. Se lleva el valor actual al momento 9: $$A = 51.211{,}15 \cdot (1{,}02)^{9} = 61.202{,}06$$
 
-2. Por bloques da lo mismo: 5.000·s(3)·1,02⁶ + 6.000·s(3)·1,02³ + 8.000·s(3) = 61.202,06
+2. Por bloques da lo mismo: $$5.000 \cdot s(3) \cdot 1{,}02^{6} + 6.000 \cdot s(3) \cdot 1{,}02^{3} + 8.000 \cdot s(3) = 61.202{,}06$$
 
 ## Resultado
 

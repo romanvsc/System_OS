@@ -8,22 +8,25 @@ En un régimen simple de interés, se depositó un capital de $ 10.000 al 5 % me
 
 ## Datos
 
-- C = 10.000
+- $$C = 10.000$$
 - i = 0,05 mensual
-- n = 12 meses
+- $$n = 12$$ meses
 - Retiro de 500 en el mes 6
 
 ## Fórmula
 
-- `I = C · i · n   ·   Cn = C · (1 + i · n)`
+$$
+I = C \cdot i \cdot n \cdot C_n = C \cdot (1 + i \cdot n)
+$$
+
 
 ## Resolución paso a paso
 
-1. Monto sin retiro: Cn = 10.000 · (1 + 0,05 · 12) = 10.000 · 1,6 = 16.000,00
+1. Monto sin retiro: $$C_n = 10.000 \cdot (1 + 0{,}05 \cdot 12) = 10.000 \cdot 1{,}6 = 16.000{,}00$$
 
 2. El retiro de $ 500 a los 6 meses deja de producir interés por los 6 meses restantes. Llevado al mes 12, ese retiro "vale" 500 · (1 + 0,05 · 6) = 650.
 
-3. Monto con retiro: 16.000,00 – 650 = 15.350,00
+3. Monto con retiro: $$16.000{,}00 - 650 = 15.350{,}00$$
 
 ## Resultado
 

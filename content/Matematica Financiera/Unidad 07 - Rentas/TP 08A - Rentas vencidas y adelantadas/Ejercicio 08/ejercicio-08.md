@@ -8,18 +8,23 @@ Una empresa deposita $ 85.000 al inicio de cada mes en un fondo de inversión qu
 
 ## Datos
 
-- c = 85.000
-- n = 12
-- i = 0,02
+- $$c = 85.000$$
+- $$n = 12$$
+- $$i = 0{,}02$$
 - Adelantada
 
 ## Fórmula
 
-- `VF adelantada: A = c · [(1+i)ⁿ – 1]/i · (1 + i)`
+**VF adelantada**
+
+$$
+A = c \cdot [(1+i)^{n} - 1]/i \cdot (1 + i)
+$$
+
 
 ## Resolución paso a paso
 
-1. A = 85.000 · [(1,02)¹² – 1]/0,02 · 1,02 = 85.000 · 13,412090 · 1,02 = 1.162.828,18
+1. $$A = 85.000 \cdot [(1{,}02)^{12} - 1]/0{,}02 \cdot 1{,}02 = 85.000 \cdot 13{,}412090 \cdot 1{,}02 = 1.162.828{,}18$$
 
 ## Resultado
 

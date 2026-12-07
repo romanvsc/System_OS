@@ -13,8 +13,14 @@ Se desea saber el valor actual de una renta variable temporaria que consta de 9 
 
 ## Fórmula
 
-- `V = c · (1 – vⁿ)/i · 1/(1+i)ᵗ`
-- `An = Vₓ · (1 + i)ᵗ`
+$$
+V = c \cdot (1 - v^{n})/i \cdot 1/(1+i)^{t}
+$$
+
+$$
+A_n = V_{x} \cdot (1 + i)^{t}
+$$
+
 
 ## Resolución paso a paso
 
@@ -22,9 +28,9 @@ Se desea saber el valor actual de una renta variable temporaria que consta de 9 
 
 |Bloque|Cuota|Cant.|Diferido t|Cálculo|Valor en 0|
 |---|---|---|---|---|---|
-|Cuotas 1–3|5.000,00|3|0|5.000,00·(1 – v^3)/0,020|14.419,42|
-|Cuotas 4–6|6.000,00|3|3|6.000,00·(1 – v^3)/0,020·1/(1+i)^3|16.305,29|
-|Cuotas 7–9|8.000,00|3|6|8.000,00·(1 – v^3)/0,020·1/(1+i)^6|20.486,45|
+|Cuotas 1–3|5.000,00|3|0|$$5.000{,}00 \cdot (1 - v^3)/0{,}020$$|14.419,42|
+|Cuotas 4–6|6.000,00|3|3|$$6.000{,}00 \cdot (1 - v^3)/0{,}020 \cdot 1/(1+i)^3$$|16.305,29|
+|Cuotas 7–9|8.000,00|3|6|$$8.000{,}00 \cdot (1 - v^3)/0{,}020 \cdot 1/(1+i)^6$$|20.486,45|
 
 2. Valor actual = 51.211,15
 

@@ -13,8 +13,14 @@ Se desea saber el valor actual de una renta variable temporaria que consta de 12
 
 ## Fórmula
 
-- `V = c · (1 – vⁿ)/i · 1/(1+i)ᵗ`
-- `An = Vₓ · (1 + i)ᵗ`
+$$
+V = c \cdot (1 - v^{n})/i \cdot 1/(1+i)^{t}
+$$
+
+$$
+A_n = V_{x} \cdot (1 + i)^{t}
+$$
+
 
 ## Resolución paso a paso
 
@@ -22,11 +28,11 @@ Se desea saber el valor actual de una renta variable temporaria que consta de 12
 
 |Bloque|Cuota|Cant.|Diferido t|Cálculo|Valor en 0|
 |---|---|---|---|---|---|
-|Cuotas 1–3|6.500,00|3|0|6.500,00·(1 – v^3)/0,030|18.385,97|
-|Cuota 4|7.000,00|1|3|7.000,00·(1 – v^1)/0,030·1/(1+i)^3|6.219,41|
-|Cuota 5|7.000,00|1|4|7.000,00·(1 – v^1)/0,030·1/(1+i)^4|6.038,26|
-|Cuotas 6–8|8.000,00|3|5|8.000,00·(1 – v^3)/0,030·1/(1+i)^5|19.519,88|
-|Cuotas 9–12|9.000,00|4|8|9.000,00·(1 – v^4)/0,030·1/(1+i)^8|26.408,81|
+|Cuotas 1–3|6.500,00|3|0|$$6.500{,}00 \cdot (1 - v^3)/0{,}030$$|18.385,97|
+|Cuota 4|7.000,00|1|3|$$7.000{,}00 \cdot (1 - v^1)/0{,}030 \cdot 1/(1+i)^3$$|6.219,41|
+|Cuota 5|7.000,00|1|4|$$7.000{,}00 \cdot (1 - v^1)/0{,}030 \cdot 1/(1+i)^4$$|6.038,26|
+|Cuotas 6–8|8.000,00|3|5|$$8.000{,}00 \cdot (1 - v^3)/0{,}030 \cdot 1/(1+i)^5$$|19.519,88|
+|Cuotas 9–12|9.000,00|4|8|$$9.000{,}00 \cdot (1 - v^4)/0{,}030 \cdot 1/(1+i)^8$$|26.408,81|
 
 2. Valor actual = 76.572,33
 

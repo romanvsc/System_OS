@@ -8,20 +8,23 @@ Un capital colocado durante 5 meses produce un monto de $ 6.250, mientras que, s
 
 ## Datos
 
-- C(1 + 5i) = 6.250
-- C(1 + 9i) = 7.250
+- $$C(1 + 5i) = 6.250$$
+- $$C(1 + 9i) = 7.250$$
 
 ## Fórmula
 
-- `I = C · i · n   ·   Cn = C · (1 + i · n)`
+$$
+I = C \cdot i \cdot n \cdot C_n = C \cdot (1 + i \cdot n)
+$$
+
 
 ## Resolución paso a paso
 
-1. Restando las ecuaciones: 4 C·i = 1.000 → C·i = 250 (interés de un mes).
+1. Restando las ecuaciones: $$4 C \cdot i = 1.000$$ → $$C \cdot i = 250$$ (interés de un mes).
 
-2. Reemplazando en la primera: C + 5·250 = 6.250 → C = 5.000.
+2. Reemplazando en la primera: $$C + 5 \cdot 250 = 6.250$$ → $$C = 5.000.$$
 
-3. i = 250 / 5.000 = 0,05.
+3. $$i = \frac{250}{5.000} = 0{,}05.$$
 
 ## Resultado
 

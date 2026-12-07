@@ -8,19 +8,22 @@ El interés producido por una inversión realizada hace 30 días es de $ 98,63. 
 
 ## Datos
 
-- I = 98,63
+- $$I = 98{,}63$$
 - i = 0,05 anual
-- n = 30/365
+- $$n = 30/365$$
 
 ## Fórmula
 
-- `C = I / (i · n)`
+$$
+C = \frac{I}{i \cdot n}
+$$
+
 
 ## Resolución paso a paso
 
-1. i·n = 0,05 · 30/365 = 0,00410959
+1. $$i \cdot n = 0{,}05 \cdot 30/365 = 0{,}00410959$$
 
-2. C = 98,63 / 0,00410959 = 23.999,97
+2. $$C = \frac{98{,}63}{0{,}00410959} = 23.999{,}97$$
 
 ## Resultado
 

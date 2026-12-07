@@ -12,12 +12,18 @@ Sacar el valor final de la renta anterior.
 
 ## Fórmula
 
-- `V = c · (1 – vⁿ)/i · 1/(1+i)ᵗ`
-- `An = Vₓ · (1 + i)ᵗ`
+$$
+V = c \cdot (1 - v^{n})/i \cdot 1/(1+i)^{t}
+$$
+
+$$
+A_n = V_{x} \cdot (1 + i)^{t}
+$$
+
 
 ## Resolución paso a paso
 
-1. A = 111.163,91 · (1,02)¹² = 140.982,72
+1. $$A = 111.163{,}91 \cdot (1{,}02)^{12} = 140.982{,}72$$
 
 ## Resultado
 

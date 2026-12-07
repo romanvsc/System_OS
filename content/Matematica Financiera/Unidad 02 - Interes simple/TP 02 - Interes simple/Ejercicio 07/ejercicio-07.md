@@ -8,21 +8,24 @@
 
 ## Datos
 
-- C = 9.100
-- I = C/2 = 4.550
+- $$C = 9.100$$
+- $$I = C/2 = 4.550$$
 - i = 0,025 mensual
 
 ## Fórmula
 
-- `n = I / (C · i)`
+$$
+n = \frac{I}{C \cdot i}
+$$
+
 
 ## Resolución paso a paso
 
-1. n = I / (C·i)
+1. $$n = \frac{I}{C \cdot i}$$
 
-2. n = 4.550 / (9.100 · 0,025) = 4.550 / 227,50 = 20,00 meses
+2. $$n = \frac{4.550}{9.100 \cdot 0{,}025} = \frac{4.550}{227{,}50} = 20{,}00$$ meses
 
-3. Observación: como I = C/2, n = 0,5 / 0,025 sin importar el capital.
+3. Observación: como $$I = C/2$$, n = 0,5 / 0,025 sin importar el capital.
 
 ## Resultado
 

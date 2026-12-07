@@ -8,19 +8,22 @@ Calcular dentro de cuántos días vence un documento firmado de $ 4.500 si, por 
 
 ## Datos
 
-- Cn = 4.500
-- V = 4.384,73
+- $$C_n = 4.500$$
+- $$V = 4.384{,}73$$
 - d = 0,17 anual
 
 ## Fórmula
 
-- `n = (1 – V / Cn) · 1/d`
+$$
+n = (1 - \frac{V}{C_n}) \cdot 1/d
+$$
+
 
 ## Resolución paso a paso
 
-1. n = (1 – V/Cn) · 1/d = (1 – 0,974384) / 0,17 = 0,150680 años
+1. $$n = (1 - V/C_n) \cdot 1/d = \frac{1 - 0{,}974384}{0{,}17} = 0{,}150680$$ años
 
-2. En días: · 365 = 55,00
+2. En días: $$\cdot 365 = 55{,}00$$
 
 ## Resultado
 

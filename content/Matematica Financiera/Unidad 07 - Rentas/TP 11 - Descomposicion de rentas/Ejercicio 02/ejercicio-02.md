@@ -12,12 +12,18 @@ Se desea saber el valor final de la renta anterior.
 
 ## Fórmula
 
-- `V = c · (1 – vⁿ)/i · 1/(1+i)ᵗ`
-- `An = Vₓ · (1 + i)ᵗ`
+$$
+V = c \cdot (1 - v^{n})/i \cdot 1/(1+i)^{t}
+$$
+
+$$
+A_n = V_{x} \cdot (1 + i)^{t}
+$$
+
 
 ## Resolución paso a paso
 
-1. A = 138.067,62 · (1 + 0,03)^18 = 235.050,88
+1. $$A = 138.067{,}62 \cdot (1 + 0{,}03)^18 = 235.050{,}88$$
 
 ## Resultado
 

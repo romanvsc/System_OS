@@ -22,6 +22,7 @@
     "@radix-ui/react-tooltip": "^1.4.1",
     "@tanstack/react-query": "^5.107.1",
     "cmdk": "^1.1.1",
+    "katex": "^0.16.47",
     "lucide-react": "^1.70.0",
     "motion": "^14.11.1",
     "react": "^19.3.1",
@@ -29,7 +30,9 @@
     "react-markdown": "^10.1.0",
     "react-router": "^8.5.1",
     "rehype-highlight": "^7.0.2",
+    "rehype-katex": "^7.0.1",
     "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
     "zustand": "^5.1.0"
   },
   "devDependencies": {

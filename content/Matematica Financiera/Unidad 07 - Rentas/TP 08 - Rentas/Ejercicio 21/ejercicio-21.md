@@ -8,17 +8,20 @@ Un coche cuesta 12.000 euros. Nos conceden un préstamo para pagarlo en 48 mensu
 
 ## Datos
 
-- V = 12.000
-- n = 48
-- i = 0,06/12 = 0,005
+- $$V = 12.000$$
+- $$n = 48$$
+- $$i = 0{,}06/12 = 0{,}005$$
 
 ## Fórmula
 
-- `C = V · i / (1 – vⁿ)`
+$$
+C = V \cdot \frac{i}{1 - v^{n}}
+$$
+
 
 ## Resolución paso a paso
 
-1. c = 12.000 · 0,005 / (1 – 1,005⁻⁴⁸) = 281,82
+1. $$c = 12.000 \cdot \frac{0{,}005}{1 - 1{,}005^{-48}} = 281{,}82$$
 
 ## Resultado
 

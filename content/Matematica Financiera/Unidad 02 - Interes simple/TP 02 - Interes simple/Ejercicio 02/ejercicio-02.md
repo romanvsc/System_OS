@@ -8,19 +8,22 @@
 
 ## Datos
 
-- C = 6.500
+- $$C = 6.500$$
 - i = 0,018 mensual
 - n = medio año = 6 meses
 
 ## Fórmula
 
-- `I = C · i · n   ·   Cn = C · (1 + i · n)`
+$$
+I = C \cdot i \cdot n \cdot C_n = C \cdot (1 + i \cdot n)
+$$
+
 
 ## Resolución paso a paso
 
 1. Se adecua el plazo a la tasa: medio año son 6 meses.
 
-2. I = 6.500 · 0,018 · 6 = 702,00
+2. $$I = 6.500 \cdot 0{,}018 \cdot 6 = 702{,}00$$
 
 ## Resultado
 
