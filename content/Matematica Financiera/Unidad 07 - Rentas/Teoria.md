@@ -61,7 +61,9 @@ $$
 V = c \cdot \frac{1 - v^n}{i} \cdot \frac{1}{(1 + i)^t}
 \qquad
 V_0 = \frac{V_x}{(1 + i)^t}
-\qquad
+$$
+
+$$
 A_n = V_x \cdot (1 + i)^t
 \qquad
 V_{(0)} \cdot (1 + i)^n = A_{(n)}
