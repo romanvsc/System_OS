@@ -8,22 +8,40 @@ Calcular dentro de cuántos días vence un documento firmado de $ 4.500 si, por 
 
 ## Datos
 
-- $$C_n = 4.500$$
-- $$V = 4.384{,}73$$
-- d = 0,17 anual
+- Valor nominal: $$C_n = 4.500$$
+- Valor actual cobrado: $$V = 4.384{,}73$$
+- Tasa de descuento: $$d = 0{,}17$$ anual adelantada (17 %)
+- Se busca el plazo en días
 
 ## Fórmula
 
 $$
-n = (1 - \frac{V}{C_n}) \cdot 1/d
+n = \left(1 - \frac{V}{C_n}\right) \cdot \frac{1}{d}
 $$
-
 
 ## Resolución paso a paso
 
-1. $$n = (1 - V/C_n) \cdot 1/d = \frac{1 - 0{,}974384}{0{,}17} = 0{,}150680$$ años
+**1. De dónde sale la fórmula.** De $$V = C_n \cdot (1 - d \cdot n)$$ se pasa $$C_n$$ dividiendo: $$\tfrac{V}{C_n} = 1 - d \cdot n$$. Entonces $$d \cdot n = 1 - \tfrac{V}{C_n}$$, y se pasa d dividiendo.
 
-2. En días: $$\cdot 365 = 55{,}00$$
+**2. Qué parte se descontó.**
+
+$$
+1 - \frac{V}{C_n} = 1 - \frac{4.384{,}73}{4.500} = 1 - 0{,}974384 = 0{,}025616
+$$
+
+Se descontó el 2,56 % del nominal.
+
+**3. Despejar n.** Como la tasa es anual, n sale en años:
+
+$$
+n = \frac{0{,}025616}{0{,}17} = 0{,}150680 \text{ años}
+$$
+
+**4. Pasar a días.**
+
+$$
+0{,}150680 \cdot 365 = 55 \text{ días}
+$$
 
 ## Resultado
 
@@ -31,4 +49,4 @@ Vence en **55 días**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **55 días** y el cálculo da **55 días**: coincide ✓.
+$$4.500 \cdot \left(1 - 0{,}17 \cdot \tfrac{55}{365}\right) = 4.384{,}73$$ ✓. Coincide con la respuesta de la cátedra (**55 días**) ✓.

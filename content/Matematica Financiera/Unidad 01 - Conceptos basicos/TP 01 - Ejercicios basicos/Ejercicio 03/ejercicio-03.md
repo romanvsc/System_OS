@@ -12,18 +12,72 @@ B) Resolver las tres expresiones:
 
 ## Datos
 
-- Las fracciones "apiladas" se leen como fracción de fracción: por ejemplo, 2·(1,05)⁴ sobre 2 es el denominador de (1,02)³.
+- Las fracciones "apiladas" se leen como fracción de fracción. Por ejemplo, en el segundo término de la expresión 1, todo $$\tfrac{2 \cdot 1{,}05^{4}}{2}$$ es el denominador de $$1{,}02^{3}$$.
 
 ## Resolución paso a paso
 
-1. Expresión 1: primer término $$26/9 = 2{,}888889$$; segundo $$\frac{1{,}061208}{1{,}215506} = 0{,}873058$$; tercero 1 / (1,082432 / 1,0609) = 0,980108. Suma = **4,742055**.
+**Método.** Cada expresión tiene tres términos. Se calcula cada uno por separado (primero las potencias, después los paréntesis y al final la división) y después se suman.
 
-2. Expresión 2: primer término $$\frac{21}{7{,}02} = 2{,}991453$$; segundo $$\frac{1{,}194052}{4 \cdot 1{,}061208/3} = 0{,}843887$$; tercero: (1,03)⁴/(1,03)³ = 1,03, entonces 3·1,125509 / 1,03 = 3,278181. Suma = **7,113521**.
+**Expresión 1.**
 
-3. Expresión 3: primer término $$\frac{42}{13{,}05} = 3{,}218391$$; segundo $$\frac{1{,}593848}{4 \cdot 1{,}125509/2} = 0{,}708057$$; tercero: (1,05)³/(1,05)² = 1,05, entonces 2·1,1025 / 1,05 = 2,100000. Suma = **6,026447**.
+$$
+\frac{2 \cdot (13 - 5) + 5 \cdot 2}{3 \cdot (12 - 9)} = \frac{16 + 10}{9} = \frac{26}{9} = 2{,}888889
+$$
+
+$$
+\frac{1{,}02^{3}}{\;\dfrac{2 \cdot 1{,}05^{4}}{2}\;} = \frac{1{,}061208}{1{,}215506} = 0{,}873058
+$$
+
+El 2 de arriba y el de abajo se cancelan.
+
+$$
+\frac{1}{\;\dfrac{1{,}02^{4}}{1{,}03^{2}}\;} = \frac{1{,}03^{2}}{1{,}02^{4}} = \frac{1{,}0609}{1{,}082432} = 0{,}980108
+$$
+
+$$
+2{,}888889 + 0{,}873058 + 0{,}980108 = 4{,}742055
+$$
+
+**Expresión 2.**
+
+$$
+\frac{3 \cdot (4 - 2) + 3 \cdot 5}{1{,}02 + 3 \cdot (5 - 3)} = \frac{6 + 15}{1{,}02 + 6} = \frac{21}{7{,}02} = 2{,}991453
+$$
+
+$$
+\frac{1{,}03^{6}}{\;\dfrac{4 \cdot 1{,}02^{3}}{3}\;} = \frac{1{,}194052}{1{,}414944} = 0{,}843887
+$$
+
+En el tercer término, el denominador es una división de potencias de igual base: $$\tfrac{1{,}03^{4}}{1{,}03^{3}} = 1{,}03^{4-3} = 1{,}03$$.
+
+$$
+\frac{3 \cdot 1{,}03^{4}}{1{,}03} = \frac{3 \cdot 1{,}125509}{1{,}03} = 3{,}278181
+$$
+
+$$
+2{,}991453 + 0{,}843887 + 3{,}278181 = 7{,}113521
+$$
+
+**Expresión 3.**
+
+$$
+\frac{8 \cdot (6 - 2) + 2 \cdot 5}{1{,}05 + 3 \cdot (7 - 3)} = \frac{32 + 10}{1{,}05 + 12} = \frac{42}{13{,}05} = 3{,}218391
+$$
+
+$$
+\frac{1{,}06^{8}}{\;\dfrac{4 \cdot 1{,}03^{4}}{2}\;} = \frac{1{,}593848}{2{,}251018} = 0{,}708057
+$$
+
+$$
+\frac{2 \cdot 1{,}05^{2}}{\;\dfrac{1{,}05^{3}}{1{,}05^{2}}\;} = \frac{2 \cdot 1{,}1025}{1{,}05} = 2{,}1
+$$
+
+$$
+3{,}218391 + 0{,}708057 + 2{,}1 = 6{,}026447
+$$
 
 ## Resultado
 
-$$1) 4{,}7421 \cdot 2) 7{,}1135 \cdot 3) 6{,}0264$$
+1) **4,7421** · 2) **7,1135** · 3) **6,0264**
 
-> **Nota:** Si se interpreta el "2" o "3" de abajo como divisor de toda la fracción en lugar de parte del denominador, el resultado cambia; se tomó la lectura de fracción compuesta del enunciado.
+> **Nota:** Si el "2" o el "3" de abajo se leyera como divisor de toda la fracción, y no como parte del denominador, el resultado cambiaría. Se tomó la lectura de fracción compuesta del enunciado.

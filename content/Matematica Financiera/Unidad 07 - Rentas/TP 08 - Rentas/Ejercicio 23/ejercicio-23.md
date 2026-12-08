@@ -8,27 +8,38 @@ Calcula el valor de la anualidad con la que se amortiza un préstamo de 25.000 e
 
 ## Datos
 
-- $$V = 25.000$$
-- $$n = 6$$
-- $$i = 0{,}10$$
+- Préstamo: $$V = 25.000$$ euros
+- Cantidad de cuotas: $$n = 6$$ anuales, vencidas
+- Tasa: $$i = 0{,}10$$ anual (10 %)
 
 ## Fórmula
 
 $$
-C = V \cdot \frac{i}{1 - v^{n}}
+c = V \cdot \frac{i}{1 - v^{n}}
 $$
 
+**Por qué se usa esta fórmula.** El préstamo se devuelve en cuotas iguales vencidas, así que el importe prestado es el valor actual de todas las cuotas: $$V = c \cdot \dfrac{1 - v^{n}}{i}$$, con $$v^{n} = \dfrac{1}{(1+i)^{n}}$$. Para despejar la cuota se pasa la fracción dividiendo, que es lo mismo que multiplicar por su inversa.
 
 ## Resolución paso a paso
 
-1. $$c = 25.000 \cdot \frac{0{,}10}{1 - 1{,}10^{-6}} = \frac{2.500}{0{,}435526} = 5.740{,}18$$
+**1. Calcular $$v^{n}$$.**
+
+$$
+v^{6} = 1{,}10^{-6} = 0{,}564474 \qquad\qquad 1 - v^{6} = 0{,}435526
+$$
+
+**2. Cuota.** El numerador es $$25.000 \cdot 0{,}10 = 2.500$$:
+
+$$
+c = \frac{2.500}{0{,}435526} = 5.740{,}18
+$$
 
 ## Resultado
 
-La anualidad es de **$ 5.740,18**.
+La anualidad es de **5.740,18 euros**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **$ 5.740,10** y el cálculo da **$ 5.740,18**: coincide ✓.
+El valor actual de las 6 cuotas es $$5.740{,}18 \cdot \tfrac{0{,}435526}{0{,}10} = 25.000$$ ✓. La respuesta de la cátedra es **5.740,10**.
 
-> **Nota:** El cálculo exacto da 5.740,18; el PDF informa 5.740,10 (diferencia de 8 centavos por redondeo).
+> **Nota:** El cálculo exacto da 5.740,18. El PDF informa 5.740,10: la diferencia de 8 centavos es de redondeo.

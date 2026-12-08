@@ -8,23 +8,39 @@
 
 ## Datos
 
-- $$A = 400.000$$
-- $$c = 25.000$$
-- $$i = 0{,}02$$
+- Valor final buscado: $$A = 400.000$$
+- Depósito: $$c = 25.000$$, mensual, vencido
+- Tasa: $$i = 0{,}02$$ mensual (2 %)
+- Se busca la cantidad de depósitos $$n$$
 
 ## Fórmula
 
 $$
-n = \frac{\log(A_n \cdot \frac{i}{C} + 1)}{\log(1 + i)}
+n = \frac{\log\left(\frac{A \cdot i}{c} + 1\right)}{\log(1 + i)}
 $$
 
+**De dónde sale.** De $$A = c \cdot \dfrac{(1+i)^{n} - 1}{i}$$ se despeja $$(1+i)^{n} = \tfrac{A \cdot i}{c} + 1$$, y se aplica logaritmo para bajar n.
 
 ## Resolución paso a paso
 
-1. $$A \cdot i/c + 1 = 400.000 \cdot \frac{0{,}02}{25.000} + 1 = 1{,}320000$$
+**1. Calcular el argumento del logaritmo.**
 
-2. $$n = \frac{\log 1{,}320000}{\log 1{,}02} = 14{,}0199$$
+$$
+\frac{400.000 \cdot 0{,}02}{25.000} + 1 = \frac{8.000}{25.000} + 1 = 1{,}32
+$$
+
+**2. Despejar n.**
+
+$$
+n = \frac{\log 1{,}32}{\log 1{,}02} = \frac{0{,}120574}{0{,}008600} = 14{,}02 \text{ meses}
+$$
+
+**3. Qué significa un n con decimales.** No existen fracciones de cuota. Significa que con la parte entera de n no se llega, y con una cuota más se pasa. En la práctica se pagan las cuotas completas y una última cuota más chica, o se ajusta la última.
 
 ## Resultado
 
-Hacen falta **14,02 meses: 14 cuotas completas y una cuota 15 menor (o se ajusta la última cuota)**.
+Hacen falta **14,02 meses**: 14 depósitos completos y un pequeño ajuste.
+
+## Comprobación
+
+Con 14 depósitos se llega a $$25.000 \cdot \tfrac{1{,}02^{14} - 1}{0{,}02} = 399.348$$. Faltan apenas 652 para los 400.000 ✓. El TP solo trae la respuesta del ejercicio 1.

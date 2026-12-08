@@ -8,24 +8,38 @@ Un señor desea que su hijo reciba $ 500.000 al cumplir 21 años. Para ello, rea
 
 ## Datos
 
-- A = 500.000 a los 21 años
-- i = 0,05 anual
-- Depósitos a los 0, 1, …, 20 años: $$n = 21$$
+- Monto buscado: $$A = 500.000$$ a los 21 años del hijo
+- Tasa: $$i = 0{,}05$$ anual
+- Depósitos anuales iguales desde el nacimiento (edad 0) hasta los 20 años; a los 21 no se deposita
+- Se busca la cuota $$c$$
 
 ## Fórmula
 
 $$
-C = A_n/(1+i) \cdot i/[(1+i)^{n} - 1]
+c = \frac{A}{1+i} \cdot \frac{i}{(1+i)^{n} - 1}
 $$
-
 
 ## Resolución paso a paso
 
-1. Los depósitos van de los 0 a los 20 años (21 depósitos) y el monto se mide a los 21, un período después del último: es el valor final de una renta adelantada.
+**1. Cuántos depósitos hay.** Uno por año, a las edades 0, 1, 2, …, 20: son $$n = 21$$ depósitos.
 
-2. $$[(1{,}05)^{21} - 1]/0{,}05 \cdot 1{,}05 = 37{,}5052$$
+**2. Qué tipo de renta es.** Los 500.000 se miden a los 21 años, un año después del último depósito. Cada depósito queda al principio de su año, así que es el valor final de una renta **adelantada**:
 
-3. $$c = \frac{500.000}{37{,}5052} = 13.331{,}48$$
+$$
+A = c \cdot \frac{(1+i)^{n} - 1}{i} \cdot (1+i)
+$$
+
+**3. Factor de la renta.** Es lo que se junta depositando $ 1 por año:
+
+$$
+\frac{1{,}05^{21} - 1}{0{,}05} \cdot 1{,}05 = \frac{2{,}785963 - 1}{0{,}05} \cdot 1{,}05 = 35{,}7193 \cdot 1{,}05 = 37{,}5052
+$$
+
+**4. Despejar c.**
+
+$$
+c = \frac{500.000}{37{,}5052} = 13.331{,}48
+$$
 
 ## Resultado
 
@@ -33,4 +47,4 @@ Cada depósito es de **$ 13.331,48**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **13.331,48** y el cálculo da **$ 13.331,48**: coincide ✓.
+Deposita en total $$21 \cdot 13.331{,}48 = 279.961$$. El resto, unos 220.000, son intereses ganados ✓. Coincide con la respuesta de la cátedra (**13.331,48**) ✓.

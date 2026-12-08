@@ -8,9 +8,10 @@
 
 ## Datos
 
-- $$C = 9.100$$
-- $$I = C/2 = 4.550$$
-- i = 0,025 mensual
+- Capital: $$C = 9.100$$
+- Interés buscado: la mitad del capital, $$I = 9.100 : 2 = 4.550$$
+- Tasa: $$i = 0{,}025$$ mensual (2,5 %)
+- Se busca el plazo $$n$$
 
 ## Fórmula
 
@@ -18,14 +19,23 @@ $$
 n = \frac{I}{C \cdot i}
 $$
 
-
 ## Resolución paso a paso
 
-1. $$n = \frac{I}{C \cdot i}$$
+**1. Despejar n.** En $$I = C \cdot i \cdot n$$, la n está multiplicada por $$C \cdot i$$, así que pasa dividiendo:
 
-2. $$n = \frac{4.550}{9.100 \cdot 0{,}025} = \frac{4.550}{227{,}50} = 20{,}00$$ meses
+$$
+n = \frac{I}{C \cdot i}
+$$
 
-3. Observación: como $$I = C/2$$, n = 0,5 / 0,025 sin importar el capital.
+**2. Reemplazar.** $$C \cdot i = 9.100 \cdot 0{,}025 = 227{,}50$$ es el interés de un mes.
+
+$$
+n = \frac{4.550}{227{,}50} = 20 \text{ meses}
+$$
+
+Como la tasa es mensual, n sale en meses.
+
+**3. Observación.** Si el interés tiene que ser la mitad del capital, el capital no importa: se necesita que $$i \cdot n = 0{,}5$$, o sea $$n = 0{,}5 : 0{,}025 = 20$$.
 
 ## Resultado
 
@@ -33,4 +43,4 @@ El plazo es **20 meses**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **20 meses** y el cálculo da **20 meses**: coincide ✓.
+$$9.100 \cdot 0{,}025 \cdot 20 = 4.550 = 9.100 : 2$$ ✓. Coincide con la respuesta de la cátedra (**20 meses**) ✓.

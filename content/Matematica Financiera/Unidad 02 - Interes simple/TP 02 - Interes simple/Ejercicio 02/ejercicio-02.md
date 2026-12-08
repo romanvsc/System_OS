@@ -8,22 +8,27 @@
 
 ## Datos
 
-- $$C = 6.500$$
-- i = 0,018 mensual
-- n = medio año = 6 meses
+- Capital: $$C = 6.500$$
+- Tasa: $$i = 0{,}018$$ mensual (1,8 %)
+- Plazo: medio año
 
 ## Fórmula
 
 $$
-I = C \cdot i \cdot n \cdot C_n = C \cdot (1 + i \cdot n)
+I = C \cdot i \cdot n
 $$
-
 
 ## Resolución paso a paso
 
-1. Se adecua el plazo a la tasa: medio año son 6 meses.
+**1. Llevar el plazo a la unidad de la tasa.** La tasa es mensual, así que el plazo se expresa en meses: medio año son $$n = 6$$ meses.
 
-2. $$I = 6.500 \cdot 0{,}018 \cdot 6 = 702{,}00$$
+**2. Calcular el interés.**
+
+$$
+I = 6.500 \cdot 0{,}018 \cdot 6 = 117 \cdot 6 = 702
+$$
+
+Cada mes gana $$6.500 \cdot 0{,}018 = 117$$.
 
 ## Resultado
 
@@ -31,4 +36,4 @@ El interés es **$ 702,00**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **702** y el cálculo da **$ 702,00**: coincide ✓.
+$$117 \cdot 6 = 702$$ ✓. Coincide con la respuesta de la cátedra (**702**) ✓.

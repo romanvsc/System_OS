@@ -8,20 +8,27 @@
 
 ## Datos
 
-- $$C = 5.200$$
-- i = 0,015 mensual
-- $$n = 3$$ meses (misma unidad que la tasa)
+- Capital: $$C = 5.200$$
+- Tasa: $$i = 0{,}015$$ mensual (1,5 %)
+- Plazo: $$n = 3$$ meses
 
 ## Fórmula
 
 $$
-I = C \cdot i \cdot n \cdot C_n = C \cdot (1 + i \cdot n)
+I = C \cdot i \cdot n
 $$
-
 
 ## Resolución paso a paso
 
-1. $$I = 5.200 \cdot 0{,}015 \cdot 3 = 234{,}00$$
+**1. Revisar unidades.** La tasa es mensual y el plazo está en meses: coinciden, así que se puede usar la fórmula directamente.
+
+**2. Calcular el interés.** El interés simple es el capital por la tasa por la cantidad de períodos:
+
+$$
+I = 5.200 \cdot 0{,}015 \cdot 3 = 78 \cdot 3 = 234
+$$
+
+Cada mes gana $$5.200 \cdot 0{,}015 = 78$$, y en 3 meses gana el triple.
 
 ## Resultado
 
@@ -29,4 +36,4 @@ El interés es **$ 234,00**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **234** y el cálculo da **$ 234,00**: coincide ✓.
+$$234 : 3 = 78$$ por mes, que es el 1,5 % de 5.200 ✓. Coincide con la respuesta de la cátedra (**234**) ✓.

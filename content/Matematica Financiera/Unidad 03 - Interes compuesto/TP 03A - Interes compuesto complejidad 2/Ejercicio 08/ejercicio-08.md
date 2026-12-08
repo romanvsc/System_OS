@@ -8,9 +8,10 @@ Un señor coloca un capital al 5 % mensual de interés compuesto con la intenci�
 
 ## Datos
 
-- Retiro 300 en el mes 3
-- Depósito X en el mes 8
-- $$i = 0{,}05$$
+- Capital al 5 % mensual por 12 meses, interés compuesto (no se conoce el importe)
+- Mes 3: retira $ 300
+- Mes 8: deposita $$X$$ (desconocido)
+- Al mes 12 quiere el mismo monto que sin el retiro
 
 ## Fórmula
 
@@ -18,14 +19,29 @@ $$
 C_n = C \cdot (1 + i)^{n}
 $$
 
-
 ## Resolución paso a paso
 
-1. No hace falta conocer el capital: el depósito tiene que compensar, en el mes 12, lo que se perdió por el retiro.
+**1. La idea.** No hace falta conocer el capital. El monto previsto es el que tendría sin tocar nada. Para volver a ese monto, el depósito $$X$$ tiene que reponer en el mes 12 exactamente lo que le saca el retiro.
 
-2. $$X \cdot 1{,}05^{4} = 300 \cdot 1{,}05^{9}$$ → $$X = 300 \cdot 1{,}05^{5}$$
+**2. Cuánto le saca el retiro al mes 12.** Los $ 300 retirados en el mes 3 hubieran crecido 9 meses (del 3 al 12):
 
-3. $$X = 300 \cdot 1{,}276282 = 382{,}88$$
+$$
+300 \cdot 1{,}05^{9} = 300 \cdot 1{,}551328 = 465{,}40
+$$
+
+**3. Cuánto aporta el depósito al mes 12.** $$X$$, depositado en el mes 8, crece 4 meses:
+
+$$
+X \cdot 1{,}05^{4} = 1{,}215506\,X
+$$
+
+**4. Igualar y despejar.**
+
+$$
+1{,}215506\,X = 465{,}40 \quad\Rightarrow\quad X = \frac{465{,}40}{1{,}215506} = 382{,}88
+$$
+
+Es lo mismo que llevar los 300 del mes 3 al mes 8: $$X = 300 \cdot 1{,}05^{5} = 300 \cdot 1{,}276282 = 382{,}88$$.
 
 ## Resultado
 
@@ -33,4 +49,6 @@ El depósito debe ser de **$ 382,88**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **382,88** y el cálculo da **$ 382,88**: coincide ✓.
+$$382{,}88 \cdot 1{,}05^{4} = 465{,}40 = 300 \cdot 1{,}05^{9}$$. El depósito repone justo lo que sacó el retiro ✓.
+
+Coincide con la respuesta de la cátedra (**382,88**) ✓.

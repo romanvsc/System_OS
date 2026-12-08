@@ -8,20 +8,27 @@ Calcular el interés percibido luego de depositar un capital de $ 5.200 durante 
 
 ## Datos
 
-- $$C = 5.200$$
-- i = 0,05 anual
-- $$n = 30/365$$
+- Capital: $$C = 5.200$$
+- Tasa: $$i = 0{,}05$$ nominal anual (5 %)
+- Plazo: 30 días
 
 ## Fórmula
 
 $$
-I = C \cdot i \cdot n \cdot C_n = C \cdot (1 + i \cdot n)
+I = C \cdot i \cdot n
 $$
-
 
 ## Resolución paso a paso
 
-1. $$I = 5.200 \cdot 0{,}05 \cdot 30/365 = 21{,}37$$
+**1. **El plazo tiene que estar en la misma unidad que la tasa.** La tasa es anual y el plazo está en días, así que los días se pasan a años dividiendo por 365 (año civil, como usa la cátedra).** $$n = \tfrac{30}{365}$$ años.
+
+**2. Calcular el interés.**
+
+$$
+I = 5.200 \cdot 0{,}05 \cdot \frac{30}{365} = 260 \cdot \frac{30}{365} = 21{,}37
+$$
+
+En un año ganaría 260; en 30 días gana $$\tfrac{30}{365}$$ de eso.
 
 ## Resultado
 
@@ -29,4 +36,4 @@ El interés es **$ 21,37**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **21,37** y el cálculo da **$ 21,37**: coincide ✓.
+30 días es casi un mes, y $$260 : 12 = 21{,}67$$: el resultado es razonable ✓. Coincide con la respuesta de la cátedra (**21,37**) ✓.

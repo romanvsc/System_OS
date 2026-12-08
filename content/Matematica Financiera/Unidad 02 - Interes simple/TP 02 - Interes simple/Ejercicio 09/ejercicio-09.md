@@ -8,9 +8,10 @@
 
 ## Datos
 
-- $$C = 1.950$$
-- $$n = 9$$ meses
-- $$I = 245{,}70$$
+- Capital: $$C = 1.950$$
+- Plazo: $$n = 9$$ meses
+- Interés: $$I = 245{,}70$$
+- Se busca la tasa mensual $$i$$
 
 ## Fórmula
 
@@ -18,12 +19,23 @@ $$
 i = \frac{I}{C \cdot n}
 $$
 
-
 ## Resolución paso a paso
 
-1. $$i = \frac{I}{C \cdot n}$$
+**1. Despejar i.** De $$I = C \cdot i \cdot n$$, la i está multiplicada por $$C \cdot n$$, así que pasa dividiendo:
 
-2. $$i = \frac{245{,}70}{1.950 \cdot 9} = \frac{245{,}70}{17.550} = 0{,}0140$$
+$$
+i = \frac{I}{C \cdot n}
+$$
+
+Como el plazo está en meses, la tasa sale mensual.
+
+**2. Reemplazar.**
+
+$$
+i = \frac{245{,}70}{1.950 \cdot 9} = \frac{245{,}70}{17.550} = 0{,}014
+$$
+
+**3. Pasar a porcentaje.** El tanto por uno se multiplica por 100: $$0{,}014 \cdot 100 = 1{,}4\ \%$$.
 
 ## Resultado
 
@@ -31,4 +43,4 @@ La tasa es **0,014 mensual** en tanto por uno, es decir **1,4 % mensual**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **0,014 y 1,4 %** y el cálculo da **0,014 mensual**: coincide ✓.
+$$1.950 \cdot 0{,}014 \cdot 9 = 245{,}70$$ ✓. Coincide con la respuesta de la cátedra (**0,014 y 1,4 %**) ✓.

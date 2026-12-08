@@ -8,25 +8,32 @@
 
 ## Datos
 
-- $$c = 1.000$$
-- $$n = 36$$
-- $$i = 0{,}004$$
-- Valuación 5 períodos antes del primer pago
+- Cuota: $$c = 1.000$$, vencida
+- Cantidad de cuotas: $$n = 36$$ (mensuales)
+- Tasa: $$i = 0{,}004$$ mensual (0,4 %)
+- Se valúa 5 períodos antes del primer pago
 
 ## Fórmula
 
 $$
-V = c \cdot (1 - v^{n})/i \cdot 1/(1+i)^{t}
+V = c \cdot \frac{1 - v^{n}}{i} \cdot \frac{1}{(1+i)^{t}}
 $$
-
 
 ## Resolución paso a paso
 
-1. La renta vencida inmediata se valúa un período antes del primer pago (momento 0). Valuar 5 períodos antes es diferirla t = 4 períodos más.
+**1. Dónde da el valor la fórmula.** En una renta vencida, la fórmula $$c \cdot \frac{1 - v^{n}}{i}$$ da el valor **un período antes** de la primera cuota. Se pide el valor **5 períodos antes**, así que falta traerlo 4 períodos más hacia atrás. Esto es una renta *diferida* $$t = 4$$ períodos.
 
-2. $$V(0) = 1.000 \cdot (1 - 1{,}004^{-36})/0{,}004 = 33.465{,}88$$
+**2. Valor un período antes del primer pago.**
 
-3. $$V(-4) = \frac{33.465{,}88}{1{,}004^{4}} = 32.935{,}73$$
+$$
+V = 1.000 \cdot \frac{1 - 1{,}004^{-36}}{0{,}004} = 1.000 \cdot 33{,}465876 = 33.465{,}88
+$$
+
+**3. Traerlo 4 períodos más atrás.** Se divide por $$(1+i)^{4}$$:
+
+$$
+V = \frac{33.465{,}88}{1{,}004^{4}} = \frac{33.465{,}88}{1{,}016096} = 32.935{,}73
+$$
 
 ## Resultado
 
@@ -34,4 +41,4 @@ El valor actual es **$ 32.935,73**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **32.935,73** y el cálculo da **$ 32.935,73**: coincide ✓.
+Las 36 cuotas suman 36.000. Como se cobran en el futuro, valen menos hoy, y más todavía si se mide 5 meses antes ✓. Coincide con la respuesta de la cátedra (**32.935,73**) ✓.

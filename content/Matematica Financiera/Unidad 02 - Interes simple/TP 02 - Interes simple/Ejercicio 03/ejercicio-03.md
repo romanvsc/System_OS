@@ -8,22 +8,31 @@ Calcular el interés producido por $ 9.750, colocados durante 120 días al 6,5 %
 
 ## Datos
 
-- $$C = 9.750$$
-- i = 0,065 anual
-- $$n = 120/365$$ años
+- Capital: $$C = 9.750$$
+- Tasa: $$i = 0{,}065$$ anual (6,5 %)
+- Plazo: 120 días
 
 ## Fórmula
 
 $$
-I = C \cdot i \cdot n \cdot C_n = C \cdot (1 + i \cdot n)
+I = C \cdot i \cdot n
 $$
-
 
 ## Resolución paso a paso
 
-1. $$n = 120/365 = 0{,}328767$$ años
+**1. **El plazo tiene que estar en la misma unidad que la tasa.** La tasa es anual y el plazo está en días, así que los días se pasan a años dividiendo por 365 (año civil, como usa la cátedra).**
 
-2. $$I = 9.750 \cdot 0{,}065 \cdot 120/365 = 208{,}36$$
+$$
+n = \frac{120}{365} = 0{,}328767 \text{ años}
+$$
+
+**2. Calcular el interés.**
+
+$$
+I = 9.750 \cdot 0{,}065 \cdot \frac{120}{365} = 633{,}75 \cdot 0{,}328767 = 208{,}36
+$$
+
+En un año entero ganaría $$9.750 \cdot 0{,}065 = 633{,}75$$; en 120 días gana la parte proporcional.
 
 ## Resultado
 
@@ -31,4 +40,4 @@ El interés es **$ 208,36**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **208,36** y el cálculo da **$ 208,36**: coincide ✓.
+120 días es un poco menos de un tercio del año, y $$633{,}75 : 3 = 211{,}25$$: el resultado es razonable ✓. Coincide con la respuesta de la cátedra (**208,36**) ✓.

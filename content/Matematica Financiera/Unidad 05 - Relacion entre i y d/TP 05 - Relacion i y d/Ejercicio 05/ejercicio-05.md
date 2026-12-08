@@ -8,7 +8,8 @@ Si hoy las acciones en la Bolsa bajan un 5 % con respecto a los valores de ayer,
 
 ## Datos
 
-- Baja del 5 % sobre el valor de ayer: funciona como una tasa de descuento d = 0,05
+- Hoy las acciones bajan 5 % respecto de ayer.
+- Se busca qué porcentaje tienen que subir mañana para volver al valor de ayer.
 
 ## Fórmula
 
@@ -16,14 +17,21 @@ $$
 i = \frac{d}{1 - d}
 $$
 
-
 ## Resolución paso a paso
 
-1. La baja se calcula sobre el valor mayor (ayer), como el descuento sobre el valor nominal. La suba se calcula sobre el valor menor (hoy), como el interés sobre el valor actual.
+**1. Por qué no alcanza con subir 5 %.** La baja se calcula sobre el valor de ayer, que es el más alto. La suba se calcula sobre el valor de hoy, que es más bajo. El 5 % de un número más chico es menos plata, así que hace falta un porcentaje mayor.
 
-2. Ejemplo: 100 → hoy 95. Para volver a 100 hay que ganar 5 sobre 95.
+**2. Con un ejemplo.** Si ayer valía 100, hoy vale $$100 - 5 = 95$$. Para volver a 100 tiene que ganar 5 sobre 95:
 
-3. $$i = \frac{d}{1 - d} = \frac{0{,}05}{0{,}95} = 0{,}0526$$
+$$
+\frac{5}{95} = 0{,}0526 = 5{,}26\ \%
+$$
+
+**3. Con la fórmula.** La baja funciona como una tasa de descuento (se calcula sobre el valor final, el mayor). La suba funciona como una tasa de interés (se calcula sobre el valor inicial, el menor). Con $$d = 0{,}05$$:
+
+$$
+i = \frac{0{,}05}{1 - 0{,}05} = \frac{0{,}05}{0{,}95} = 0{,}0526
+$$
 
 ## Resultado
 
@@ -31,4 +39,4 @@ Deben subir **5,26 %**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **5,26 %** y el cálculo da **5,26 %**: coincide ✓.
+$$95 \cdot 1{,}0526 = 100$$ ✓. Coincide con la respuesta de la cátedra (**5,26 %**) ✓.

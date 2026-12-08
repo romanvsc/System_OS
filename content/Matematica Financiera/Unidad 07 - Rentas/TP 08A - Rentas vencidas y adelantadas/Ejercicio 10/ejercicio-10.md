@@ -8,22 +8,37 @@ Se necesita alcanzar un fondo de $ 3.000.000 al cabo de 20 meses. Para ello, se 
 
 ## Datos
 
-- $$A = 3.000.000$$
-- $$n = 20$$
-- $$i = 0{,}028$$
-- Adelantada
+- Fondo a reunir: $$A = 3.000.000$$
+- Cantidad de depósitos: $$n = 20$$ mensuales, **adelantados**
+- Tasa: $$i = 0{,}028$$ mensual (2,8 %)
+- Se busca el depósito $$c$$
 
 ## Fórmula
 
 $$
-C = A_n/(1 + i) \cdot i/[(1 + i)^{n} - 1]
+c = \frac{A}{1+i} \cdot \frac{i}{(1 + i)^{n} - 1}
 $$
 
+**De dónde sale.** El fondo es el valor final de los depósitos adelantados: $$A = c \cdot \dfrac{(1+i)^{n} - 1}{i} \cdot (1+i)$$. Se pasan dividiendo el $$(1+i)$$ y la fracción.
 
 ## Resolución paso a paso
 
-1. $$c = \frac{3.000.000}{1{,}028} \cdot 0{,}028 / [(1{,}028)^{20} - 1] = 110.833{,}60$$
+**1. Calcular el denominador.**
+
+$$
+1{,}028^{20} - 1 = 1{,}737250 - 1 = 0{,}737250
+$$
+
+**2. Depósito.**
+
+$$
+c = \frac{3.000.000}{1{,}028} \cdot \frac{0{,}028}{0{,}737250} = 2.918.287{,}94 \cdot 0{,}037979 = 110.833{,}60
+$$
 
 ## Resultado
 
 Cada cuota es de **$ 110.833,60**.
+
+## Comprobación
+
+Se depositan $$20 \cdot 110.833{,}60 = 2.216.672$$; los 783.328 restantes son intereses ✓. El TP solo trae la respuesta del ejercicio 1.

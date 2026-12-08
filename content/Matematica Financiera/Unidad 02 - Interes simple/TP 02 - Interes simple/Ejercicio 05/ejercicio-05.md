@@ -8,9 +8,10 @@
 
 ## Datos
 
-- $$I = 624$$
-- i = 0,02 mensual
-- $$n = 6$$ meses
+- Interés: $$I = 624$$
+- Tasa: $$i = 0{,}02$$ mensual (2 %)
+- Plazo: $$n = 6$$ meses
+- Se busca el capital $$C$$
 
 ## Fórmula
 
@@ -18,12 +19,19 @@ $$
 C = \frac{I}{i \cdot n}
 $$
 
-
 ## Resolución paso a paso
 
-1. Se despeja C de I = C·i·n: $$C = \frac{I}{i \cdot n}$$.
+**1. Despejar C.** En $$I = C \cdot i \cdot n$$, la C está multiplicada por $$i \cdot n$$, así que pasa dividiendo:
 
-2. $$C = \frac{624}{0{,}02 \cdot 6} = \frac{624}{0{,}12} = 5.200{,}00$$
+$$
+C = \frac{I}{i \cdot n}
+$$
+
+**2. Reemplazar.** $$i \cdot n = 0{,}02 \cdot 6 = 0{,}12$$: en 6 meses el capital gana un 12 %.
+
+$$
+C = \frac{624}{0{,}12} = 5.200
+$$
 
 ## Resultado
 
@@ -31,4 +39,4 @@ El capital es **$ 5.200,00**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **5.200** y el cálculo da **$ 5.200,00**: coincide ✓.
+$$5.200 \cdot 0{,}02 \cdot 6 = 624$$ ✓. Coincide con la respuesta de la cátedra (**5.200**) ✓.

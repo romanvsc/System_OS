@@ -8,26 +8,45 @@ Completar los espacios en blanco en el siguiente cuadro (rentas adelantadas, sin
 
 ## Datos
 
-- En la adelantada cada cuota se paga un período antes: los factores se multiplican por (1 + i).
+- Rentas **adelantadas**: la cuota se paga al principio de cada período.
+- Mismas columnas que el ejercicio 1.
 
 ## Fórmula
 
-**VA adelantada**
+**Valor actual (adelantada):**
 
 $$
-V = c \cdot (1 - v^{n})/i \cdot (1 + i)
+V = c \cdot \frac{1 - v^{n}}{i} \cdot (1 + i)
 $$
 
-**VF adelantada**
+**Valor final (adelantada):**
 
 $$
-A = c \cdot [(1+i)^{n} - 1]/i \cdot (1 + i)
+A = c \cdot \frac{(1+i)^{n} - 1}{i} \cdot (1 + i)
 $$
 
+**Renta adelantada.** Las cuotas se pagan al principio de cada período. Cada cuota está un período antes que en la vencida, así que vale $$(1+i)$$ veces más: las fórmulas son las de la vencida multiplicadas por $$(1+i)$$.
 
 ## Resolución paso a paso
 
-1. Fila a) de control: $$V = 10.000 \cdot (1 - 1{,}03^{-22})/0{,}03 \cdot 1{,}03 = 164.150$$ y A = 314.529, como el dato.
+**1. Controlar el método con la fila a).** Con $$c = 10.000$$, $$n = 22$$ e $$i = 0{,}03$$:
+
+$$
+V = 10.000 \cdot \frac{1 - 1{,}03^{-22}}{0{,}03} \cdot 1{,}03 = 164.150 \qquad\qquad A = 10.000 \cdot \frac{1{,}03^{22} - 1}{0{,}03} \cdot 1{,}03 = 314.529
+$$
+
+Coincide con los datos.
+
+**2. Despejar lo que falta.** Son los mismos despejes que en el ejercicio 1, pero primero hay que sacar el factor $$(1+i)$$ dividiendo:
+
+- **Falta c y está A:** $$c = \dfrac{A}{1+i} \cdot \dfrac{i}{(1+i)^{n} - 1}$$
+- **Falta c y está V:** $$c = \dfrac{V}{1+i} \cdot \dfrac{i}{1 - v^{n}}$$
+- **Falta n y está A:** $$n = \dfrac{\log\left(\frac{A \cdot i}{c \cdot (1+i)} + 1\right)}{\log(1+i)}$$
+- **Falta n y está V:** $$n = -\dfrac{\log\left(1 - \frac{V \cdot i}{c \cdot (1+i)}\right)}{\log(1+i)}$$
+
+**3. Intereses.** Igual que en la vencida: pagados $$= n \cdot c - V$$ y ganados $$= A - n \cdot c$$.
+
+**4. El cuadro completo.**
 
 |Fila|Cuota c|n|i|Valor actual|Int. pagados|Valor final|Int. ganados|Qué se despejó|
 |---|---|---|---|---|---|---|---|---|
@@ -41,8 +60,8 @@ $$
 
 ## Resultado
 
-Cuadro completo arriba.
+El cuadro completo está arriba.
 
 ## Comprobación
 
-La fila a) reproduce los valores dados.
+La fila a) reproduce los valores dados ✓. En las filas f) y g) la cuota sale de un dato (A o V) y tiene decimales, así que algunas columnas pueden diferir en una unidad al recalcular con la cuota redondeada.

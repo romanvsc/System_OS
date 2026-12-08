@@ -8,25 +8,31 @@ Se desea saber el valor final de la renta anterior.
 
 ## Datos
 
-- Valor final = valor en el momento de la última cuota (momento 9)
+- Tasa: $$i = 0{,}02$$ mensual (2 %), renta vencida (cada cuota al final de su mes)
+- Cuotas 1 a 3: $ 5.000,00
+- Cuotas 4 a 6: $ 6.000,00
+- Cuotas 7 a 9: $ 8.000,00
 
 ## Fórmula
 
 $$
-V = c \cdot (1 - v^{n})/i \cdot 1/(1+i)^{t}
+V_k = V_0 \cdot (1+i)^{k}
 $$
-
-$$
-A_n = V_{x} \cdot (1 + i)^{t}
-$$
-
 
 ## Resolución paso a paso
 
-1. Se lleva el valor actual al momento 9: $$A = 51.211{,}15 \cdot (1{,}02)^{9} = 61.202{,}06$$
+**1. Qué es el valor final.** Es el valor de la renta en el momento de la última cuota, el 9. Se parte del valor actual de la renta, ya calculado en el ejercicio anterior: $$V_0 = 51.211{,}15$$.
 
-2. Por bloques da lo mismo: $$5.000 \cdot s(3) \cdot 1{,}02^{6} + 6.000 \cdot s(3) \cdot 1{,}02^{3} + 8.000 \cdot s(3) = 61.202{,}06$$
+**2. Llevar el valor actual al momento 9.** En interés compuesto se puede mover el valor de toda la renta de una vez: se multiplica por $$(1+i)^{9}$$ porque son 9 períodos hacia adelante.
+
+$$
+V_{9} = V_0 \cdot (1+i)^{9} = 51.211{,}15 \cdot 1{,}02^{9} = 51.211{,}15 \cdot 1{,}195093 = 61.202{,}06
+$$
 
 ## Resultado
 
-El valor final es **$ 61.202,06**.
+El valor es **$ 61.202,06**.
+
+## Comprobación
+
+Llevando cada pago por separado al momento 9 (multiplicando por $$(1+i)^{9 - m}$$, donde m es el momento del pago) y sumando, da 61.202,06 ✓. El TP no trae respuestas de la cátedra.

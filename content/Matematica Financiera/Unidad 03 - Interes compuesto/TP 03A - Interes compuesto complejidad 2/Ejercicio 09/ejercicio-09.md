@@ -8,10 +8,10 @@ Se depositan $ 10.000 durante un año al 5 % mensual de interés compuesto. Al f
 
 ## Datos
 
-- $$C = 10.000$$
-- $$i = 0{,}05$$
-- Retiro R en el mes 7
-- Monto final 7.000
+- Capital: $$C = 10.000$$ durante 12 meses
+- Tasa: $$i = 0{,}05$$ mensual, interés compuesto
+- Retiro $$R$$ al final del mes 7 (desconocido)
+- Monto final con el retiro: $ 7.000
 
 ## Fórmula
 
@@ -19,14 +19,31 @@ $$
 C_n = C \cdot (1 + i)^{n}
 $$
 
-
 ## Resolución paso a paso
 
-1. $$10.000 \cdot 1{,}05^{12} - R \cdot 1{,}05^{5} = 7.000$$
+**1. La idea.** Sin el retiro, al mes 12 habría $$10.000 \cdot 1{,}05^{12}$$. El retiro le resta al mes 12 su importe más lo que habría crecido en los 5 meses restantes (del 7 al 12). Lo que queda son los 7.000.
 
-2. $$17.958{,}56 - 7.000 = R \cdot 1{,}276282$$
+**2. Plantear la igualdad en el mes 12.**
 
-3. $$R = 8.586{,}32$$
+$$
+10.000 \cdot 1{,}05^{12} - R \cdot 1{,}05^{5} = 7.000
+$$
+
+**3. Calcular lo que ya se conoce.**
+
+$$
+10.000 \cdot 1{,}05^{12} = 10.000 \cdot 1{,}795856 = 17.958{,}56 \qquad\qquad 1{,}05^{5} = 1{,}276282
+$$
+
+$$
+17.958{,}56 - 1{,}276282\,R = 7.000
+$$
+
+**4. Despejar R.**
+
+$$
+1{,}276282\,R = 17.958{,}56 - 7.000 = 10.958{,}56 \quad\Rightarrow\quad R = \frac{10.958{,}56}{1{,}276282} = 8.586{,}32
+$$
 
 ## Resultado
 
@@ -34,4 +51,6 @@ Se retiraron **$ 8.586,32**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **8.586,32** y el cálculo da **$ 8.586,32**: coincide ✓.
+En el mes 7 hay $$10.000 \cdot 1{,}05^{7} = 14.071{,}00$$. Después del retiro quedan $$14.071{,}00 - 8.586{,}32 = 5.484{,}68$$, que en 5 meses llegan a $$5.484{,}68 \cdot 1{,}05^{5} = 7.000$$ ✓.
+
+Coincide con la respuesta de la cátedra (**8.586,32**) ✓.

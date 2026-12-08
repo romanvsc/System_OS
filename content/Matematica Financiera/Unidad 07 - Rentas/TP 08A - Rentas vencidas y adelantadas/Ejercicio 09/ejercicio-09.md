@@ -8,22 +8,37 @@ Para financiar la compra de una maquinaria cuyo valor de contado es de $ 2.000.0
 
 ## Datos
 
-- $$V = 2.000.000$$
-- $$n = 15$$
-- $$i = 0{,}045$$
-- Adelantada
+- Valor de contado: $$V = 2.000.000$$
+- Cantidad de cuotas: $$n = 15$$ mensuales, **adelantadas**
+- Tasa: $$i = 0{,}045$$ mensual (4,5 %)
+- Se busca la cuota $$c$$
 
 ## Fórmula
 
 $$
-C = V \cdot \frac{i}{1 - v^{n}} \cdot 1/(1 + i)
+c = \frac{V}{1+i} \cdot \frac{i}{1 - v^{n}}
 $$
 
+**De dónde sale.** El valor de contado es el valor actual de las cuotas adelantadas: $$V = c \cdot \dfrac{1 - v^{n}}{i} \cdot (1+i)$$. Se pasan dividiendo el $$(1+i)$$ y la fracción.
 
 ## Resolución paso a paso
 
-1. $$c = 2.000.000 \cdot \frac{0{,}045}{1 - 1{,}045^{-15}} \cdot 1/1{,}045 = 178.208{,}25$$
+**1. Calcular $$v^{n}$$.**
+
+$$
+v^{15} = 1{,}045^{-15} = 0{,}516720 \qquad\qquad 1 - v^{15} = 0{,}483280
+$$
+
+**2. Cuota.**
+
+$$
+c = \frac{2.000.000}{1{,}045} \cdot \frac{0{,}045}{0{,}483280} = 1.913.875{,}60 \cdot 0{,}093114 = 178.208{,}25
+$$
 
 ## Resultado
 
 Cada cuota es de **$ 178.208,25**.
+
+## Comprobación
+
+Con cuotas vencidas sería $$2.000.000 \cdot \tfrac{0{,}045}{0{,}483280} = 186.227{,}62$$. La adelantada es menor porque cada cuota se paga un mes antes: $$186.227{,}62 / 1{,}045 = 178.208{,}25$$ ✓. El TP solo trae la respuesta del ejercicio 1.

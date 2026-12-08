@@ -8,9 +8,10 @@ Se dispone de tres documentos de valor nominal de $ 3.200, $ 5.200 y $ 8.300, co
 
 ## Datos
 
-- Operación: enero (momento 0)
-- d = 0,06 anual compuesto
-- Plazos en meses (n = meses/12)
+- Documentos: $ 3.200 (enero), $ 5.200 (febrero) y $ 8.300 (marzo); suman 16.700
+- Documento nuevo: $ 25.299,65, vencimiento desconocido
+- Fecha de la operación: enero (momento 0)
+- Tasa de descuento: $$d = 0{,}06$$ anual, compuesto
 
 ## Fórmula
 
@@ -18,8 +19,13 @@ $$
 n = \frac{\log V - \log C_n}{\log(1 - d)}
 $$
 
+**La idea.** Se cambia un grupo de pagos por uno solo sin que nadie gane ni pierda. Como los pagos vencen en fechas distintas, se llevan todos a una misma fecha (la *fecha focal*) y ahí se plantea: lo que valen los pagos viejos = lo que vale el pago nuevo. Los pagos que vencen antes de la fecha focal se *capitalizan* (crecen). Los que vencen después se *actualizan* (se descuentan).
 
 ## Resolución paso a paso
+
+**1. Fecha focal: enero.** Solo se dan meses: k meses son $$\tfrac{k}{12}$$ años.
+
+**2. Valor actual de cada documento.** Con $$V = N \cdot 0{,}94^{k/12}$$. El de enero vence en la fecha focal y no se descuenta:
 
 |Nominal|Vence|Meses|Cálculo|Valor en enero|
 |---|---|---|---|---|
@@ -27,12 +33,28 @@ $$
 |5.200,00|febrero|1|$$5.200{,}00 \cdot 0{,}94^{1/12}$$|5.173,26|
 |8.300,00|marzo|2|$$8.300{,}00 \cdot 0{,}94^{2/12}$$|8.214,85|
 
-1. Suma = $$16.588{,}10 = 25.299{,}65 \cdot 0{,}94^{n}$$
+$$
+3.200 + 5.173{,}26 + 8.214{,}85 = 16.588{,}10
+$$
 
-2. $$n = \frac{\log(0{,}655665)}{\log 0{,}94} = 6{,}8219$$ años = 81,9 meses
+**3. Plantear la equivalencia.** El documento nuevo, descontado n años, tiene que valer 16.588,10:
+
+$$
+25.299{,}65 \cdot 0{,}94^{n} = 16.588{,}10 \quad\Rightarrow\quad 0{,}94^{n} = \frac{16.588{,}10}{25.299{,}65} = 0{,}655665
+$$
+
+**4. Despejar n con logaritmos.**
+
+$$
+n = \frac{\log 0{,}655665}{\log 0{,}94} = 6{,}82 \text{ años} = 6{,}82 \cdot 12 = 81{,}9 \text{ meses}
+$$
 
 ## Resultado
 
 El documento único vence **6,82 años** después de enero (unos 82 meses).
 
-> **Nota:** El documento único ($ 25.299,65) supera mucho a la suma de los tres ($ 16.700), así que el vencimiento queda casi 7 años después. Puede haber un error en el importe del enunciado: consultalo.
+## Comprobación
+
+$$25.299{,}65 \cdot 0{,}94^{6{,}8219} = 16.588{,}10$$ ✓. El TP no trae respuestas de la cátedra.
+
+> **Nota:** El documento nuevo ($ 25.299,65) supera mucho a la suma de los tres ($ 16.700), así que el vencimiento queda casi 7 años después. Puede haber un error en el importe del enunciado: consultalo.

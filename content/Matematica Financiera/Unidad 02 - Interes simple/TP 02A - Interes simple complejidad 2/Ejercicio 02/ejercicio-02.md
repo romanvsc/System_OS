@@ -8,34 +8,75 @@ Dos personas concurren a un banco y depositan entre ambas $ 120.000 por 10 meses
 
 ## Datos
 
-- x + y = 120.000
-- Plazo: 10 meses
-- x al 6 % mensual; y al 7 % mensual
-- Montos sumados: 195.000
+- Capital total: $ 120.000, repartido en dos depósitos
+- Plazo: $$n = 10$$ meses para los dos
+- Un depósito al 6 % mensual y el otro al 7 % mensual
+- Monto total retirado: $ 195.000
 
 ## Fórmula
 
 $$
-I = C \cdot i \cdot n \cdot C_n = C \cdot (1 + i \cdot n)
+I = C \cdot i \cdot n \qquad\qquad C_n = C \cdot (1 + i \cdot n)
 $$
-
 
 ## Resolución paso a paso
 
-1. Factores: $$1 + 0{,}06 \cdot 10 = 1{,}6$$ y $$1 + 0{,}07 \cdot 10 = 1{,}7.$$
+**1. Ponerle nombre a lo que no sabemos.** Llamamos $$x$$ al capital depositado al 6 % e $$y$$ al depositado al 7 %. Entre los dos suman 120.000:
 
-2. Sistema: x + y = 120.000 ; 1,6x + 1,7y = 195.000.
+$$
+x + y = 120.000
+$$
 
-3. Reemplazando y = $$120.000 - x$$: $$1{,}6x + 204.000 - 1{,}7x = 195.000$$ → $$-0{,}1x = -9.000.$$
+**2. Cuánto crece cada peso en 10 meses.** Con interés simple, $$C_n = C \cdot (1 + i \cdot n)$$. El número entre paréntesis es el *factor*: dice en cuánto se convierte cada peso.
 
-4. x = 90.000,00 (al 6 %) y y = 30.000,00 (al 7 %).
+$$
+\text{al 6 \%:}\quad 1 + 0{,}06 \cdot 10 = 1{,}6 \qquad\qquad \text{al 7 \%:}\quad 1 + 0{,}07 \cdot 10 = 1{,}7
+$$
 
-5. Montos: $$90.000{,}00 \cdot 1{,}6 = 144.000{,}00$$ y $$30.000{,}00 \cdot 1{,}7 = 51.000{,}00.$$
+Cada peso al 6 % se vuelve $ 1,60, y cada peso al 7 % se vuelve $ 1,70.
+
+**3. Los dos montos suman 195.000.** El monto de cada depósito es su capital por su factor:
+
+$$
+1{,}6\,x + 1{,}7\,y = 195.000
+$$
+
+**4. Despejar y de la primera ecuación y reemplazarla en la segunda.** De $$x + y = 120.000$$ sale $$y = 120.000 - x$$:
+
+$$
+1{,}6\,x + 1{,}7 \cdot (120.000 - x) = 195.000
+$$
+
+Se distribuye el 1,7 ($$1{,}7 \cdot 120.000 = 204.000$$):
+
+$$
+1{,}6\,x + 204.000 - 1{,}7\,x = 195.000
+$$
+
+Se agrupan las x y se pasa el 204.000 restando:
+
+$$
+-0{,}1\,x = 195.000 - 204.000 = -9.000 \quad\Rightarrow\quad x = \frac{-9.000}{-0{,}1} = 90.000
+$$
+
+**5. Calcular y.**
+
+$$
+y = 120.000 - 90.000 = 30.000
+$$
+
+**6. Monto de cada depósito.**
+
+$$
+90.000 \cdot 1{,}6 = 144.000 \qquad\qquad 30.000 \cdot 1{,}7 = 51.000
+$$
 
 ## Resultado
 
-Capitales **$ 90.000,00** (6 %) y $ 30.000,00 (7 %); montos $ 144.000,00 y $ 51.000,00.
+Capitales: **$ 90.000,00 al 6 %** y **$ 30.000,00 al 7 %**. Montos: **$ 144.000,00** y **$ 51.000,00**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **90.000 y 30.000; 144.000 y 51.000** y el cálculo da **$ 90.000,00**: coincide ✓.
+Los capitales suman $$90.000 + 30.000 = 120.000$$ ✓ y los montos $$144.000 + 51.000 = 195.000$$ ✓, como dice el enunciado.
+
+Coincide con la respuesta de la cátedra (**90.000 y 30.000; 144.000 y 51.000**) ✓.

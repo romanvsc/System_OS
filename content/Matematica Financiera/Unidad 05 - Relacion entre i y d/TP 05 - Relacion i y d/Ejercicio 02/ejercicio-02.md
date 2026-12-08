@@ -8,22 +8,38 @@ A partir de los datos proporcionados, resolver por régimen compuesto las incóg
 
 ## Datos
 
-- Se igualan los factores: $$(1 + i)^{n} = \frac{1}{(1 - d)^{n}}$$
+- En cada caso se da una tasa (i vencida o d adelantada) por período, en régimen compuesto.
+- Se pide la tasa equivalente de la otra clase.
 
 ## Fórmula
 
 $$
-d = \frac{i}{1 + i}
+d = \frac{i}{1 + i} \qquad\qquad i = \frac{d}{1 - d}
 $$
-
-$$
-i = \frac{d}{1 - d}
-$$
-
 
 ## Resolución paso a paso
 
-1. Sacando la raíz n-ésima queda 1 + i = 1/(1 – d): la relación no depende del plazo.
+**1. Igualar los factores.** Igual que en el ejercicio 1, las dos tasas tienen que dar el mismo cociente $$\tfrac{C_n}{V}$$. En régimen compuesto:
+
+$$
+(1 + i)^{n} = \frac{1}{(1 - d)^{n}}
+$$
+
+**2. Sacar el plazo.** Se toma la raíz n-ésima de los dos lados y el exponente desaparece:
+
+$$
+1 + i = \frac{1}{1 - d}
+$$
+
+En régimen compuesto, la relación **no depende del plazo**.
+
+**3. Despejar.** Igual que en el simple, pero con $$n = 1$$:
+
+$$
+d = 1 - \frac{1}{1 + i} = \frac{i}{1 + i} \qquad\qquad i = \frac{1}{1 - d} - 1 = \frac{d}{1 - d}
+$$
+
+**4. Aplicar a cada caso.**
 
 |Caso|Dato|Incógnita|Cálculo|Resultado|
 |---|---|---|---|---|
@@ -42,8 +58,8 @@ $$
 
 ## Resultado
 
-Resultados en la tabla. El caso a) da 0,038462, igual al informado.
+Los resultados están en la tabla. El caso a) da 0,038462, igual al informado.
 
 ## Comprobación
 
-Coincide con el valor informado para a).
+Las fórmulas son inversas entre sí. Por ejemplo, del caso a): $$\tfrac{0{,}038462}{1 - 0{,}038462} = 0{,}04$$, y se vuelve a la i original ✓. Coincide con el valor informado para a) ✓.

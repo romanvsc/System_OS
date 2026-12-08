@@ -8,8 +8,9 @@ Calcule en cuánto tiempo los intereses que genera un capital alcanzan a ser el 
 
 ## Datos
 
-- $$I = 3C$$
-- $$i = 0{,}04$$
+- Los intereses tienen que ser el triple del capital: $$I = 3C$$
+- Tasa: $$i = 0{,}04$$ mensual (4 %)
+- Se busca el plazo $$n$$
 
 ## Fórmula
 
@@ -17,14 +18,27 @@ $$
 n = \frac{\log C_n - \log C}{\log(1 + i)}
 $$
 
-
 ## Resolución paso a paso
 
-1. Si los intereses son 3C, el monto es Cn = C + 3C = 4C.
+**1. Pasar de intereses a monto.** El monto es capital más intereses:
 
-2. $$C \cdot (1{,}04)^{n} = 4C$$ → $$(1{,}04)^{n} = 4$$
+$$
+C_n = C + 3C = 4C
+$$
 
-3. $$n = \frac{\log 4}{\log 1{,}04} = 35{,}3460$$
+El capital se tiene que cuadruplicar.
+
+**2. Plantear.** Con $$C_n = C \cdot (1+i)^{n}$$, la C se cancela, así que no hace falta conocer el capital:
+
+$$
+C \cdot 1{,}04^{n} = 4C \quad\Rightarrow\quad 1{,}04^{n} = 4
+$$
+
+**3. Despejar n con logaritmos.**
+
+$$
+n = \frac{\log 4}{\log 1{,}04} = \frac{0{,}602060}{0{,}017033} = 35{,}35 \text{ meses}
+$$
 
 ## Resultado
 
@@ -32,4 +46,4 @@ Hacen falta **35,35 meses**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **35,35 meses** y el cálculo da **35,35 meses**: coincide ✓.
+$$1{,}04^{35{,}35} = 4{,}00$$ ✓. Coincide con la respuesta de la cátedra (**35,35**) ✓.

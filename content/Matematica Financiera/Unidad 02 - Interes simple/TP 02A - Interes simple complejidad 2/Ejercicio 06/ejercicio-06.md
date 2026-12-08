@@ -8,33 +8,54 @@ Un capital colocado al 24 % anual durante 1,5 años produce determinado monto. S
 
 ## Datos
 
-- Operación 1: C al 24 % por 1,5 años
-- Operación 2: (C + 15.200) al 20 % por 1 año
-- Monto 2 = 2 · Monto 1
+- Operación 1: capital $$C$$ al 24 % anual durante 1,5 años
+- Operación 2: capital $$C + 15.200$$ al 20 % anual durante 1 año
+- El monto de la operación 2 es el doble del monto de la operación 1
 
 ## Fórmula
 
 $$
-I = C \cdot i \cdot n \cdot C_n = C \cdot (1 + i \cdot n)
+I = C \cdot i \cdot n \qquad\qquad C_n = C \cdot (1 + i \cdot n)
 $$
-
 
 ## Resolución paso a paso
 
-1. Monto 1 = $$C \cdot (1 + 0{,}24 \cdot 1{,}5) = 1{,}36 C$$
+**1. Monto de la operación 1.** No conocemos C, así que queda expresado con la letra:
 
-2. Monto 2 = $$(C + 15.200) \cdot 1{,}2$$
+$$
+C_{n1} = C \cdot (1 + 0{,}24 \cdot 1{,}5) = C \cdot 1{,}36 = 1{,}36\,C
+$$
 
-3. Planteo: $$1{,}2 C + 18.240 = 2 \cdot 1{,}36 C = 2{,}72 C$$
+**2. Monto de la operación 2.**
 
-4. $$1{,}52 C = 18.240$$ → $$C = 12.000{,}00$$
+$$
+C_{n2} = (C + 15.200) \cdot (1 + 0{,}20 \cdot 1) = (C + 15.200) \cdot 1{,}2 = 1{,}2\,C + 18.240
+$$
 
-5. Monto 1 = $$1{,}36 \cdot 12.000{,}00 = 16.320{,}00$$
+**3. Plantear la condición.** El monto 2 es el doble del monto 1:
+
+$$
+1{,}2\,C + 18.240 = 2 \cdot 1{,}36\,C = 2{,}72\,C
+$$
+
+**4. Despejar C.** Se pasan las C a un mismo lado:
+
+$$
+18.240 = 2{,}72\,C - 1{,}2\,C = 1{,}52\,C \quad\Rightarrow\quad C = \frac{18.240}{1{,}52} = 12.000
+$$
+
+**5. Monto de la operación 1.**
+
+$$
+C_{n1} = 1{,}36 \cdot 12.000 = 16.320
+$$
 
 ## Resultado
 
-Capital **$ 12.000,00**; monto $ 16.320,00.
+Capital **$ 12.000,00**; monto **$ 16.320,00**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **12.000 y 16.320** y el cálculo da **$ 12.000,00**: coincide ✓.
+Operación 2: $$(12.000 + 15.200) \cdot 1{,}2 = 27.200 \cdot 1{,}2 = 32.640$$. Es el doble de 16.320 ($$2 \cdot 16.320 = 32.640$$) ✓.
+
+Coincide con la respuesta de la cátedra (**12.000 y 16.320**) ✓.

@@ -8,21 +8,37 @@ Se solicita un préstamo de $ 800.000 a pagar en 18 meses mediante cuotas mensua
 
 ## Datos
 
-- $$V = 800.000$$
-- $$n = 18$$
-- $$i = 0{,}04$$
+- Préstamo: $$V = 800.000$$
+- Cantidad de cuotas: $$n = 18$$ mensuales, vencidas
+- Tasa: $$i = 0{,}04$$ mensual (4 %)
+- Se busca la cuota $$c$$
 
 ## Fórmula
 
 $$
-C = V \cdot \frac{i}{1 - v^{n}}
+c = V \cdot \frac{i}{1 - v^{n}}
 $$
 
+**De dónde sale.** El préstamo es el valor actual de las cuotas: $$V = c \cdot \dfrac{1 - v^{n}}{i}$$. Se pasa la fracción dividiendo (multiplicando por su inversa).
 
 ## Resolución paso a paso
 
-1. $$c = 800.000 \cdot \frac{0{,}04}{1 - 1{,}04^{-18}} = \frac{32.000}{0{,}506372} = 63.194{,}66$$
+**1. Calcular $$v^{n}$$.**
+
+$$
+v^{18} = 1{,}04^{-18} = 0{,}493628 \qquad\qquad 1 - v^{18} = 0{,}506372
+$$
+
+**2. Cuota.** El numerador es $$800.000 \cdot 0{,}04 = 32.000$$:
+
+$$
+c = \frac{32.000}{0{,}506372} = 63.194{,}66
+$$
 
 ## Resultado
 
 La cuota es de **$ 63.194,66**.
+
+## Comprobación
+
+El valor actual de las 18 cuotas es $$63.194{,}66 \cdot \tfrac{0{,}506372}{0{,}04} = 800.000$$ ✓. El TP solo trae la respuesta del ejercicio 1.

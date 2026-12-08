@@ -8,22 +8,43 @@ A partir de los datos proporcionados, resolver por régimen simple las incógnit
 
 ## Datos
 
-- Se igualan los factores de capitalización: $$1 + i \cdot n = \frac{1}{1 - d \cdot n}$$
+- En cada caso se da una tasa (i vencida o d adelantada) y un plazo n en meses, en régimen simple.
+- Se pide la tasa equivalente de la otra clase.
 
 ## Fórmula
 
 $$
-d = \frac{i}{1 + i \cdot n}
+d = \frac{i}{1 + i \cdot n} \qquad\qquad i = \frac{d}{1 - d \cdot n}
 $$
-
-$$
-i = \frac{d}{1 - d \cdot n}
-$$
-
 
 ## Resolución paso a paso
 
-1. De esa igualdad salen d = i / (1 + i·n) e i = d / (1 – d·n). En el régimen simple la relación depende del plazo n.
+**1. Qué significa que i y d sean equivalentes.** Las dos tasas tienen que dar la misma operación: si hoy se tiene $$V$$ y al vencimiento $$C_n$$, da lo mismo calcular con una o con la otra.
+
+- Con la tasa de interés: $$C_n = V \cdot (1 + i \cdot n)$$, así que $$\tfrac{C_n}{V} = 1 + i \cdot n$$.
+- Con la tasa de descuento: $$V = C_n \cdot (1 - d \cdot n)$$, así que $$\tfrac{C_n}{V} = \tfrac{1}{1 - d \cdot n}$$.
+
+**2. Igualar.** Las dos expresiones son el mismo cociente, así que:
+
+$$
+1 + i \cdot n = \frac{1}{1 - d \cdot n}
+$$
+
+**3. Despejar d.** Se dan vuelta los dos lados, $$1 - d \cdot n = \tfrac{1}{1 + i \cdot n}$$. Se pasa el 1 restando y se divide por n:
+
+$$
+d \cdot n = 1 - \frac{1}{1 + i \cdot n} = \frac{i \cdot n}{1 + i \cdot n} \quad\Rightarrow\quad d = \frac{i}{1 + i \cdot n}
+$$
+
+**4. Despejar i.** Se pasa el 1 restando y se divide por n:
+
+$$
+i \cdot n = \frac{1}{1 - d \cdot n} - 1 = \frac{d \cdot n}{1 - d \cdot n} \quad\Rightarrow\quad i = \frac{d}{1 - d \cdot n}
+$$
+
+En régimen simple, la relación depende del plazo n.
+
+**5. Aplicar a cada caso.** Si el dato es i se usa la primera fórmula, y si el dato es d, la segunda:
 
 |Caso|Dato|n|Incógnita|Cálculo|Resultado|
 |---|---|---|---|---|---|
@@ -40,8 +61,8 @@ $$
 
 ## Resultado
 
-Resultados en la tabla. El caso a) da 0,032258, igual al informado.
+Los resultados están en la tabla. El caso a) da 0,032258, igual al informado.
 
 ## Comprobación
 
-Los resultados coinciden con el cuadro de la teoría de la cátedra (página 20 del apunte).
+Siempre $$d < i$$: el descuento se calcula sobre el nominal, que es más grande, así que necesita una tasa menor para dar el mismo importe ✓. Además, a más plazo d baja (casos a y b) e i sube (casos g, h, i). Los resultados coinciden con el cuadro de la teoría de la cátedra (página 20 del apunte) ✓.

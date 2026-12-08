@@ -8,27 +8,45 @@ Dado un documento de valor nominal $ 7.291, cuyo valor actual, 4 trimestres ante
 
 ## Datos
 
-- $$C_n = 7.291$$
-- $$V = 5.000$$
-- $$n = 4$$ trimestres
+- Valor nominal: $$C_n = 7.291$$
+- Valor actual: $$V = 5.000$$
+- Plazo: $$n = 4$$ trimestres
+- Descuento compuesto; se busca la tasa trimestral $$d$$ y el descuento $$D$$
 
 ## Fórmula
 
 $$
-d = 1 - (\frac{V}{C_n})^{1/n}
+d = 1 - \left(\frac{V}{C_n}\right)^{1/n}
 $$
-
 
 ## Resolución paso a paso
 
-1. $$d = 1 - (\frac{5.000}{7.291})^{1/4} = 1 - 0{,}910009 = 0{,}0900$$
+**1. De dónde sale la fórmula.** De $$V = C_n \cdot (1-d)^{n}$$ se pasa $$C_n$$ dividiendo: $$(1-d)^{n} = \tfrac{V}{C_n}$$. Se toma la raíz n-ésima, $$1 - d = \left(\tfrac{V}{C_n}\right)^{1/n}$$, y se despeja d.
 
-2. $$D = 7.291 - 5.000 = 2.291$$
+**2. Qué parte queda en total.**
+
+$$
+\frac{V}{C_n} = \frac{5.000}{7.291} = 0{,}685777
+$$
+
+**3. Repartirlo en 4 trimestres.** Se toma la raíz cuarta:
+
+$$
+1 - d = 0{,}685777^{1/4} = 0{,}91 \quad\Rightarrow\quad d = 1 - 0{,}91 = 0{,}09
+$$
+
+Cada trimestre se descuenta el 9 % de lo que queda.
+
+**4. Descuento total.**
+
+$$
+D = 7.291 - 5.000 = 2.291
+$$
 
 ## Resultado
 
-d = **0,09 trimestral**; descuento $ 2.291.
+Tasa **0,09 trimestral** (9 %); descuento **$ 2.291**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **0,09 y 2.291** y el cálculo da **0,09 trimestral**: coincide ✓.
+$$7.291 \cdot 0{,}91^{4} = 5.000$$ ✓. Coincide con la respuesta de la cátedra (**0,09 y 2.291**) ✓.

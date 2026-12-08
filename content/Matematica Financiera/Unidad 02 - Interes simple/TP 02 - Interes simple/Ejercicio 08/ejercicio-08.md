@@ -8,9 +8,10 @@
 
 ## Datos
 
-- $$C = 26.000$$
-- i = 0,06 anual
-- $$I = 653{,}93$$
+- Capital: $$C = 26.000$$
+- Tasa: $$i = 0{,}06$$ anual (6 %)
+- Interés: $$I = 653{,}93$$
+- Se busca el plazo en días
 
 ## Fórmula
 
@@ -18,12 +19,21 @@ $$
 n = \frac{I}{C \cdot i}
 $$
 
-
 ## Resolución paso a paso
 
-1. $$n = \frac{653{,}93}{26.000 \cdot 0{,}06} = 0{,}419186$$ años
+**1. Despejar n.** De $$I = C \cdot i \cdot n$$ sale $$n = \dfrac{I}{C \cdot i}$$. Como la tasa es anual, n sale en años:
 
-2. En días: $$0{,}419186 \cdot 365 = 153{,}00$$ días
+$$
+n = \frac{653{,}93}{26.000 \cdot 0{,}06} = \frac{653{,}93}{1.560} = 0{,}419186 \text{ años}
+$$
+
+$$26.000 \cdot 0{,}06 = 1.560$$ es el interés de un año entero.
+
+**2. Pasar a días.** Un año tiene 365 días:
+
+$$
+0{,}419186 \cdot 365 = 153 \text{ días}
+$$
 
 ## Resultado
 
@@ -31,4 +41,4 @@ El plazo es **153 días**.
 
 ## Comprobación
 
-La respuesta de la cátedra es **153 días** y el cálculo da **153 días**: coincide ✓.
+$$26.000 \cdot 0{,}06 \cdot \tfrac{153}{365} = 653{,}92$$ ✓ (el centavo es redondeo). Coincide con la respuesta de la cátedra (**153 días**) ✓.
