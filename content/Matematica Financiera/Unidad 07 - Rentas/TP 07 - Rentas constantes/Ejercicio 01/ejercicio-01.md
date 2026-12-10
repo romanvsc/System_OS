@@ -79,4 +79,4 @@ El cuadro completo está arriba.
 
 ## Comprobación
 
-La fila a) reproduce exactamente los valores del enunciado ✓. En las filas c) y f) el dato es A o V, y la cuota sale con decimales (24.000,29 y 5.599,99). Por eso, al recalcular con la cuota redondeada, algunas columnas difieren en una unidad.
+La fila a) reproduce exactamente los valores del enunciado ✓. En las filas c) y f) el dato es A o V, y la cuota sale con decimales (24.000,30 y 5.599,98). Por eso, al recalcular con la cuota redondeada, algunas columnas difieren en una unidad.
