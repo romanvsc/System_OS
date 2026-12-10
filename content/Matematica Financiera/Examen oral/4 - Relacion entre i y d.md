@@ -2,7 +2,18 @@
 
 El ejemplo es siempre el mismo: **me prestan $ 10.000 a un año y me cobran el 20 % por adelantado**. Cuando leas "uno menos de", ese "de" es la letra $$d$$.
 
-## Para arrancar: por qué se relacionan
+## El recorrido completo
+
+> Parto de una igualdad: el interés y el descuento tienen que llevar la misma plata de hoy al mismo valor futuro. Entonces igualo sus factores de capitalización. Si despejo i, tengo la tasa de interés. Si despejo de, tengo la de descuento. Lo hago una vez en el régimen simple y otra en el compuesto.
+
+| | Régimen simple | Régimen compuesto |
+|---|---|---|
+| Igualdad de la que parto | $$1 + i \cdot n = \dfrac{1}{1 - d \cdot n}$$ | $$(1 + i)^n = \dfrac{1}{(1 - d)^n}$$ |
+| Despejo $$i$$ | $$i = \dfrac{d}{1 - d \cdot n}$$ | $$i = \dfrac{d}{1 - d}$$ |
+| Despejo $$d$$ | $$d = \dfrac{i}{1 + i \cdot n}$$ | $$d = \dfrac{i}{1 + i}$$ |
+| ¿Depende del plazo? | Sí | No, la $$n$$ se cancela |
+
+## Por qué se relacionan
 
 > La tasa de interés se cobra al final y se calcula sobre lo que recibo. La tasa de descuento se cobra al principio y se calcula sobre lo que devuelvo. Como son dos formas de medir el mismo costo, puedo pasar de una a la otra.
 

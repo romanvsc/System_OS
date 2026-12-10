@@ -1,6 +1,17 @@
 # Oral: equivalencia de capitales
 
-## Para arrancar: qué es la equivalencia
+## El recorrido completo
+
+> Acá la idea principal es una igualdad: lo que debo vale lo mismo que lo que propongo pagar, todo en la misma fecha. Para llevar cada importe a esa fecha uso los factores que ya expliqué en interés y en descuento. Según lo que despeje de esa igualdad, obtengo el pago único o el vencimiento común.
+
+| Paso | Qué hago | Llego a |
+|---|---|---|
+| 1 | Defino cuándo dos capitales son equivalentes | Mismo valor en la misma fecha |
+| 2 | Planteo la igualdad principal | Lo que debo = lo que propongo pagar |
+| 3 | Despejo el importe | Pago único |
+| 4 | Despejo el plazo | Vencimiento común |
+
+## Qué es la equivalencia
 
 > Dos sumas de plata en fechas distintas son equivalentes si, cuando las llevo a una misma fecha con la misma tasa, valen lo mismo. Sirve para cambiar unos pagos por otros o para correr un vencimiento sin que nadie pierda.
 

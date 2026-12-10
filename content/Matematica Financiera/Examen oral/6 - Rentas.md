@@ -2,7 +2,23 @@
 
 El ejemplo es siempre el mismo: **3 cuotas mensuales de $ 1.000 al 2 % mensual**.
 
-## Para arrancar: qué es una renta
+## El recorrido completo
+
+La fórmula principal es la del **valor actual de una renta vencida**. Las demás salen de ella:
+
+| Paso | Qué le hago a la principal | Llego a |
+|---|---|---|
+| 1 | Es la principal | $$V = c \cdot \dfrac{1 - v^n}{i}$$ |
+| 2 | Despejo la cuota | $$c = \dfrac{V \cdot i}{1 - v^n}$$ |
+| 3 | Despejo $$n$$ con logaritmos | Cantidad de cuotas |
+| 4 | La multiplico por $$(1+i)^n$$ | Valor final: $$A_n = c \cdot \dfrac{(1+i)^n - 1}{i}$$ |
+| 5 | La multiplico por $$(1+i)$$ | Renta adelantada |
+| 6 | La divido por $$(1+i)^t$$ | Renta diferida |
+| 7 | Hago que las cuotas sean infinitas | Renta perpetua: $$V = \dfrac{c}{i}$$ |
+
+> Parto del valor actual de una renta vencida, que es traer todas las cuotas a hoy y sumarlas. Si la llevo al final, tengo el valor final. Si cada cuota se paga un mes antes, es adelantada. Si empieza más tarde, es diferida. Y si nunca termina, es perpetua.
+
+## Qué es una renta
 
 > Una renta es una serie de pagos o cobros que se repiten cada cierto tiempo, como las cuotas de un préstamo, un alquiler o un ahorro mensual. Valuar una renta es calcular cuánto valen todas las cuotas juntas en una fecha.
 
@@ -15,7 +31,7 @@ El ejemplo es siempre el mismo: **3 cuotas mensuales de $ 1.000 al 2 % mensual**
 | $$V$$ | "valor actual" | Lo que valen todas las cuotas hoy |
 | $$A_n$$ | "valor final" | Lo que valen todas las cuotas al final |
 
-## Valor actual de una renta vencida
+## Fórmula principal: valor actual de una renta vencida
 
 $$
 \begin{gathered}
